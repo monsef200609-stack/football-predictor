@@ -325,6 +325,38 @@ body[data-v=home] #anb{display:inline-flex}
 .anmd{margin:0 0 10px}
 @media(max-width:1180px){.anqg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.anqg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.anst{padding:10px}.anq select{font-size:12.5px;padding:8px 24px 8px 9px}.anhd .subl{display:none}.anhd{margin:2px 2px 8px}}
+/* ===== motion: screen transitions, press feedback, rows, bars ===== */
+:root{--ease:cubic-bezier(.22,.8,.24,1);--spring:cubic-bezier(.34,1.45,.5,1)}
+@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes rIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes sq{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes barIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+.w.vin>*:not(.nbar){animation:vIn .38s var(--ease) backwards}
+.w.vback>*:not(.nbar){animation:vBack .34s var(--ease) backwards}
+body[data-nb='1'] .nbar{animation:barIn .3s var(--ease) both}
+/* list rows slide in one after another */
+.mr,.hm,.pc,.anr:not(.hd),.anfr,.anfm,.l5r,.trr,.hc{animation:rIn .34s var(--ease) backwards}
+:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(2){animation-delay:.03s}:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(3){animation-delay:.06s}
+:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(4){animation-delay:.09s}:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(5){animation-delay:.12s}
+:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(6){animation-delay:.15s}:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(7){animation-delay:.18s}
+:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(8){animation-delay:.21s}:is(.mr,.hm,.pc,.anr,.anfr,.anfm,.l5r,.trr):nth-child(n+9){animation-delay:.24s}
+/* bars grow, result squares pop */
+.anrp i,.trbar .bw,.trbar .bl,.cbar i,.cbar span{transform-origin:left center;animation:grow .7s var(--ease) .12s backwards}
+.anrd i,.fp{animation:sq .3s var(--spring) backwards}
+.anrd i:nth-child(2){animation-delay:.04s}.anrd i:nth-child(3){animation-delay:.08s}.anrd i:nth-child(4){animation-delay:.12s}.anrd i:nth-child(5){animation-delay:.16s}
+.anrd i:nth-child(6){animation-delay:.2s}.anrd i:nth-child(7){animation-delay:.24s}.anrd i:nth-child(8){animation-delay:.28s}.anrd i:nth-child(n+9){animation-delay:.32s}
+/* press feedback and smooth colour changes */
+button,select,.mr,.hm,.pc,.hc,.anfr,.anrt,.lc,.t{transition:transform .16s var(--ease),background-color .22s,border-color .22s,color .2s,box-shadow .25s,opacity .2s}
+button:active:not(:disabled),.chips button:active,.anfr:active,.hc:active,.pc:active,.lc:active{transform:scale(.96)}
+.mr:active,.hm:active,.anr:active{transform:scale(.985)}
+#nav button.on .ip{animation:pop .42s var(--spring)}
+@media(hover:hover){.pc:hover,.hc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35);border-color:#3a3746}
+.mr:hover,.hm:hover,.anr:not(.hd):hover{background:rgba(255,255,255,.025)}
+.chips button:hover,.anmd button:not(.on):hover{color:#fff;border-color:#4a4658}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
@@ -551,7 +583,7 @@ function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd
 function navMark(){if(!navR)navCur=snap();updBar()}
 function setV(x,root){
   if(!navR&&navCur)history.replaceState({...navCur,y:window.scrollY},'');
-  v=x;document.body.dataset.v=x;window.scrollTo(0,0);
+  v=x;document.body.dataset.v=x;window.scrollTo(0,0);vAnim(navR);
   if(!navR){if(root)navD=0;else navD++;navCur=snap();if(root)history.replaceState(navCur,'');else history.pushState(navCur,'')}
   updBar()}
 function navGo(s){navR=true;
@@ -608,6 +640,15 @@ function renderHome(soft){
 function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(b&&st)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.clientWidth/2,behavior:smooth?'smooth':'auto'})}
 function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});centerDay(sel,true);renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
 $('cal').onclick=()=>{hd=null;setV('home',true);mx()};
+/* ===== motion helpers: screen transition and numbers that count up ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function vAnim(back){if(RM.matches)return;const w=document.querySelector('.w');if(!w)return;w.classList.remove('vin','vback');void w.offsetWidth;w.classList.add(back?'vback':'vin');
+  clearTimeout(vAnim.t);vAnim.t=setTimeout(()=>w.classList.remove('vin','vback'),600)}
+const CU='.anfc b,.anfb b,.anrp b,.anpl,.anfrc b,.trc b,.pct b,.sb b';
+function countUp(el){if(el.dataset.cu)return;el.dataset.cu=1;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const m=/^([+\u2212-]?)(\d+(?:[.,]\d+)?)(.*)$/.exec(n.nodeValue);if(!m)return;const to=parseFloat(m[2].replace(',','.')),dec=(m[2].split(/[.,]/)[1]||'').length;if(!(to>0))return;
+  const t0=performance.now(),D=650;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.nodeValue=m[1]+(to*e).toFixed(dec)+m[3];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+if(!RM.matches&&'MutationObserver' in window){let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;document.querySelectorAll(CU).forEach(countUp)})}).observe(document.body,{childList:true,subtree:true})}
 $('anb').onclick=()=>{AN.fx=null;setV('analyzer');mx()};
 function openTeam(n){cur=n;tvm='all';setV('team');mx()}
 function openCmp(h,a){const nm=D[lg].t.map(t=>t[0]);$('H').value=nm.indexOf(h);$('A').value=nm.indexOf(a);run();setV('compare');mx()}
