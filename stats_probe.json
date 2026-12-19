@@ -1,0 +1,718 @@
+{
+ "stats": {
+  "event_id": 656607,
+  "stats": {
+   "home": {
+    "duels": 49,
+    "fouls": 12,
+    "passes": 277,
+    "crosses": {
+     "value": 4,
+     "total": 11,
+     "pct": 36
+    },
+    "punches": 1,
+    "tackles": 18,
+    "dribbles": {
+     "value": 7,
+     "total": 10,
+     "pct": 70
+    },
+    "offsides": 1,
+    "throw_ins": 16,
+    "clearances": 23,
+    "free_kicks": 14,
+    "goal_kicks": 10,
+    "long_balls": {
+     "value": 22,
+     "total": 76,
+     "pct": 29
+    },
+    "recoveries": 59,
+    "big_chances": 2,
+    "tackles_won": 78,
+    "total_saves": 7,
+    "total_shots": 12,
+    "aerial_duels": {
+     "value": 5,
+     "total": 15,
+     "pct": 33
+    },
+    "corner_kicks": 6,
+    "dispossessed": 12,
+    "ground_duels": {
+     "value": 37,
+     "total": 70,
+     "pct": 53
+    },
+    "yellow_cards": 2,
+    "blocked_shots": 6,
+    "interceptions": 14,
+    "total_tackles": 18,
+    "average_rating": 6.68,
+    "accurate_passes": 181,
+    "ball_possession": 35,
+    "shots_on_target": 5,
+    "goalkeeper_saves": 7,
+    "shots_inside_box": 9,
+    "shots_off_target": 1,
+    "final_third_phase": {
+     "value": 26,
+     "total": 72,
+     "pct": 36
+    },
+    "shots_outside_box": 3,
+    "big_chances_missed": 1,
+    "big_chances_scored": 1,
+    "final_third_entries": 59,
+    "errors_lead_to_a_shot": 0,
+    "fouled_in_final_third": 1,
+    "touches_in_penalty_area": 16,
+    "attack": 70,
+    "ball_safe": 65,
+    "dangerous_attack": 27,
+    "attack_pct": 23,
+    "ball_safe_pct": 47,
+    "dangerous_attack_pct": 30,
+    "red_cards": 0,
+    "pass_accuracy_pct": 65.3,
+    "xg": {
+     "actual": 1.13,
+     "estimated": true
+    }
+   },
+   "away": {
+    "duels": 51,
+    "fouls": 14,
+    "passes": 503,
+    "crosses": {
+     "value": 7,
+     "total": 22,
+     "pct": 32
+    },
+    "punches": 0,
+    "tackles": 14,
+    "dribbles": {
+     "value": 6,
+     "total": 18,
+     "pct": 33
+    },
+    "offsides": 1,
+    "throw_ins": 28,
+    "clearances": 14,
+    "free_kicks": 11,
+    "goal_kicks": 2,
+    "long_balls": {
+     "value": 13,
+     "total": 28,
+     "pct": 46
+    },
+    "recoveries": 60,
+    "big_chances": 4,
+    "tackles_won": 71,
+    "total_saves": 4,
+    "total_shots": 17,
+    "aerial_duels": {
+     "value": 10,
+     "total": 13,
+     "pct": 77
+    },
+    "corner_kicks": 4,
+    "dispossessed": 6,
+    "ground_duels": {
+     "value": 32,
+     "total": 68,
+     "pct": 47
+    },
+    "yellow_cards": 3,
+    "blocked_shots": 1,
+    "interceptions": 12,
+    "total_tackles": 14,
+    "average_rating": 7.11,
+    "accurate_passes": 438,
+    "ball_possession": 65,
+    "shots_on_target": 9,
+    "goalkeeper_saves": 4,
+    "shots_inside_box": 12,
+    "shots_off_target": 7,
+    "final_third_phase": {
+     "value": 111,
+     "total": 143,
+     "pct": 78
+    },
+    "shots_outside_box": 5,
+    "big_chances_missed": 3,
+    "big_chances_scored": 1,
+    "final_third_entries": 64,
+    "errors_lead_to_a_shot": 1,
+    "fouled_in_final_third": 1,
+    "touches_in_penalty_area": 29,
+    "attack": 96,
+    "ball_safe": 76,
+    "dangerous_attack": 34,
+    "attack_pct": 42,
+    "ball_safe_pct": 37,
+    "dangerous_attack_pct": 21,
+    "red_cards": 0,
+    "pass_accuracy_pct": 87.1,
+    "xg": {
+     "actual": 2.09,
+     "estimated": true
+    }
+   },
+   "first_half": {
+    "home": {
+     "duels": 56,
+     "fouls": 7,
+     "passes": 159,
+     "crosses": {
+      "value": 1,
+      "total": 3,
+      "pct": 33
+     },
+     "tackles": 10,
+     "dribbles": {
+      "value": 3,
+      "total": 5,
+      "pct": 60
+     },
+     "offsides": 1,
+     "throw_ins": 9,
+     "clearances": 7,
+     "free_kicks": 8,
+     "goal_kicks": 5,
+     "long_balls": {
+      "value": 14,
+      "total": 41,
+      "pct": 34
+     },
+     "recoveries": 36,
+     "big_chances": 1,
+     "tackles_won": 90,
+     "total_saves": 3,
+     "total_shots": 6,
+     "aerial_duels": {
+      "value": 4,
+      "total": 8,
+      "pct": 50
+     },
+     "corner_kicks": 2,
+     "dispossessed": 4,
+     "ground_duels": {
+      "value": 21,
+      "total": 37,
+      "pct": 57
+     },
+     "yellow_cards": 2,
+     "blocked_shots": 3,
+     "interceptions": 6,
+     "total_tackles": 10,
+     "accurate_passes": 105,
+     "ball_possession": 38,
+     "shots_on_target": 2,
+     "goalkeeper_saves": 3,
+     "shots_inside_box": 4,
+     "shots_off_target": 1,
+     "shots_outside_box": 2,
+     "big_chances_missed": 1,
+     "big_chances_scored": 0,
+     "final_third_entries": 27,
+     "fouled_in_final_third": 1,
+     "pass_accuracy_pct": 66.0,
+     "xg": {
+      "actual": 0.351,
+      "estimated": true
+     },
+     "red_cards": null
+    },
+    "away": {
+     "duels": 44,
+     "fouls": 8,
+     "passes": 258,
+     "crosses": {
+      "value": 1,
+      "total": 8,
+      "pct": 13
+     },
+     "tackles": 5,
+     "dribbles": {
+      "value": 3,
+      "total": 10,
+      "pct": 30
+     },
+     "offsides": 1,
+     "throw_ins": 12,
+     "clearances": 7,
+     "free_kicks": 7,
+     "goal_kicks": 0,
+     "long_balls": {
+      "value": 8,
+      "total": 15,
+      "pct": 53
+     },
+     "recoveries": 34,
+     "big_chances": 1,
+     "tackles_won": 80,
+     "total_saves": 2,
+     "total_shots": 7,
+     "aerial_duels": {
+      "value": 4,
+      "total": 6,
+      "pct": 67
+     },
+     "corner_kicks": 2,
+     "dispossessed": 3,
+     "ground_duels": {
+      "value": 15,
+      "total": 36,
+      "pct": 42
+     },
+     "yellow_cards": 1,
+     "blocked_shots": 1,
+     "interceptions": 9,
+     "total_tackles": 5,
+     "accurate_passes": 227,
+     "ball_possession": 62,
+     "shots_on_target": 3,
+     "goalkeeper_saves": 2,
+     "shots_inside_box": 5,
+     "shots_off_target": 3,
+     "shots_outside_box": 2,
+     "big_chances_missed": 1,
+     "big_chances_scored": 0,
+     "final_third_entries": 27,
+     "fouled_in_final_third": 0,
+     "pass_accuracy_pct": 88.0,
+     "xg": {
+      "actual": 0.465,
+      "estimated": true
+     },
+     "red_cards": null
+    }
+   },
+   "second_half": {
+    "home": {
+     "duels": 43,
+     "fouls": 5,
+     "passes": 118,
+     "crosses": {
+      "value": 3,
+      "total": 8,
+      "pct": 38
+     },
+     "tackles": 8,
+     "dribbles": {
+      "value": 4,
+      "total": 5,
+      "pct": 80
+     },
+     "offsides": 0,
+     "throw_ins": 7,
+     "clearances": 16,
+     "free_kicks": 6,
+     "goal_kicks": 5,
+     "long_balls": {
+      "value": 8,
+      "total": 35,
+      "pct": 23
+     },
+     "recoveries": 23,
+     "big_chances": 1,
+     "tackles_won": 63,
+     "total_saves": 4,
+     "total_shots": 6,
+     "aerial_duels": {
+      "value": 1,
+      "total": 7,
+      "pct": 14
+     },
+     "corner_kicks": 4,
+     "dispossessed": 8,
+     "ground_duels": {
+      "value": 16,
+      "total": 33,
+      "pct": 48
+     },
+     "yellow_cards": 0,
+     "blocked_shots": 3,
+     "interceptions": 8,
+     "total_tackles": 8,
+     "accurate_passes": 76,
+     "ball_possession": 33,
+     "shots_on_target": 3,
+     "goalkeeper_saves": 4,
+     "shots_inside_box": 5,
+     "shots_off_target": 0,
+     "shots_outside_box": 1,
+     "big_chances_missed": 0,
+     "big_chances_scored": 1,
+     "final_third_entries": 32,
+     "fouled_in_final_third": 0,
+     "pass_accuracy_pct": 64.4,
+     "xg": {
+      "actual": 0.779,
+      "estimated": true
+     },
+     "red_cards": null
+    },
+    "away": {
+     "duels": 59,
+     "fouls": 6,
+     "passes": 245,
+     "crosses": {
+      "value": 6,
+      "total": 14,
+      "pct": 43
+     },
+     "tackles": 9,
+     "dribbles": {
+      "value": 3,
+      "total": 8,
+      "pct": 38
+     },
+     "offsides": 0,
+     "throw_ins": 16,
+     "clearances": 7,
+     "free_kicks": 4,
+     "goal_kicks": 2,
+     "long_balls": {
+      "value": 5,
+      "total": 13,
+      "pct": 38
+     },
+     "recoveries": 26,
+     "big_chances": 3,
+     "tackles_won": 67,
+     "total_saves": 2,
+     "total_shots": 10,
+     "aerial_duels": {
+      "value": 6,
+      "total": 7,
+      "pct": 86
+     },
+     "corner_kicks": 2,
+     "dispossessed": 3,
+     "ground_duels": {
+      "value": 17,
+      "total": 32,
+      "pct": 53
+     },
+     "yellow_cards": 2,
+     "blocked_shots": 0,
+     "interceptions": 3,
+     "total_tackles": 9,
+     "accurate_passes": 211,
+     "ball_possession": 67,
+     "shots_on_target": 6,
+     "goalkeeper_saves": 2,
+     "shots_inside_box": 7,
+     "shots_off_target": 4,
+     "shots_outside_box": 3,
+     "big_chances_missed": 2,
+     "big_chances_scored": 1,
+     "final_third_entries": 37,
+     "fouled_in_final_third": 1,
+     "pass_accuracy_pct": 86.1,
+     "xg": {
+      "actual": 1.626,
+      "estimated": true
+     },
+     "red_cards": null
+    }
+   }
+  },
+  "xg_estimated": true,
+  "shotmap": [
+   {
+    "gm": {
+     "x": 0,
+     "y": 45.8,
+     "z": 19.6
+    },
+    "xg": 0.043,
+    "gml": "low-right",
+    "min": 90,
+    "pos": {
+     "x": 8.3,
+     "y": 69.6,
+     "z": 0
+    },
+    "sit": "corner",
+    "body": "right-foot",
+    "home": true,
+    "type": "save",
+    "xgot": null,
+    "added": 6,
+    "block": {
+     "x": 0.7,
+     "y": 53.6,
+     "z": 0
+    },
+    "player_id": 241973,
+    "xg_estimated": true
+   },
+   {
+    "gm": {
+     "x": 0,
+     "y": 51.4,
+     "z": 19
+    },
+    "xg": 0.025,
+    "gml": "low-centre",
+    "min": 90,
+    "pos": {
+     "x": 28.7,
+     "y": 56.6,
+     "z": 0
+    },
+    "sit": "assisted",
+    "body": "right-foot",
+    "home": true,
+    "type": "block",
+    "xgot": null,
+    "added": 5,
+    "block": {
+     "x": 20.6,
+     "y": 54.3,
+     "z": 0
+    },
+    "player_id": 201630,
+    "xg_estimated": true
+   },
+   {
+    "gm": {
+     "x": 0,
+     "y": 48.2,
+     "z": 3.8
+    },
+    "xg": 0.046,
+    "gml": "low-centre",
+    "min": 90,
+    "pos": {
+     "x": 12.9,
+     "y": 27.3,
+     "z": 0
+    },
+    "sit": "assisted",
+    "body": "left-foot",
+    "home": false,
+    "type": "save",
+    "xgot": null,
+    "added": 2,
+    "block": {
+     "x": 1.1,
+     "y": 47.3,
+     "z": 0
+    },
+    "player_id": 1425,
+    "xg_estimated": true
+   },
+   {
+    "gm": {
+     "x": 0,
+     "y": 54.4,
+     "z": 16.5
+    },
+    "xg": 0.79,
+    "gml": "low-left",
+    "min": 89,
+    "pos": {
+     "x": 11.5,
+     "y": 50,
+     "z": 0
+    },
+    "sit": "penalty",
+    "body": "right-foot",
+    "home": false,
+    "type": "goal",
+    "xgot": null,
+    "gtype": "penalty",
+    "player_id": 6214,
+    "xg_estimated": true
+   }
+  ],
+  "momentum": [
+   {
+    "m": 1,
+    "v": 2
+   },
+   {
+    "m": 2,
+    "v": -4
+   },
+   {
+    "m": 3,
+    "v": -11
+   },
+   {
+    "m": 4,
+    "v": 11
+   }
+  ],
+  "average_positions": {},
+  "xg_per_minute": [
+   {
+    "m": 4,
+    "xg_home": 0.121,
+    "xg_away": 0.0,
+    "cum_home": 0.121,
+    "cum_away": 0.0,
+    "estimated": true
+   },
+   {
+    "m": 8,
+    "xg_home": 0.087,
+    "xg_away": 0.0,
+    "cum_home": 0.208,
+    "cum_away": 0.0,
+    "estimated": true
+   },
+   {
+    "m": 9,
+    "xg_home": 0.034,
+    "xg_away": 0.0,
+    "cum_home": 0.242,
+    "cum_away": 0.0,
+    "estimated": true
+   },
+   {
+    "m": 10,
+    "xg_home": 0.0,
+    "xg_away": 0.166,
+    "cum_home": 0.242,
+    "cum_away": 0.166,
+    "estimated": true
+   }
+  ]
+ },
+ "event": {
+  "id": 656607,
+  "league_id": 44,
+  "season_id": 2240,
+  "home_team_id": 1747,
+  "home_team": "Racing Club de France",
+  "away_team_id": 102,
+  "away_team": "Le Havre",
+  "home_coach_id": 5769,
+  "away_coach_id": 4996,
+  "home_coach": {
+   "id": 5769,
+   "name": "Guillaume Norbert",
+   "short_name": "G. Norbert",
+   "country": "France",
+   "tactical_profile": "",
+   "preferred_formation": "",
+   "pressing_intensity": null,
+   "defensive_line": "",
+   "top_styles": []
+  },
+  "away_coach": {
+   "id": 4996,
+   "name": "Valérien Ismaël",
+   "short_name": "V. Ismaël",
+   "country": "France",
+   "tactical_profile": "balanced",
+   "preferred_formation": "4-2-3-1",
+   "pressing_intensity": 0.448,
+   "defensive_line": "mid",
+   "top_styles": [
+    "park_the_bus",
+    "terrorist_fb"
+   ]
+  },
+  "referee_id": null,
+  "venue_id": null,
+  "event_date": "2026-12-19T17:00:00+00:00",
+  "status": "finished",
+  "replaced_by": null,
+  "round_number": 32,
+  "round_name": "Round of 64",
+  "group_name": null,
+  "stage": "round-of-64",
+  "stage_name": "Round of 64",
+  "round_label": "Round of 64",
+  "period": "FT",
+  "current_minute": 90,
+  "period_started_at": "2026-12-19T18:02:54Z",
+  "home_score": 1,
+  "away_score": 2,
+  "home_score_ht": 0,
+  "away_score_ht": 0,
+  "penalty_shootout": null,
+  "extra_time_score": null,
+  "is_local_derby": false,
+  "is_neutral_ground": false,
+  "travel_distance_km": null,
+  "weather": {
+   "code": 2,
+   "description": "cloudy",
+   "wind_speed": null,
+   "temperature_c": null
+  },
+  "pitch_condition": 1,
+  "attendance": null,
+  "live_websocket": true,
+  "websocket_plus": true,
+  "realtime_odds": true,
+  "highlights": [],
+  "head_to_head": {
+   "total_matches": 4,
+   "home_wins": 2,
+   "draws": 2,
+   "away_wins": 0,
+   "home_goals": 7,
+   "away_goals": 4,
+   "avg_total_goals": 2.75,
+   "home_win_rate": 0.5,
+   "away_win_rate": 0.0,
+   "recent_matches": [
+    {
+     "away": "Racing Club de France",
+     "date": "1988-03-05T15:00:00+00:00",
+     "home": "Le Havre",
+     "score": "1-1",
+     "event_id": 549828,
+     "away_score": 1,
+     "home_score": 1,
+     "away_team_id": 1747,
+     "home_team_id": 102
+    },
+    {
+     "away": "Le Havre",
+     "date": "1987-09-02T14:00:00+00:00",
+     "home": "Racing Club de France",
+     "score": "2-0",
+     "event_id": 549649,
+     "away_score": 0,
+     "home_score": 2,
+     "away_team_id": 102,
+     "home_team_id": 1747
+    },
+    {
+     "away": "Racing Club de France",
+     "date": "1986-12-05T15:00:00+00:00",
+     "home": "Le Havre",
+     "score": "2-2",
+     "event_id": 552005,
+     "away_score": 2,
+     "home_score": 2,
+     "away_team_id": 1747,
+     "home_team_id": 102
+    },
+    {
+     "away": "Le Havre",
+     "date": "1986-08-08T14:00:00+00:00",
+     "home": "Racing Club de France",
+     "score": "2-1",
+     "event_id": 551827,
+     "away_score": 1,
+     "home_score": 2,
+     "away_team_id": 102,
+     "home_team_id": 1747
+    }
+   ]
+  },
+  "has_xg": false,
+  "previous_leg_event_id": null
+ }
+}
