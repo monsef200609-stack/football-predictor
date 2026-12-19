@@ -29,6 +29,9 @@ import requests
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 LEAGUES = {"Premier League": 1, "La Liga": 3, "Serie A": 4, "Bundesliga": 5, "Ligue 1": 6}
+CUPS = {"Champions League": 7, "Europa League": 8}   # European cups: live table, results, fixtures, odds, head-to-head
+H2H_CACHE = Path("h2h.json")                          # head-to-head per upcoming cup match, fetched once a week
+H2H_PROBE = Path("h2h_probe.json")                    # one raw reply, to check the format
 
 
 def first(d, *keys, default=None):
@@ -243,14 +246,14 @@ def label(d):
     return f"{d.day} {d.strftime('%b')}"
 
 
-def build_league(api, name, lid, today):
+def build_league(api, name, lid, today, cup=False):
     standings = [parse_standing(r) for r in api.get_all(f"/leagues/{lid}/standings/", f"{name}_standings")]
     if not standings:
         raise ValueError("no standings rows returned")
     past = api.get_all("/events/", f"{name}_past", league_id=lid, limit=200,  # 70 days: enough for each team's last 5
                        date_from=str(today - timedelta(days=70)), date_to=str(today))
-    nxt = api.get_all("/events/", f"{name}_next", league_id=lid,
-                      date_from=str(today), date_to=str(today + timedelta(days=21)))
+    nxt = api.get_all("/events/", f"{name}_next", league_id=lid,  # cups pause for weeks between matchdays
+                      date_from=str(today), date_to=str(today + timedelta(days=75 if cup else 21)))
     events = [parse_event(e) for e in past + nxt]
     seen, uniq = set(), []
     for e in events:  # drop duplicates from the two overlapping queries
@@ -261,16 +264,96 @@ def build_league(api, name, lid, today):
     played = sorted((e for e in uniq if e["played"] and not e["live"]), key=lambda e: e["d"], reverse=True)
     results = sorted((e for e in uniq if e["played"]), key=lambda e: e["d"], reverse=True)[:10]
     fixtures = sorted((e for e in uniq if not e["played"] and e["d"] >= today), key=lambda e: e["d"])[:10]
-    odds, odds_info = fetch_odds(api, name, fixtures)
+    # bookmakers price cup matches only shortly before; don't spend requests on far-away ones
+    odds, odds_info = fetch_odds(api, name, [e for e in fixtures if not cup or e["d"] <= today + timedelta(days=14)])
     return (
         standings,
         [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"]), e["id"]] for e in results],
         [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None]), e["id"]] for e in fixtures],
-        fetch_splits(api, name, lid, standings),
+        {} if cup else fetch_splits(api, name, lid, standings),
         odds,
         odds_info,
         [[label(e["d"]), e["h"], e["a"], int(e["hs"]), int(e["as"])] for e in played[:200]],
+        fixtures,
     )
+
+
+def comp_of(e):
+    """Competition name of an event, when the reply says it."""
+    lg = e.get("league")
+    lid = first(e, "league_id") or (lg.get("id") if isinstance(lg, dict) else None)
+    for d in (LEAGUES, CUPS):
+        for k, v in d.items():
+            if v == lid:
+                return k
+    name = first(e, "league_name", "competition_name", "tournament_name")
+    if not name and isinstance(lg, dict):
+        name = first(lg, "name")
+    return name or ""
+
+
+def match_dicts(v, depth=0):
+    """Every object anywhere in a reply that looks like a match (has both teams and a date).
+    The head-to-head reply format is not documented, so look everywhere."""
+    out = []
+    if depth > 6:
+        return out
+    if isinstance(v, dict):
+        if first(v, "home_team", "home", "homeTeam") is not None and first(v, "away_team", "away", "awayTeam") is not None \
+                and first(v, "event_date", "date", "start_time", "kickoff") is not None:
+            return [v]
+        for x in v.values():
+            out += match_dicts(x, depth + 1)
+    elif isinstance(v, list):
+        for x in v:
+            out += match_dicts(x, depth + 1)
+    return out
+
+
+def fetch_h2h(api, fixtures, canon, today):
+    """Past meetings of the two teams for each upcoming cup match: {event id: [[iso, home, away, hs, as, comp], ...]}.
+    Cached in h2h.json and refreshed weekly, so each match costs about one request. Never raises."""
+    cache = json.loads(H2H_CACHE.read_text(encoding="utf-8")) if H2H_CACHE.exists() else {}
+    ev = cache.setdefault("ev", {})
+    info = {"asked": 0, "found": 0, "error": None}
+    keep = {}
+    for e in fixtures:
+        k = str(e.get("id") or "")
+        if not k:
+            continue
+        old = ev.get(k)
+        if old and (today - date.fromisoformat(old["d"])).days < 7:
+            keep[k] = old
+            continue
+        if info["error"] and "40" in info["error"]:
+            continue  # a plan/permission problem would repeat for every match
+        info["asked"] += 1
+        try:
+            r = api.s.get(f"{BASE}/events/{k}/h2h/", timeout=30)
+            if r.status_code >= 400:
+                info["error"] = f"HTTP {r.status_code}"
+                continue
+            data = r.json()
+        except Exception as ex:
+            info["error"] = str(ex)[:120]
+            continue
+        if not H2H_PROBE.exists():
+            H2H_PROBE.write_text(json.dumps(data, indent=1, ensure_ascii=False)[:20000], encoding="utf-8")
+        rows = []
+        for x in match_dicts(data):
+            try:
+                m = parse_event(x)
+            except Exception:
+                continue
+            if not m["played"] or m["live"] or str(m["id"]) == k or m["d"] >= today:
+                continue
+            rows.append([m["d"].isoformat(), canon(m["h"]), canon(m["a"]), int(m["hs"]), int(m["as"]), comp_of(x)])
+        rows.sort(key=lambda r: r[0], reverse=True)
+        keep[k] = {"d": today.isoformat(), "rows": rows[:10]}
+        info["found"] += bool(rows)
+    cache["ev"] = keep
+    H2H_CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return {k: v["rows"] for k, v in keep.items()}, info
 
 
 def inject(template, payload, out):
@@ -352,11 +435,12 @@ def main():
         sys.exit("Set the BSD_TOKEN environment variable first.")
     api, today = Api(token, args.debug), date.today()
     canon, unmatched = make_canon(known_names(args.template))
-    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "LF": {}, "odds_info": {}, "updated": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")}
+    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "LF": {}, "H2H": {}, "odds_info": {}, "updated": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")}
 
-    for name, lid in LEAGUES.items():
+    for name, lid in {**LEAGUES, **CUPS}.items():
         try:
-            t, r, f, ha, od, oi, lf = build_league(api, name, lid, today)
+            cup = name in CUPS
+            t, r, f, ha, od, oi, lf, fx = build_league(api, name, lid, today, cup)
             t = [[canon(x[0])] + x[1:] for x in t]
             r = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in r]
             f = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in f]
@@ -368,6 +452,12 @@ def main():
             if od:
                 payload["OD"][name] = {canon(h) + "|" + canon(a): v for (h, a), v in od.items()}
             payload["odds_info"][name] = oi
+            if cup:
+                h2h, hi = fetch_h2h(api, fx, canon, today)
+                payload["H2H"][name] = {canon(e["h"]) + "|" + canon(e["a"]): h2h[str(e["id"])]
+                                        for e in fx if str(e.get("id")) in h2h}
+                print(f"      {name} head-to-head: {hi['found']} with past meetings, {hi['asked']} asked this run"
+                      + (f" (error: {hi['error']})" if hi["error"] else ""))
             print(f"OK    {name}: {len(t)} teams, {len(r)} results, {len(f)} fixtures, "
                   f"home/away records: {'yes' if ha else 'NOT FOUND'}, "
                   f"odds: {oi['priced']}/{oi['asked']} fixtures, form: {len(lf)} past results"

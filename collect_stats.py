@@ -255,7 +255,7 @@ def main():
     canon, _ = ud.make_canon(ud.known_names("football-predictor.html"))
     today = date.today()
     season_start = date(today.year if today.month >= 7 else today.year - 1, 7, 1)
-    lid_to_name = {v: k for k, v in ud.LEAGUES.items()}
+    lid_to_name = {v: k for k, v in {**ud.LEAGUES, **ud.CUPS}.items()}
     probe = json.loads(PROBE.read_text(encoding="utf-8")) if PROBE.exists() else {}
     M, teams = store["m"], store["teams"]
     for k in [k for k, m in M.items() if is_friendly(m.get("c"))]:
@@ -269,11 +269,13 @@ def main():
 
     try:
         # 1. this season's finished league matches (every run: about 5-10 requests)
-        for name, lid in ud.LEAGUES.items():
+        for name, lid in {**ud.LEAGUES, **ud.CUPS}.items():  # every Champions/Europa League match too
             for e in api.get_all("/events/", league_id=lid, status="finished", limit=200,
                                  date_from=str(season_start), date_to=str(today)):
                 if e.get("id") is not None:
                     found[str(e["id"])] = (e, name)
+                if name in ud.CUPS:
+                    continue  # other competitions are looked up only for top-5 league teams
                 for side in ("home", "away"):
                     tid = team_id(e, side)
                     if tid:

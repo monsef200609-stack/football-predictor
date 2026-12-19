@@ -366,6 +366,19 @@ button:active:not(:disabled),.chips button:active,.anfr:active,.hc:active,.pc:ac
 @media(min-width:641px){.dy span{font-size:11px}.dy b{font-size:14.5px}}
 @media(max-width:640px){.dy b{font-size:12.5px}.dy span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Champions / Europa League: head-to-head and competition stats */
+.h2c{padding:14px}
+.h2s{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;text-align:center}.h2s>div{display:flex;flex-direction:column;gap:2px}.h2s b{font-size:26px;font-weight:800}.h2s span{font-size:11.5px;color:var(--mut)}
+.h2bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#2d2b3a;margin:10px 0 8px;gap:2px}.h2bar i{display:block}.h2bar .a{background:#e8b84a}.h2bar .d{background:#6f6c7a}.h2bar .b{background:#8f7cf0}
+.h2m{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12px;color:var(--mut);margin-bottom:6px}.h2m b{color:#fff}
+.h2r{display:grid;grid-template-columns:86px 1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #26242c;font-size:13px}
+.h2r b{background:#2d2b3a;border-radius:7px;padding:2px 9px;font-size:12.5px}.h2d{font-size:11.5px;color:var(--mut)}.h2t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.h2t.r{text-align:right}.h2t.hw{font-weight:700;color:#fff}
+.h2r em{grid-column:2/-1;font-style:normal;font-size:11px;color:#77747f;text-align:center;margin-top:-4px}
+.usc{padding:8px 14px}
+.usr{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #26242c;font-size:13px}.usr:first-child{border-top:0}
+.usr span{font-size:12px;color:var(--mut);text-align:center}.usr b:first-child{text-align:left}.usr b:last-child{text-align:right}.usr b.hi{color:#e8b84a}
+.usr.uh b{display:flex;align-items:center;gap:6px;font-size:13.5px}.usr.uh b:last-child{justify-content:flex-end}
+@media(max-width:640px){.h2r{grid-template-columns:1fr auto 1fr}.h2d{grid-column:1/-1;margin-bottom:-4px}.h2r em{grid-column:1/-1}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
@@ -831,7 +844,7 @@ const cvAt={};
 function vsel(key,cur,team){const i=VS.indexOf(cur),p=cvAt[key]??i;cvAt[key]=i;
   return`<div class='vsel' role='radiogroup' aria-label='${team} venue' data-i='${i}' style='--i:${p}'><span class='vth' aria-hidden='true'></span>${VS.map((v,j)=>`<button type='button' role='radio' aria-checked='${j===i}' tabindex='${j===i?0:-1}' data-s='${key}' data-v='${v}' title='${team}: ${VT[v]}'>${VI[v]}<span>${VL[v]}</span></button>`).join('')}</div>`}
 function setVenue(s,v){if((s==='A'?cvA:cvB)===v)return;if(s==='A')cvA=v;else cvB=v;compare();const b=document.querySelector(`#cv .vsel [data-s='${s}'][data-v='${v}']`);if(b)b.focus({preventScroll:true})}
-function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg];
+function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg];if(UE.includes(lg))anLoad();
   const chips=`<div class='chips'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}'>${k}</button>`).join('')}</div>`;
   let body=`<div class='card'>Please choose two different teams.</div>`;
   if(ia!==ib){const A=L.t[ia][0],B=L.t[ib][0],an=analyseL(lg,A,B),sA=vstats(lg,A,cvA),sB=vstats(lg,B,cvB),xA=ts(A,cvA),xB=ts(B,cvB);
@@ -846,7 +859,7 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I)+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P)+br('Loss rate',sA.lr,sB.lr,P)+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
     const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N)+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P)+br('Over 2.5 goals',xA.o,xB.o,P)+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C);
     const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td>${m.label}</td><td>${P(m.c)}${m.u>0?'*':''}</td><td>${m.f>50?'\u2013':m.f.toFixed(2)}</td>${otd(lg,A,B,m)}<td>${P(m.cmin)}</td><td>${P(m.nb)}</td></tr>`).join('');
-    body=head+ctx+pbox+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div><h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
+    body=head+ctx+pbox+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
   $('cv').innerHTML=chips+body;
   document.querySelectorAll('#cv .chips button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;build();run();compare();renderNav()});
   document.querySelectorAll('#cv .vsel').forEach(g=>{void g.offsetWidth;g.style.setProperty('--i',g.dataset.i);
@@ -922,6 +935,39 @@ function l5box(k,n,v){const L=lastN(k,n,v),VT2={all:'all matches',home:'home mat
   <div class='l5sum'><b>${w}</b>W <b>${d}</b>D <b>${l}</b>L · scored <b>${gf}</b> · conceded <b>${ga}</b></div>
   ${rs.map(x=>`<div class='l5r'><i class='fp ${x.r}'>${x.r}</i><span class='l5d'>${String(x.m[0])}</span><span class='l5o' data-o='${x.o}'><em class='l5v'>${x.h?'H':'A'}</em>${bdg(x.o,18)}<span>${x.o}</span></span><b class='l5s ${x.r}'>${x.gf} - ${x.ga}</b></div>`).join('')}
   ${rs.length<5?`<p class='note' style='margin:8px 0 0'>Only ${rs.length} ${v==='all'?'':VT2[v].replace(' matches','')+' '}match${rs.length>1?'es':''} in the last 70 days.</p>`:''}</div>`}
+/* ===== Champions / Europa League match screen: head-to-head and competition stats ===== */
+function h2hOf(k,A,B){const H=LIVE&&LIVE.H2H&&LIVE.H2H[k];if(!H)return{st:'wait'};const r=H[A+'|'+B]||H[B+'|'+A];return r?{st:'ok',rows:r}:{st:'nofx'}}
+const isoDay=iso=>{const d=new Date(iso+'T12:00:00Z');return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+function h2hBox(k,A,B){const h=h2hOf(k,A,B);
+  if(h.st!=='ok')return`<div class='card note'>${h.st==='wait'?'Head-to-head arrives with the next data update.':`Head-to-head is shown for upcoming ${k} matches.`}</div>`;
+  const R=h.rows;if(!R.length)return`<div class='card note'>No previous meetings between ${A} and ${B} in the data.</div>`;
+  let wa=0,wb=0,dr=0,g=0,bt=0,o25=0;for(const m of R){const ga=m[1]===A?m[3]:m[4],gb=m[1]===A?m[4]:m[3];ga>gb?wa++:gb>ga?wb++:dr++;g+=m[3]+m[4];if(m[3]&&m[4])bt++;if(m[3]+m[4]>2)o25++}
+  const n=R.length,seg=(x,c)=>x?`<i class='${c}' style='flex:${x}'></i>`:'';
+  return`<div class='card h2c'><div class='h2s'><div><b>${wa}</b><span>${A} wins</span></div><div><b>${dr}</b><span>Draws</span></div><div><b>${wb}</b><span>${B} wins</span></div></div>
+   <div class='h2bar'>${seg(wa,'a')}${seg(dr,'d')}${seg(wb,'b')}</div>
+   <div class='h2m'><span>Goals per match <b>${(g/n).toFixed(1)}</b></span><span>Both teams scored <b>${bt}/${n}</b></span><span>Over 2.5 <b>${o25}/${n}</b></span></div>
+   ${R.map(m=>`<div class='h2r'><span class='h2d'>${isoDay(m[0])}</span><span class='h2t r${m[3]>m[4]?' hw':''}'>${m[1]}</span><b>${m[3]} - ${m[4]}</b><span class='h2t${m[4]>m[3]?' hw':''}'>${m[2]}</span><em>${m[5]||''}</em></div>`).join('')}
+   <p class='note' style='margin:8px 0 0'>Last ${n} meeting${n>1?'s':''} in all competitions, newest first.</p></div>`}
+/* one team's numbers in this competition this season */
+function ueStats(k,n){const M=anMatches().filter(m=>m.c===k&&(m.h===n||m.a===n)),x={n:M.length};if(!M.length)return x;
+  let w=0,d=0,gf=0,ga=0,bt=0,o25=0,cs=0,fh=0,fhn=0;for(const m of M){const H=m.h===n,f=H?m.s[0]:m.s[1],a=H?m.s[1]:m.s[0];f>a?w++:f===a&&d++;gf+=f;ga+=a;if(f&&a)bt++;if(f+a>2)o25++;if(!a)cs++;if(m.ht){fh+=m.ht[0]+m.ht[1];fhn++}}
+  Object.assign(x,{w,d,l:M.length-w-d,gf:gf/M.length,ga:ga/M.length,bt:bt/M.length,o25:o25/M.length,cs:cs/M.length,fh:fhn?fh/fhn:null});
+  const S=M.filter(m=>m.f),sum=(f)=>S.reduce((t,m)=>t+f(m,m.h===n),0)/S.length;x.sn=S.length;
+  if(S.length){x.cf=sum((m,H)=>m.f.cor[H?0:1]);x.ca=sum((m,H)=>m.f.cor[H?1:0]);x.sf=sum((m,H)=>m.f.sot[H?0:1]);x.sa=sum((m,H)=>m.f.sot[H?1:0]);x.cd=sum((m,H)=>m.f.yc[H?0:1]+(m.f.rc?m.f.rc[H?0:1]:0))}
+  return x}
+function ueStatsBox(k,A,B){const a=ueStats(k,A),b=ueStats(k,B);
+  if(!a.n&&!b.n)return`<div class='card note'>No ${k} matches loaded for these teams yet.</div>`;
+  const P=v=>v==null?'\u2013':pc(v)+'%',F=v=>v==null?'\u2013':v.toFixed(1),N=v=>v==null?'\u2013':v.toFixed(2);
+  const row=(l,x,y,f,lowGood)=>{const ok=x!=null&&y!=null&&x!==y,aw=ok&&(lowGood?x<y:x>y),bw=ok&&!aw;return`<div class='usr'><b class='${aw?'hi':''}'>${f(x)}</b><span>${l}</span><b class='${bw?'hi':''}'>${f(y)}</b></div>`};
+  const rec=t=>t.n?`${t.w}W ${t.d}D ${t.l}L`:'\u2013';
+  const loading=!STATS,det=(a.sn||b.sn);
+  return`<div class='card usc'><div class='usr uh'><b>${bdg(A,20)} ${A}</b><span></span><b>${B} ${bdg(B,20)}</b></div>
+   <div class='usr'><b>${rec(a)}</b><span>Played ${a.n} \u00b7 ${b.n}</span><b>${rec(b)}</b></div>
+   ${row('Goals scored / game',a.gf,b.gf,N)}${row('Goals conceded / game',a.ga,b.ga,N,1)}${row('Both teams scored',a.bt,b.bt,P)}${row('Over 2.5 goals',a.o25,b.o25,P)}${row('Clean sheets',a.cs,b.cs,P)}${row('1st-half goals / game',a.fh,b.fh,F)}
+   ${det?row('Corners won / game',a.cf,b.cf,F)+row('Corners conceded / game',a.ca,b.ca,F,1)+row('Shots on target / game',a.sf,b.sf,F)+row('Shots on target against',a.sa,b.sa,F,1)+row('Cards / game',a.cd,b.cd,F,1)
+      :`<p class='note' style='margin:8px 0 0'>${loading?'Loading corners, shots and cards\u2026':`Corners, shots and cards for ${k} matches arrive with the next updates.`}</p>`}
+   <p class='note' style='margin:8px 0 0'>${k} matches this season only.${det?` Corners, shots and cards from ${a.sn} and ${b.sn} matches with detailed statistics.`:''} Gold: the better number.</p></div>`}
+function ueBlock(k,A,B){return`<h2 class='sech'>Head-to-head</h2>${h2hBox(k,A,B)}<h2 class='sech'>${k} stats this season</h2>${ueStatsBox(k,A,B)}`}
 /* ===== Analyzer: how often did it happen? Team rankings from per-match stats (stats.json, written by collect_stats.py) ===== */
 const AN={lg:'Premier League',mk:'goals',side:'total',ov:2.5,un:null,out:null,half:'f',comp:'league',n:10,ven:'all',mode:'rank',fx:null};
 let STATS=null,stLoad=false;
@@ -933,7 +979,7 @@ function anLines(mk,side,half){const H=half!=='f',T=side==='total';
     cor:T?(H?[2.5,3.5,4.5,5.5,6.5]:[6.5,7.5,8.5,9.5,10.5,11.5,12.5]):(H?[.5,1.5,2.5,3.5,4.5]:[2.5,3.5,4.5,5.5,6.5,7.5]),
     cards:T?(H?[.5,1.5,2.5,3.5]:[1.5,2.5,3.5,4.5,5.5,6.5]):(H?[.5,1.5,2.5]:[.5,1.5,2.5,3.5])};return L[mk]||[]}
 function anLoad(){if(STATS||stLoad)return;stLoad=true;
-  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{if(v==='analyzer')renderAn()})}
+  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{if(v==='analyzer')renderAn();else if(v==='compare'&&UE.includes(lg))compare()})}
 /* every match as {c,d,h,a,s,ht,f,h1,h2}; without stats.json, the 70-day results (scores only) */
 /* every match as {c,d,h,a,s,ht,f,h1,h2}: the collected statistics plus the 70-day league results
    (scores only) for matches not collected yet, so goals/BTTS/results always have enough matches */

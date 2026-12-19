@@ -50,6 +50,8 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add index.html football_data.json picks.json
+          git add h2h.json 2>/dev/null || true
+          git add h2h_probe.json 2>/dev/null || true
           git add stats.json
           git add stats_probe.json 2>/dev/null || true
           git commit -m "Hourly data update" || exit 0
