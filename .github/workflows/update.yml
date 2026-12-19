@@ -33,6 +33,11 @@ jobs:
         continue-on-error: true
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+      - name: Collect match statistics (Analyzer)
+        run: python collect_stats.py
+        continue-on-error: true
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
       - name: Save debug files
         if: always()
         uses: actions/upload-artifact@v4
@@ -45,6 +50,8 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add index.html football_data.json picks.json
+          git add stats.json
+          git add stats_probe.json 2>/dev/null || true
           git commit -m "Hourly data update" || exit 0
           git pull --rebase origin main
           git push

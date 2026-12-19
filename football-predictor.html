@@ -249,6 +249,43 @@ body[data-nb='1'] .nbar{display:flex}
 #ntitle{min-width:0;font-size:15px;font-weight:700;color:#cfcdd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:820px){.nbar{margin:-16px -12px 12px;padding:8px 12px}}
 @media(max-width:640px){.nbar{margin:-14px -12px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}#ntitle{font-size:14px}}
+/* analyzer */
+#av{display:none}body[data-v=analyzer] #av{display:block}
+body[data-v=analyzer] .w>*:not(#av):not(.nbar){display:none!important}
+#anb{display:none;align-items:center;gap:7px;flex:none;border:1px solid #6b5420;background:linear-gradient(160deg,#2a2314,#17151b);color:#e8b84a;font:inherit;font-weight:800;font-size:13px;padding:9px 14px;border-radius:99px;cursor:pointer}
+#anb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#anb:hover{border-color:#e8b84a}
+body[data-v=home] #anb{display:inline-flex}
+@media(max-width:640px){#anb span{display:none}#anb{padding:9px}}
+.anhd h1{margin:0;font-size:26px;letter-spacing:-.5px}.anhd{margin:4px 2px 12px}
+.anl button{display:inline-flex;align-items:center;gap:6px}
+.anst{padding:6px 16px}
+.ans{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #26242c}
+.anu{flex:none;width:26px;height:26px;border-radius:50%;background:#2d2b3a;color:#e8b84a;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.anb{flex:1;min-width:0}.anb>b{display:block;font-size:13px;margin-bottom:8px}.anb small{display:block;color:var(--mut);font-size:11.5px;margin-top:6px}
+.anc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.anc button,.ano button{border:1px solid var(--bd);background:#1f1d27;color:#cfcdd6;padding:7px 13px;border-radius:99px;font:inherit;font-size:12.5px;cursor:pointer}
+.anc button.on,.ano button.on{border-color:#e8b84a;background:rgba(232,184,74,.14);color:#fff;font-weight:700}
+.anc button:disabled{opacity:.4;cursor:default}
+.anf{display:inline-flex;gap:0;margin-left:auto;border:1px solid var(--bd);border-radius:99px;padding:2px;background:#17151b}
+.anf button{border:0;background:none;padding:6px 12px}.anf button.on{background:#2d2b3a;border:0}
+.anx{font-size:12px;color:#77747f}
+.ano{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 0}.ano span{font-size:12px;color:var(--mut);margin:0 2px 0 6px}.ano span:first-child{margin-left:0}
+.anh{display:flex;align-items:center;margin:16px 2px 10px}.anh b{display:block;font-size:15px}.anh small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.anlst{padding:4px 8px}
+.anr{display:grid;grid-template-columns:28px minmax(120px,1.3fr) minmax(120px,1.2fr) 52px minmax(90px,1fr) 58px;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #26242c;font-size:13px}
+.anr:last-child{border-bottom:0}.anr.hd{font-size:11px;color:var(--mut);padding:8px 6px}
+.anr.na{opacity:.45}
+.anrk{color:var(--mut);font-weight:700;text-align:center}
+.anrt{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer;font-weight:600}.anrt>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.anrt:hover>span{color:#e8b84a}
+.anrd{display:flex;gap:3px}.anrd i{width:11px;height:16px;border-radius:3px;background:#3a3746}.anrd i.y{background:#2fc777}.anrd i.n{background:#e4504f}
+.anrh{color:var(--mut);font-size:12px}.anrh b{color:#fff}
+.anrp{position:relative;display:flex;align-items:center;height:22px;background:#26242c;border-radius:7px;overflow:hidden}
+.anrp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(232,184,74,.28),rgba(232,184,74,.5));border-radius:7px}
+.anrp b{position:relative;z-index:1;padding-left:8px;font-size:12.5px}.anrp b.hi{color:#7de8ad}.anrp b.lo{color:#ff9a9a}
+.anra{font-size:11.5px;color:var(--mut);text-align:right}
+.ane b{font-size:15px}.ane p{margin:6px 0 0;font-size:13px;color:var(--mut);line-height:1.5}
+@media(max-width:640px){.anst{padding:4px 12px}.anf{margin-left:0}
+.anr{grid-template-columns:22px 1fr 44px 74px;gap:8px;font-size:12.5px}.anrd,.anra{display:none}.anr.hd span:nth-child(3),.anr.hd span:nth-child(6){display:none}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
@@ -316,10 +353,10 @@ body[data-nb='1'] .nbar{display:flex}
 <aside class='side'><div class='logo'><img src='icon.svg' alt='' width='36' height='36'><span>Foot<b>Edge</b></span></div><nav id='nav'></nav><div class='sidefoot'>Poisson model · data from Bzzoiro Sports Data. Probabilities, not guarantees.</div></aside>
 <div class="w">
 <div class='nbar' id='nbar'><button type='button' id='nback' aria-label='Go back'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg><span>Back</span></button><b id='ntitle'></b></div>
-<div class='top'><div><h1>Match predictions</h1><div class='subl'>Top 5 leagues · tap any row for the full analysis</div></div><img class='brandm' src='icon.svg' alt='FootEdge'><input id='q' placeholder='Search team…'><button id='cal' aria-label='Jump to today'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg></button></div>
+<div class='top'><div><h1>Match predictions</h1><div class='subl'>Top 5 leagues · tap any row for the full analysis</div></div><img class='brandm' src='icon.svg' alt='FootEdge'><input id='q' placeholder='Search team…'><button id='anb' type='button' aria-label='Open the Analyzer'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/><circle cx='16' cy='9' r='2.2'/></svg><span>Analyzer</span></button><button id='cal' aria-label='Jump to today'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg></button></div>
 <div class="sub">Poisson model · standings and goals as of 18 December 2026</div>
 <div class="tabs" id="tabs"></div>
-<section id="hv"></section><section id="mx"></section><section id="tv"></section>
+<section id="hv"></section><section id="mx"></section><section id="tv"></section><section id="av"></section>
 <h2 class='sec'>Match analysis</h2>
 <div class="pick">
 <div><label>Home team</label><select id="H"></select></div>
@@ -471,7 +508,7 @@ const ico=(k,s=32)=>{if(LL[k])return`<span class='lgo' style='width:${s}px;heigh
 const bdg=(n,s=22)=>{if(LOGO[n])return`<img src='${LOGO[n]}' width='${s}' height='${s}' alt='' style='object-fit:contain;flex:none'>`;let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const i=n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';return`<span class='bd' style='width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:hsl(${h} 55% 38%)'>${i}</span>`};
 /* ===== navigation history: Back button + phone/browser back ===== */
 let navD=0,navR=false,navCur=null;
-function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd,tvm,cvA,cvB,trs,trv,d:navD}}
+function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd,tvm,cvA,cvB,trs,trv,an:{...AN},d:navD}}
 function navMark(){if(!navR)navCur=snap();updBar()}
 function setV(x,root){
   if(!navR&&navCur)history.replaceState({...navCur,y:window.scrollY},'');
@@ -479,13 +516,13 @@ function setV(x,root){
   if(!navR){if(root)navD=0;else navD++;navCur=snap();if(root)history.replaceState(navCur,'');else history.pushState(navCur,'')}
   updBar()}
 function navGo(s){navR=true;
-  try{navD=s.d||0;lg=s.lg;lt=s.lt;cur=s.cur;mt=s.mt;fl=s.fl;dt=s.dt;pfl=s.pfl;trs=s.trs||'lg';trv=!!s.trv;hd=s.hd;tvm=s.tvm;cvA=s.cvA;cvB=s.cvB;
+  try{navD=s.d||0;lg=s.lg;lt=s.lt;cur=s.cur;mt=s.mt;fl=s.fl;dt=s.dt;pfl=s.pfl;trs=s.trs||'lg';trv=!!s.trv;if(s.an)Object.assign(AN,s.an);hd=s.hd;tvm=s.tvm;cvA=s.cvA;cvB=s.cvB;
     build();$('H').value=s.H;$('A').value=s.A;run();setV(s.v);mx();navCur={...s};delete navCur.y}
   finally{navR=false}
   window.scrollTo(0,s.y||0);updBar()}
 function navBack(){if(navD>0)history.back();else{setV('home',true);mx()}}
 function updBar(){const on=navD>0;document.body.dataset.nb=on?'1':'';if(!on)return;
-  let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;
+  let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;else if(v==='analyzer')t='Analyzer';
   else if(v==='compare'){const T=D[lg].t,a=T[+$('H').value],b=T[+$('A').value];t=a&&b&&a!==b?a[0]+' vs '+b[0]:'Compare'}
   $('ntitle').textContent=t||''}
 function order(){return D[lg].t.map(t=>({n:t[0],w:t[1],d:t[2],l:t[3],gf:t[4],ga:t[5],p:t[1]+t[2]+t[3],pt:3*t[1]+t[2]})).sort((a,b)=>b.pt-a.pt||((b.gf??0)-(b.ga??0))-((a.gf??0)-(a.ga??0))||(b.gf??0)-(a.gf??0))}
@@ -494,12 +531,12 @@ function ts(n,m){const L=D[lg],S=strengths(L),s=S.find(z=>z.n===n),H=m==='home',
   for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pm(lf,i)*pm(la,j)*tau(i,j,lf,la,ENG.rho);if(i>j)w+=p;else if(i===j)dr+=p;else lo+=p}
   const T=w+dr+lo,vf=H?1.08:A?.92:1;
   return{lf,la,w:w/T,d:dr/T,l:lo/T,o:ov(lf+la,2.5),bt:(1-Math.exp(-lf))*(1-Math.exp(-la)),cs:Math.exp(-la),cf:L.c/2*vf*Math.sqrt(s.a),ca:L.c/2*(2-vf)*Math.sqrt(s.d)}}
-const IC={m:"<svg viewBox='0 0 24 24'><rect x='2.5' y='5.5' width='19' height='13' rx='2.5'/><path d='M12 5.5v13'/><circle cx='12' cy='12' r='2.6'/><path d='M2.5 9.5h2.8v5H2.5M21.5 9.5h-2.8v5h2.8'/></svg>",s:"<svg viewBox='0 0 24 24'><path d='M3 20h18M3 20v-6h5v6M8 20V11h8v9M16 20v-4h5v4'/><path d='M12 3.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z'/></svg>",p:"<svg viewBox='0 0 24 24'><path d='M3 17l5-6 4 3 8-9'/><path d='M15 5h5v5'/><path d='M3 21h18'/></svg>",c:"<svg viewBox='0 0 24 24'><path d='M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4'/></svg>"};
+const IC={a:"<svg viewBox='0 0 24 24'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/><circle cx='16' cy='9' r='2.2'/></svg>",m:"<svg viewBox='0 0 24 24'><rect x='2.5' y='5.5' width='19' height='13' rx='2.5'/><path d='M12 5.5v13'/><circle cx='12' cy='12' r='2.6'/><path d='M2.5 9.5h2.8v5H2.5M21.5 9.5h-2.8v5h2.8'/></svg>",s:"<svg viewBox='0 0 24 24'><path d='M3 20h18M3 20v-6h5v6M8 20V11h8v9M16 20v-4h5v4'/><path d='M12 3.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z'/></svg>",p:"<svg viewBox='0 0 24 24'><path d='M3 17l5-6 4 3 8-9'/><path d='M15 5h5v5'/><path d='M3 21h18'/></svg>",c:"<svg viewBox='0 0 24 24'><path d='M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4'/></svg>"};
 function renderNav(){
-  const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['cmp','Compare','c',v==='compare']];
+  const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['cmp','Compare','c',v==='compare'],['an','Analyzer','a',v==='analyzer']];
   $('nav').innerHTML=T.map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
   document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;
-    if(g==='home'){setV('home',true)}else if(g==='cmp'){setV('compare',true)}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league',true)}
+    if(g==='home'){setV('home',true)}else if(g==='cmp'){setV('compare',true)}else if(g==='an'){setV('analyzer',true)}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league',true)}
     mx()})}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dk=d=>d.getDate()+' '+MON[d.getMonth()];
@@ -532,6 +569,7 @@ function renderHome(soft){
 function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(b&&st)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.clientWidth/2,behavior:smooth?'smooth':'auto'})}
 function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});centerDay(sel,true);renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
 $('cal').onclick=()=>{hd=null;setV('home',true);mx()};
+$('anb').onclick=()=>{setV('analyzer',true);mx()};
 function openTeam(n){cur=n;tvm='all';setV('team');mx()}
 function openCmp(h,a){const nm=D[lg].t.map(t=>t[0]);$('H').value=nm.indexOf(h);$('A').value=nm.indexOf(a);run();setV('compare');mx()}
 function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
@@ -539,7 +577,7 @@ function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
 function mxList(a,res){$('pp').innerHTML=`<div class='card'>${a.map(m=>`<div class='mr' data-h='${m[1]}' data-a='${m[2]}'><span class='md'>${m[0]}</span><span class='mh t' data-n='${m[1]}'>${m[1]}${bdg(m[1],18)}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma t' data-n='${m[2]}'>${bdg(m[2],18)}${m[2]}</span>${!res&&m[3]!=null?`<small>Provider forecast ${m[3]}% · ${m[4]}% · ${m[5]}%</small>`:''}${res?pkLine(lg,m):oddsRow(lg,m[1],m[2])}</div>`).join('')}</div><p class='note'>${res?'Latest results. Where FootEdge made a pick before kick-off, it is marked won or lost.':'Next fixtures.'} Tap a team for its stats, or a match to compare the two sides.</p>`;
   document.querySelectorAll('#pp .mr').forEach(r=>r.onclick=()=>openCmp(r.dataset.h,r.dataset.a))}
 function mx(){
-  renderNav();navMark();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();
+  renderNav();navMark();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();if(v==='analyzer')return renderAn();
   $('mx').innerHTML=`<div class='lsw'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}' aria-label='${k}'>${ico(k,34)}</button>`).join('')}</div><div class='lh'>${ico(lg,56)}<div><h2>${lg}${flag(lg)}</h2><div class='subl'>${D[lg].t.length} teams · predictions, standings, results and fixtures</div></div></div>${lprof(lg)}<div class='chips lts'>${[['stand','Standings'],['pred','Predictions'],['rec','Track record'],['res','Results'],['fix','Fixtures']].map(([k,n])=>`<button class='${lt===k?'on':''}' data-t='${k}'>${n}</button>`).join('')}</div><div id='pp'></div>`;
   document.querySelectorAll('.lts button').forEach(b=>b.onclick=()=>{lt=b.dataset.t;mx()});
   document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;mt='f';fl='all';dt='all';$('q').value='';build();run();mx()});
@@ -795,6 +833,78 @@ function l5box(k,n,v){const L=lastN(k,n,v),VT2={all:'all matches',home:'home mat
   <div class='l5sum'><b>${w}</b>W <b>${d}</b>D <b>${l}</b>L · scored <b>${gf}</b> · conceded <b>${ga}</b></div>
   ${rs.map(x=>`<div class='l5r'><i class='fp ${x.r}'>${x.r}</i><span class='l5d'>${String(x.m[0])}</span><span class='l5o' data-o='${x.o}'><em class='l5v'>${x.h?'H':'A'}</em>${bdg(x.o,18)}<span>${x.o}</span></span><b class='l5s ${x.r}'>${x.gf} - ${x.ga}</b></div>`).join('')}
   ${rs.length<5?`<p class='note' style='margin:8px 0 0'>Only ${rs.length} ${v==='all'?'':VT2[v].replace(' matches','')+' '}match${rs.length>1?'es':''} in the last 70 days.</p>`:''}</div>`}
+/* ===== Analyzer: how often did it happen? Team rankings from per-match stats (stats.json, written by collect_stats.py) ===== */
+const AN={lg:'Premier League',mk:'goals',side:'total',ov:2.5,un:null,out:null,half:'f',comp:'league',n:10,ven:'all'};
+let STATS=null,stLoad=false;
+const AMK={goals:{n:'Goals',k:'g'},sot:{n:'Shots on target',k:'sot'},cor:{n:'Corners',k:'cor'},cards:{n:'Cards',k:'cards',hint:'Yellow and red cards (each card counts 1)'},btts:{n:'Both teams to score',out:['Yes','No']},win:{n:'Match result',out:['Win','Draw','Loss','Win or draw','Draw or loss']}};
+const AHALF={f:'Full match',h1:'1st half',h2:'2nd half'},ASIDE={team:'Team',against:'Conceded',total:'Match total'};
+function anLines(mk,side,half){const H=half!=='f',T=side==='total';
+  const L={goals:T?(H?[.5,1.5,2.5,3.5]:[.5,1.5,2.5,3.5,4.5,5.5]):(H?[.5,1.5,2.5]:[.5,1.5,2.5,3.5]),
+    sot:T?(H?[2.5,3.5,4.5,5.5,6.5]:[5.5,6.5,7.5,8.5,9.5,10.5,11.5]):(H?[.5,1.5,2.5,3.5]:[1.5,2.5,3.5,4.5,5.5,6.5]),
+    cor:T?(H?[2.5,3.5,4.5,5.5,6.5]:[6.5,7.5,8.5,9.5,10.5,11.5,12.5]):(H?[.5,1.5,2.5,3.5,4.5]:[2.5,3.5,4.5,5.5,6.5,7.5]),
+    cards:T?(H?[.5,1.5,2.5,3.5]:[1.5,2.5,3.5,4.5,5.5,6.5]):(H?[.5,1.5,2.5]:[.5,1.5,2.5,3.5])};return L[mk]||[]}
+function anLoad(){if(STATS||stLoad)return;stLoad=true;
+  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{if(v==='analyzer')renderAn()})}
+/* every match as {c,d,h,a,s,ht,f,h1,h2}; without stats.json, the 70-day results (scores only) */
+function anMatches(){const M=STATS&&STATS.m?Object.values(STATS.m):[];if(M.length)return M;
+  const out=[];for(const k in (LIVE&&LIVE.LF)||{})LIVE.LF[k].forEach((m,i)=>out.push({c:k,d:'',o:i,h:m[1],a:m[2],s:[m[3],m[4]]}));return out}
+const anHas=()=>!!(STATS&&STATS.m&&Object.keys(STATS.m).length);
+/* goals for a half as [home, away] */
+function anGoals(m,half){if(half==='f')return m.s;if(!m.ht)return null;return half==='h1'?m.ht:[m.s[0]-m.ht[0],m.s[1]-m.ht[1]]}
+function anPair(m,mk,half){if(mk==='goals'||mk==='btts'||mk==='win')return anGoals(m,half);
+  const b=m[half];if(!b)return null;if(mk==='cards'){const y=b.yc,r=b.rc;return y&&r?[y[0]+r[0],y[1]+r[1]]:y||null}return b[mk]||null}
+/* the value (number) or outcome (true/false) for team n in match m; null when the data is missing */
+function anVal(m,n,a){const p=anPair(m,a.mk,a.half);if(!p)return null;const H=m.h===n,me=H?p[0]:p[1],op=H?p[1]:p[0];
+  if(a.mk==='btts'){const y=p[0]>0&&p[1]>0;return{hit:a.out==='No'?!y:y}}
+  if(a.mk==='win'){const r=me>op?'Win':me<op?'Loss':'Draw',o=a.out;return{hit:o===r||(o==='Win or draw'&&r!=='Loss')||(o==='Draw or loss'&&r!=='Win'),r}}
+  const x=a.side==='team'?me:a.side==='against'?op:p[0]+p[1];return{x,hit:a.ov!=null?x>a.ov:a.un!=null?x<a.un:false}}
+function anRank(a){const all=anMatches(),T=(D[a.lg]||{t:[]}).t.map(t=>t[0]);
+  return T.map(n=>{let L=all.filter(m=>(m.h===n||m.a===n)&&(a.comp==='all'||m.c===a.lg)&&(a.ven==='all'||(a.ven==='home'?m.h===n:m.a===n)));
+    L.sort((x,y)=>x.d===y.d?(x.o||0)-(y.o||0):(x.d<y.d?1:-1));
+    const R=[];for(const m of L){const r=anVal(m,n,a);if(r){R.push({m,r});if(a.n&&R.length>=a.n)break}}
+    const hits=R.filter(x=>x.r.hit).length,xs=R.filter(x=>x.r.x!=null);
+    return{n,R,hits,cnt:R.length,pct:R.length?hits/R.length:null,avg:xs.length?xs.reduce((s,x)=>s+x.r.x,0)/xs.length:null}})
+   .sort((x,y)=>(y.pct??-1)-(x.pct??-1)||y.cnt-x.cnt||((a.un!=null?(x.avg??0)-(y.avg??0):(y.avg??0)-(x.avg??0))))}
+function anDesc(a){const mk=AMK[a.mk],sel=mk.out?(a.out||'\u2026'):(a.ov!=null?'Over '+a.ov:a.un!=null?'Under '+a.un:'\u2026');
+  const what=mk.out?(a.mk==='btts'?'Both teams to score: '+sel:'Result: '+sel):`${sel} ${mk.n.toLowerCase()} (${a.side==='team'?'team':a.side==='against'?'conceded':'match total'})`;
+  return`${what} \u00b7 ${AHALF[a.half]} \u00b7 ${a.n?'last '+a.n:'all'} ${a.comp==='league'?'league':''} matches${a.ven!=='all'?' \u00b7 '+a.ven+' only':''}`}
+function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
+  const needStats=!['goals','btts','win'].includes(a.mk)||a.half!=='f'||a.comp==='all';
+  const ch=(key,val,lab,on,dis)=>`<button type='button' class='${on?'on':''}' data-k='${key}' data-v='${val}'${dis?' disabled':''}>${lab}</button>`;
+  const step=(i,t,body,note)=>`<div class='ans'><span class='anu'>${i}</span><div class='anb'><b>${t}</b><div class='anc'>${body}</div>${note?`<small>${note}</small>`:''}</div></div>`;
+  const lines=mk.out?[]:anLines(a.mk,a.side,a.half),fmt=x=>String(x).replace('.',',');
+  const s1=Object.entries(AMK).map(([k,m])=>ch('mk',k,m.n,a.mk===k)).join('')+(mk.out?'':`<span class='anf'>${Object.entries(ASIDE).map(([k,l])=>ch('side',k,l,a.side===k)).join('')}</span>`);
+  const s2=mk.out?mk.out.map(o=>ch('out',o,o,a.out===o)).join(''):lines.map(x=>ch('ov',x,'Over '+fmt(x),a.ov===x)).join('');
+  const s3=mk.out?`<span class='anx'>Not used for this market</span>`:lines.map(x=>ch('un',x,'Under '+fmt(x),a.un===x)).join('');
+  const s4=Object.entries(AHALF).map(([k,l])=>ch('half',k,l,a.half===k)).join('');
+  const s5=ch('comp','league','League only',a.comp==='league')+ch('comp','all','All competitions',a.comp==='all');
+  const opt=`<div class='ano'><span>Matches</span>${[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']].map(([k,l])=>ch('n',k,l,a.n===k)).join('')}<span>Venue</span>${[['all','All'],['home','Home'],['away','Away']].map(([k,l])=>ch('ven',k,l,a.ven===k)).join('')}</div>`;
+  const leagues=`<div class='chips anl'>${NAV.filter(([k])=>LIVE&&LIVE.D&&LIVE.D[k]).map(([k])=>`<button type='button' class='${a.lg===k?'on':''}' data-lg='${k}'>${ico(k,20)} ${k}</button>`).join('')}</div>`;
+  const ready=mk.out?!!a.out:(a.ov!=null||a.un!=null);
+  let res='';
+  if(loading)res=`<div class='card note'>Loading match statistics\u2026</div>`;
+  else if(needStats&&!has)res=`<div class='card ane'><b>Match statistics are being collected</b><p>Shots on target, corners, cards, halves and other competitions arrive with the next updates (this season\u2019s matches are added in batches). Until then you can analyse <b>goals, both teams to score and results</b> for the <b>full match</b> in <b>league</b> matches.</p></div>`;
+  else if(!ready)res=`<div class='card note'>${mk.out?'Choose an outcome in step 2.':'Choose an Over line (step 2) or an Under line (step 3).'}</div>`;
+  else{const R=anRank(a),tot=R.reduce((s,r)=>s+r.cnt,0),th=R.reduce((s,r)=>s+r.hits,0);
+    const row=(r,i)=>`<div class='anr${r.cnt?'':' na'}'><span class='anrk'>${r.cnt?i+1:'\u2013'}</span><span class='anrt t' data-n='${r.n}'>${bdg(r.n,22)}<span>${r.n}</span></span>
+      <span class='anrd'>${r.R.slice(0,10).map(x=>`<i class='${x.r.hit?'y':'n'}' title='${x.m.h} ${x.m.s[0]}-${x.m.s[1]} ${x.m.a}${x.r.x!=null?' \u00b7 '+x.r.x:''}${x.m.c!==a.lg?' \u00b7 '+x.m.c:''}'></i>`).join('')}</span>
+      <span class='anrh'>${r.cnt?`<b>${r.hits}</b>/${r.cnt}`:'no data'}</span>
+      <span class='anrp'>${r.cnt?`<b class='${r.pct>=.7?'hi':r.pct<=.3?'lo':''}'>${pc(r.pct)}%</b><i style='width:${r.pct*100}%'></i>`:''}</span>
+      <span class='anra'>${r.avg!=null?'avg '+r.avg.toFixed(1):''}</span></div>`;
+    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
+    <div class='card anlst'><div class='anr hd'><span>#</span><span>Team</span><span>Latest, newest first</span><span>Hits</span><span>Rate</span><span></span></div>${R.map(row).join('')}</div>
+    <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'?' at '+a.ven:''} that have this statistic. Green squares: it happened; red: it didn\u2019t. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
+  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick a market and see how often it happened for every team.</div></div></div>${leagues}
+   <div class='card anst'>${step(1,'Market',s1,mk.hint||'')}${step(2,mk.out?'Outcome':'Over',s2)}${step(3,'Under',s3)}${step(4,'Half',s4)}${step(5,'Competitions',s5)}${opt}</div>${res}`;
+  document.querySelectorAll('#av .anst button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.v;
+    if(k==='mk'){a.mk=x;a.out=null;const L=anLines(x,a.side,a.half);if(!AMK[x].out&&!L.includes(a.ov)&&!L.includes(a.un)){a.ov=L[Math.min(2,L.length-1)];a.un=null}}
+    else if(k==='ov'){a.ov=+x===a.ov?null:+x;a.un=null}else if(k==='un'){a.un=+x===a.un?null:+x;a.ov=null}
+    else if(k==='out')a.out=x;else if(k==='n')a.n=+x;else a[k]=x;
+    if((k==='side'||k==='half')&&!mk.out){const L=anLines(a.mk,a.side,a.half);if(a.ov!=null&&!L.includes(a.ov))a.ov=L[Math.min(2,L.length-1)];if(a.un!=null&&!L.includes(a.un))a.un=L[Math.min(2,L.length-1)]}
+    navMark();renderAn()});
+  document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;navMark();renderAn()});
+  document.querySelectorAll('#av .t').forEach(e=>e.onclick=()=>{lg=a.lg;build();run();openTeam(e.dataset.n)});
+  navMark()}
 const isVal=p=>p.odds!=null&&p.odds>=p.min;
 function mxRec(){const all=trs==='all',L=TR.filter(p=>(all||p.lg===lg)&&(!trv||isVal(p))),s=trSum(L),done=L.filter(p=>p.st!=='pending'||trD(p.date)<=new Date());
   const sc=(v,l,c='')=>`<div class='trc ${c}'><b>${v}</b><span>${l}</span></div>`;
