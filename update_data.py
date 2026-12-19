@@ -84,7 +84,7 @@ class Api:
             if not nxt:
                 break
             url, params = nxt, {}
-        if self.debug:
+        if self.debug and tag:
             (self.debug / f"{tag}.json").write_text(json.dumps(first_reply, indent=2, ensure_ascii=False))
         return rows
 
@@ -149,7 +149,94 @@ def parse_event(e):
     not_played = any(s in status for s in ("notstarted", "not_started", "scheduled", "postpon", "cancel", "tbd"))
     live = any(s in status for s in ("progress", "live", "half"))
     played = hs is not None and as_ is not None and not not_played
-    return {"d": d, "h": h, "a": a, "hs": hs, "as": as_, "played": played, "live": live, "fc": forecast(e)}
+    return {"id": first(e, "id", "event_id", "pk"), "d": d, "h": h, "a": a, "hs": hs, "as": as_,
+            "played": played, "live": live, "fc": forecast(e)}
+
+
+# --- real odds: the consensus price across bookmakers (free plan) ---
+HALF = ("1st", "2nd", "first", "second", "half", "h1", "h2", "1h", "2h")
+AH_KEEP = (1.0, 1.5)  # the handicap lines the app prices
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _signed(v):
+    a = abs(v)
+    return ("+" if v > 0 else "-") + (str(int(a)) if a == int(a) else str(a))
+
+
+def odds_key(r):
+    """Map one API odds row to the app's market key (H, X, O2.5, BTTS, H-1.5 ...), or None."""
+    m = str(first(r, "market", "market_key", "market_slug", default="")).lower()
+    o = str(first(r, "outcome", "selection", "outcome_name", default="")).lower()
+    if any(h in str(first(r, "period", default="")).lower() for h in HALF):
+        return None
+    if m in ("1x2", "match_winner", "full_time_result"):
+        return {"home": "H", "draw": "X", "away": "A", "1": "H", "x": "X", "2": "A"}.get(o)
+    if m == "draw_no_bet":
+        return {"home": "DNBH", "away": "DNBA", "1": "DNBH", "2": "DNBA"}.get(o)
+    if m.startswith("over_under") or m in ("total_goals", "totals"):
+        side = {"over": "O", "under": "U"}.get(o)
+        tail = m[len("over_under_"):] if m.startswith("over_under_") else ""
+        line = int(tail) / 10 if tail.isdigit() else _num(first(r, "line", "total"))
+        return side + str(line) if side and line in (0.5, 1.5, 2.5, 3.5) else None
+    if m == "btts":
+        return {"yes": "BTTS", "no": "NBTS"}.get(o)
+    if m == "asian_handicap":
+        side = {"home": "H", "away": "A", "1": "H", "2": "A"}.get(o)
+        line = _num(first(r, "line", "handicap"))
+        if not side or line is None:
+            return None
+        v = line if side == "H" else -line  # the API's line is home-relative
+        return side + _signed(v) if abs(v) in AH_KEEP else None
+    return None
+
+
+def parse_odds(rows):
+    """{market key: decimal odds} for one match, plus 'n' = bookmakers in the consensus."""
+    od, n = {}, 0
+    for r in rows:
+        k, p = odds_key(r), _num(first(r, "decimal_odds", "odds", "price"))
+        if k and p and p > 1:
+            od[k] = round(p, 2)
+            n = max(n, int(_num(first(r, "bookmaker_count", default=0)) or 0))
+    if od and n:
+        od["n"] = n
+    return od
+
+
+def fetch_odds(api, name, events):
+    """Consensus pre-match odds for each upcoming event. Never raises: problems go into info."""
+    out, info = {}, {"asked": 0, "priced": 0, "markets": set(), "row_fields": None, "error": None}
+    for i, e in enumerate(events):
+        if not e.get("id"):
+            continue
+        info["asked"] += 1
+        try:
+            rows = api.get_all("/odds/", f"{name}_odds" if i == 0 else None, event_id=e["id"],
+                               is_live="false", bookmaker_slug="consensus", limit=200)
+        except requests.HTTPError as ex:
+            info["error"] = str(ex)
+            if ex.response is not None and ex.response.status_code in (400, 401, 402, 403, 429):
+                break  # the same problem would repeat for every match
+            continue
+        except Exception as ex:
+            info["error"] = str(ex)
+            continue
+        if rows and info["row_fields"] is None:
+            info["row_fields"] = sorted(rows[0].keys())
+        info["markets"].update(str(first(r, "market", default="?")) for r in rows)
+        od = parse_odds(rows)
+        if od:
+            out[(e["h"], e["a"])] = od
+            info["priced"] += 1
+    info["markets"] = sorted(info["markets"])
+    return out, info
 
 
 def label(d):
@@ -173,11 +260,14 @@ def build_league(api, name, lid, today):
             uniq.append(e)
     results = sorted((e for e in uniq if e["played"]), key=lambda e: e["d"], reverse=True)[:10]
     fixtures = sorted((e for e in uniq if not e["played"] and e["d"] >= today), key=lambda e: e["d"])[:10]
+    odds, odds_info = fetch_odds(api, name, fixtures)
     return (
         standings,
         [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"])] for e in results],
         [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None])] for e in fixtures],
         fetch_splits(api, name, lid, standings),
+        odds,
+        odds_info,
     )
 
 
@@ -259,11 +349,11 @@ def main():
         sys.exit("Set the BSD_TOKEN environment variable first.")
     api, today = Api(token, args.debug), date.today()
     canon, unmatched = make_canon(known_names(args.template))
-    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "updated": today.strftime("%d %b %Y")}
+    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "odds_info": {}, "updated": today.strftime("%d %b %Y")}
 
     for name, lid in LEAGUES.items():
         try:
-            t, r, f, ha = build_league(api, name, lid, today)
+            t, r, f, ha, od, oi = build_league(api, name, lid, today)
             t = [[canon(x[0])] + x[1:] for x in t]
             r = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in r]
             f = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in f]
@@ -271,8 +361,13 @@ def main():
             payload["D"][name], payload["MR"][name], payload["MF"][name] = t, r, f
             if ha:
                 payload["HA"][name] = ha
+            if od:
+                payload["OD"][name] = {canon(h) + "|" + canon(a): v for (h, a), v in od.items()}
+            payload["odds_info"][name] = oi
             print(f"OK    {name}: {len(t)} teams, {len(r)} results, {len(f)} fixtures, "
-                  f"home/away records: {'yes' if ha else 'NOT FOUND'}")
+                  f"home/away records: {'yes' if ha else 'NOT FOUND'}, "
+                  f"odds: {oi['priced']}/{oi['asked']} fixtures"
+                  + (f" (last error: {oi['error']})" if oi["error"] else ""))
         except Exception as ex:  # keep going; that league keeps its built-in data
             print(f"FAIL  {name}: {ex}")
 
