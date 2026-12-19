@@ -52,7 +52,10 @@ function loadEngine(html) {
     '\n;globalThis.__T={D,MR,MF,OD,LIVE,analyse,tierOf,PK};';
   const S = stub();
   const ctx = { document: S, window: S, history: S, navigator: S, localStorage: S, location: S,
-    setTimeout: () => 0, clearTimeout: () => 0, requestAnimationFrame: () => 0, console };
+    setTimeout: () => 0, clearTimeout: () => 0, requestAnimationFrame: () => 0, console,
+    // browser-only features the page uses for animations; harmless stand-ins here
+    matchMedia: () => ({ matches: true, addEventListener() {}, addListener() {} }),
+    MutationObserver: class { observe() {} disconnect() {} }, performance: { now: () => 0 } };
   vm.createContext(ctx);
   vm.runInContext(code, ctx, { filename: HTML });
   return ctx.__T;
@@ -162,7 +165,16 @@ async function closingOdds(id, key) {
 /* ---------- 2. main ---------- */
 (async () => {
   const html = fs.readFileSync(HTML, 'utf8');
-  const T = loadEngine(html);
+  let T;
+  try { T = loadEngine(html); } catch (e) {
+    // never leave the page without its track record: put the saved picks in as they are
+    if (fs.existsSync(STORE)) {
+      const blob = JSON.stringify(JSON.parse(fs.readFileSync(STORE, 'utf8'))).replace(/<\//g, '<\\/');
+      fs.writeFileSync(HTML, html.replace(/\/\*PICKS_START\*\/[\s\S]*?\/\*PICKS_END\*\//, () => '/*PICKS_START*/const PICKS=' + blob + ';/*PICKS_END*/'));
+      console.error('Engine could not load; saved picks were put in the page without grading.');
+    }
+    throw e;
+  }
   if (!T.LIVE) { console.log('No live data in ' + HTML + ', nothing to track.'); return; }
   const leagues = Object.keys(T.LIVE.D || {});
   const store = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : { since: TODAY, picks: [] };
