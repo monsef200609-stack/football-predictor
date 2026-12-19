@@ -204,7 +204,7 @@ body[data-v] .side{background:#17151b;border-top:1px solid #26242c}
 .sr.z3{border-left-color:#e8b84a}
 .hvs{scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .dy{transition:background-color .22s ease,transform .12s ease}.dy:active{transform:scale(.93)}
-@keyframes fx{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fx{from{opacity:0}to{opacity:1}}
 #hc.fx{animation:fx .26s ease both}
 .pc{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
 .pc1{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
@@ -327,15 +327,15 @@ body[data-v=home] #anb{display:inline-flex}
 @media(max-width:640px){.anqg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.anst{padding:10px}.anq select{font-size:12.5px;padding:8px 24px 8px 9px}.anhd .subl{display:none}.anhd{margin:2px 2px 8px}}
 /* ===== motion: screen transitions, press feedback, rows, bars ===== */
 :root{--ease:cubic-bezier(.22,.8,.24,1);--spring:cubic-bezier(.34,1.45,.5,1)}
-@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes vBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-@keyframes rIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vIn{from{opacity:0}to{opacity:1}}
+@keyframes vBack{from{opacity:0}to{opacity:1}}
+@keyframes rIn{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes sq{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-@keyframes barIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
-.w.vin>*:not(.nbar){animation:vIn .38s var(--ease) backwards}
-.w.vback>*:not(.nbar){animation:vBack .34s var(--ease) backwards}
+@keyframes barIn{from{opacity:0}to{opacity:1}}
+.w.vin>*:not(.nbar){animation:vIn .3s ease backwards}
+.w.vback>*:not(.nbar){animation:vBack .3s ease backwards}
 body[data-nb='1'] .nbar{animation:barIn .3s var(--ease) both}
 /* list rows slide in one after another */
 .mr,.hm,.pc,.anr:not(.hd),.anfr,.anfm,.l5r,.trr,.hc{animation:rIn .34s var(--ease) backwards}
@@ -356,6 +356,9 @@ button:active:not(:disabled),.chips button:active,.anfr:active,.hc:active,.pc:ac
 @media(hover:hover){.pc:hover,.hc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35);border-color:#3a3746}
 .mr:hover,.hm:hover,.anr:not(.hd):hover{background:rgba(255,255,255,.025)}
 .chips button:hover,.anmd button:not(.on):hover{color:#fff;border-color:#4a4658}}
+.dy b{white-space:nowrap;letter-spacing:-.2px}
+.hvs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+@media(max-width:640px){.dy b{font-size:14px}.dy span{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -621,7 +624,7 @@ function renderHome(soft){
   const has=o=>NAV.some(([k])=>dayMatches(k,dk(day(o))).length>0);
   if(hd===null){hd=0;for(const o of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,-1,-2,-3,-4,-5]){if(has(o)){hd=o;break}}}
   const q=($('q').value||'').toLowerCase(),key=dk(day(hd)),p2=n=>String(n).padStart(2,'0');
-  let strip='';for(let o=-5;o<=9;o++){const d=day(o);strip+=`<button class='dy${o===hd?' on':''}${o===0?' td':''}' data-o='${o}'><span>${o===0?'Today':DOW[d.getDay()]}</span><b>${p2(d.getDate())}/${p2(d.getMonth()+1)}</b><u class='${has(o)?'':'z'}'></u></button>`}
+  let strip='';for(let o=-5;o<=9;o++){const d=day(o);strip+=`<button class='dy${o===hd?' on':''}${o===0?' td':''}' data-o='${o}'><span>${o===0?'Today':DOW[d.getDay()]}</span><b>${d.getDate()} ${MON[d.getMonth()]}</b><u class='${has(o)?'':'z'}'></u></button>`}
   const chev="<svg class='chev' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
   const cards=NAV.map(([k])=>{
     const ms=dayMatches(k,key).filter(m=>!q||(m.h+' '+m.a).toLowerCase().includes(q)),op=hx[k]||(q&&ms.length>0);
@@ -637,8 +640,10 @@ function renderHome(soft){
   document.querySelectorAll('#hv .t').forEach(s=>s.onclick=e=>{e.stopPropagation();lg=s.dataset.k;openTeam(s.dataset.n)});
   if(!soft)centerDay(document.querySelector('#hv .dy.on'),false);
   const hv=$('hv');if(!hv._sw){hv._sw=1;let x0=0,y0=0;hv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});hv.addEventListener('touchend',e=>{if(e.target.closest('.hvs'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)){const o=hd+(dx<0?1:-1);if(o>=-5&&o<=9)goDay(o)}},{passive:true})}}
-function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(b&&st)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.clientWidth/2,behavior:smooth?'smooth':'auto'})}
-function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});centerDay(sel,true);renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
+/* put the chosen day in the middle, lined up on whole days (so the snapping bar never shifts afterwards) */
+function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(!b||!st)return;const it=[...st.querySelectorAll('.dy')],i=it.indexOf(b),iw=it[0].getBoundingClientRect().width||1,per=Math.max(1,Math.round(st.clientWidth/iw));
+  const left=Math.max(0,Math.min(st.scrollWidth-st.clientWidth,(i-Math.floor(per/2))*iw));st.scrollTo({left,behavior:smooth?'smooth':'instant'})}
+function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
 $('cal').onclick=()=>{hd=null;setV('home',true);mx()};
 /* ===== motion helpers: screen transition and numbers that count up ===== */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
