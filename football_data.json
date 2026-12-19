@@ -165,10 +165,10 @@
   "La Liga": [
    [
     "Barcelona",
-    16,
+    17,
     0,
     1,
-    68,
+    71,
     18
    ],
    [
@@ -215,9 +215,9 @@
     "Real Sociedad",
     8,
     1,
-    8,
+    9,
     28,
-    34
+    37
    ],
    [
     "Athletic Bilbao",
@@ -892,7 +892,7 @@
     8
    ],
    [
-    "Club Brugge KV",
+    "Club Brugge",
     3,
     0,
     3,
@@ -908,7 +908,7 @@
     16
    ],
    [
-    "Fenerbahçe",
+    "Fenerbahce",
     2,
     3,
     1,
@@ -948,7 +948,7 @@
     5
    ],
    [
-    "LASK",
+    "LASK Linz",
     2,
     1,
     3,
@@ -964,7 +964,7 @@
     7
    ],
    [
-    "Viking FK",
+    "Viking",
     2,
     1,
     3,
@@ -1028,7 +1028,7 @@
     10
    ],
    [
-    "SK Slavia Praha",
+    "Slavia Prague",
     1,
     1,
     4,
@@ -1052,7 +1052,7 @@
     15
    ],
    [
-    "Sabah FK",
+    "Sabah",
     1,
     0,
     5,
@@ -1060,7 +1060,7 @@
     18
    ],
    [
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     0,
     0,
     6,
@@ -1102,7 +1102,7 @@
     6
    ],
    [
-    "Ferencváros TC",
+    "Ferencvaros",
     4,
     1,
     1,
@@ -1110,7 +1110,7 @@
     5
    ],
    [
-    "NEC Nijmegen",
+    "NEC",
     4,
     1,
     1,
@@ -1118,7 +1118,7 @@
     12
    ],
    [
-    "Royale Union Saint-Gilloise",
+    "Union SG",
     3,
     3,
     0,
@@ -1134,7 +1134,7 @@
     6
    ],
    [
-    "Olympiacos FC",
+    "Olympiacos",
     3,
     2,
     1,
@@ -1150,7 +1150,7 @@
     8
    ],
    [
-    "Beşiktaş JK",
+    "Besiktas",
     3,
     1,
     2,
@@ -1182,7 +1182,7 @@
     9
    ],
    [
-    "RSC Anderlecht",
+    "Anderlecht",
     3,
     0,
     3,
@@ -1190,7 +1190,7 @@
     8
    ],
    [
-    "FC Viktoria Plzeň",
+    "Viktoria Plzen",
     3,
     0,
     3,
@@ -1246,7 +1246,7 @@
     8
    ],
    [
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     2,
     1,
     3,
@@ -1270,7 +1270,7 @@
     14
    ],
    [
-    "NK Celje",
+    "Celje",
     1,
     3,
     2,
@@ -1278,7 +1278,7 @@
     10
    ],
    [
-    "Omonia Nicosia",
+    "Omonia",
     2,
     0,
     4,
@@ -1294,7 +1294,7 @@
     13
    ],
    [
-    "Jagiellonia Białystok",
+    "Jagiellonia Bialystok",
     1,
     2,
     3,
@@ -1302,7 +1302,7 @@
     10
    ],
    [
-    "Lech Poznań",
+    "Lech Poznan",
     1,
     2,
     3,
@@ -1310,7 +1310,7 @@
     15
    ],
    [
-    "AC Sparta Praha",
+    "Sparta Prague",
     1,
     1,
     4,
@@ -1326,7 +1326,7 @@
     9
    ],
    [
-    "SK Sturm Graz",
+    "Sturm Graz",
     1,
     1,
     4,
@@ -1334,7 +1334,7 @@
     10
    ],
    [
-    "Lillestrøm SK",
+    "Lillestrom",
     0,
     3,
     3,
@@ -1342,7 +1342,7 @@
     13
    ],
    [
-    "Hapoel Be'er Sheva",
+    "Hapoel Beer Sheva",
     0,
     1,
     5,
@@ -1350,7 +1350,7 @@
     15
    ],
    [
-    "FC Ararat-Armenia",
+    "Ararat-Armenia",
     0,
     0,
     6,
@@ -1444,7 +1444,7 @@
   ],
   "La Liga": [
    [
-    "19 Dec (live)",
+    "19 Dec",
     "Barcelona",
     "Real Sociedad",
     3,
@@ -1781,8 +1781,8 @@
    ],
    [
     "9 Dec",
-    "LASK",
-    "Fenerbahçe",
+    "LASK Linz",
+    "Fenerbahce",
     2,
     2,
     601134
@@ -1829,7 +1829,7 @@
    ],
    [
     "9 Dec",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     "Shakhtar Donetsk",
     0,
     3,
@@ -1846,7 +1846,7 @@
    [
     "8 Dec",
     "Napoli",
-    "Club Brugge KV",
+    "Club Brugge",
     2,
     1,
     601121
@@ -1856,7 +1856,7 @@
    [
     "10 Dec",
     "Red Bull Salzburg",
-    "AC Sparta Praha",
+    "Sparta Prague",
     1,
     0,
     601290
@@ -1872,7 +1872,7 @@
    [
     "10 Dec",
     "Lyon",
-    "Royale Union Saint-Gilloise",
+    "Union SG",
     2,
     2,
     601270
@@ -1880,15 +1880,15 @@
    [
     "10 Dec",
     "Levski Sofia",
-    "Lillestrøm SK",
+    "Lillestrom",
     3,
     3,
     601248
    ],
    [
     "10 Dec",
-    "Lech Poznań",
-    "Ferencváros TC",
+    "Lech Poznan",
+    "Ferencvaros",
     2,
     1,
     601242
@@ -1896,7 +1896,7 @@
    [
     "10 Dec",
     "Bournemouth",
-    "FC Viktoria Plzeň",
+    "Viktoria Plzen",
     2,
     3,
     601198
@@ -1912,7 +1912,7 @@
    [
     "10 Dec",
     "Bayer Leverkusen",
-    "Beşiktaş JK",
+    "Besiktas",
     4,
     0,
     601188
@@ -1928,7 +1928,7 @@
    [
     "10 Dec",
     "Rennes",
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     2,
     1,
     601302
@@ -2391,7 +2391,7 @@
    [
     "19 Jan",
     "Lille",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     null,
     null,
     null,
@@ -2400,7 +2400,7 @@
    [
     "19 Jan",
     "FC Porto",
-    "SK Slavia Praha",
+    "Slavia Prague",
     null,
     null,
     null,
@@ -2409,7 +2409,7 @@
    [
     "19 Jan",
     "VfB Stuttgart",
-    "Club Brugge KV",
+    "Club Brugge",
     null,
     null,
     null,
@@ -2445,7 +2445,7 @@
    [
     "19 Jan",
     "Real Madrid",
-    "LASK",
+    "LASK Linz",
     null,
     null,
     null,
@@ -2483,7 +2483,7 @@
    [
     "21 Jan",
     "Rennes",
-    "Omonia Nicosia",
+    "Omonia",
     null,
     null,
     null,
@@ -2491,7 +2491,7 @@
    ],
    [
     "21 Jan",
-    "RSC Anderlecht",
+    "Anderlecht",
     "Sunderland",
     null,
     null,
@@ -2509,7 +2509,7 @@
    ],
    [
     "21 Jan",
-    "Lech Poznań",
+    "Lech Poznan",
     "Torreense",
     null,
     null,
@@ -2518,7 +2518,7 @@
    ],
    [
     "21 Jan",
-    "Hapoel Be'er Sheva",
+    "Hapoel Beer Sheva",
     "Celta Vigo",
     null,
     null,
@@ -2528,7 +2528,7 @@
    [
     "21 Jan",
     "Crystal Palace",
-    "AC Sparta Praha",
+    "Sparta Prague",
     null,
     null,
     null,
@@ -2555,7 +2555,7 @@
    [
     "21 Jan",
     "AZ Alkmaar",
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     null,
     null,
     null,
@@ -2563,7 +2563,7 @@
    ],
    [
     "21 Jan",
-    "SK Sturm Graz",
+    "Sturm Graz",
     "OFI Crete",
     null,
     null,
@@ -2577,104 +2577,104 @@
   "Premier League": {
    "Arsenal|Man United": {
     "H": 1.37,
-    "X": 5.31,
-    "A": 7.03,
+    "X": 5.29,
+    "A": 6.98,
     "O1.5": 1.12,
-    "U1.5": 5.43,
+    "U1.5": 5.55,
     "O2.5": 1.46,
-    "U2.5": 2.57,
-    "O3.5": 2.11,
+    "U2.5": 2.6,
+    "O3.5": 2.12,
     "U3.5": 1.68,
     "BTTS": 1.67,
     "DNBH": 1.14,
-    "DNBA": 5.38,
+    "DNBA": 5.48,
     "NBTS": 2.12,
     "O0.5": 1.01,
-    "U0.5": 15.77,
+    "U0.5": 17.89,
     "H-1.5": 1.97,
     "A+1.5": 1.8,
-    "H+1.5": 1.02,
-    "A-1.5": 13.71,
-    "H-1": 1.56,
-    "A+1": 2.4,
-    "H+1": 1.02,
-    "A-1": 13.22,
+    "H+1.5": 1.03,
+    "A-1.5": 16.75,
+    "H-1": 1.55,
+    "A+1": 2.41,
+    "H+1": 1.03,
+    "A-1": 16.84,
     "n": 96
    },
    "Sunderland|Crystal Palace": {
     "H": 2.35,
-    "X": 3.31,
-    "A": 3.01,
+    "X": 3.3,
+    "A": 3.02,
     "O1.5": 1.3,
-    "U1.5": 3.31,
+    "U1.5": 3.3,
     "O2.5": 1.97,
     "U2.5": 1.79,
     "O3.5": 3.4,
     "U3.5": 1.29,
-    "BTTS": 1.74,
-    "DNBH": 1.67,
-    "DNBA": 2.14,
-    "NBTS": 2.0,
+    "BTTS": 1.75,
+    "DNBH": 1.68,
+    "DNBA": 2.13,
+    "NBTS": 1.99,
     "O0.5": 1.05,
-    "U0.5": 9.36,
-    "H-1.5": 4.64,
+    "U0.5": 9.34,
+    "H-1.5": 4.67,
     "A+1.5": 1.18,
     "H+1.5": 1.1,
-    "A-1.5": 6.33,
-    "H-1": 3.75,
+    "A-1.5": 6.31,
+    "H-1": 3.79,
     "A+1": 1.27,
     "H+1": 1.14,
-    "A-1": 5.48,
-    "n": 90
+    "A-1": 5.47,
+    "n": 91
    },
    "Nottingham Forest|Everton": {
     "H": 2.14,
-    "X": 3.3,
-    "A": 3.45,
+    "X": 3.31,
+    "A": 3.44,
     "O1.5": 1.32,
     "U1.5": 3.17,
     "O2.5": 2.03,
     "U2.5": 1.74,
     "O3.5": 3.55,
     "U3.5": 1.26,
-    "BTTS": 1.8,
+    "BTTS": 1.81,
     "DNBH": 1.51,
     "DNBA": 2.47,
     "NBTS": 1.93,
     "O0.5": 1.05,
     "U0.5": 8.8,
-    "H-1.5": 4.13,
+    "H-1.5": 4.14,
     "A+1.5": 1.21,
     "H+1.5": 1.07,
-    "A-1.5": 7.63,
-    "H-1": 3.3,
-    "A+1": 1.33,
-    "H+1": 1.11,
-    "A-1": 6.86,
-    "n": 104
+    "A-1.5": 7.56,
+    "H-1": 3.32,
+    "A+1": 1.32,
+    "H+1": 1.1,
+    "A-1": 6.9,
+    "n": 97
    },
    "Brighton|Ipswich Town": {
     "H": 1.3,
-    "X": 5.53,
-    "A": 8.83,
+    "X": 5.54,
+    "A": 8.88,
     "O1.5": 1.15,
-    "U1.5": 4.96,
+    "U1.5": 4.94,
     "O2.5": 1.51,
-    "U2.5": 2.44,
+    "U2.5": 2.43,
     "O3.5": 2.29,
     "U3.5": 1.57,
-    "BTTS": 1.86,
+    "BTTS": 1.87,
     "DNBH": 1.1,
     "DNBA": 6.81,
     "NBTS": 1.86,
     "O0.5": 1.02,
-    "U0.5": 15.11,
+    "U0.5": 14.94,
     "H-1.5": 1.86,
     "A+1.5": 1.92,
     "H+1.5": 1.02,
     "A-1.5": 24.32,
     "H-1": 1.45,
-    "A+1": 2.74,
+    "A+1": 2.72,
     "H+1": 1.02,
     "A-1": 23.97,
     "n": 98
@@ -2713,16 +2713,16 @@
     "H": 5.08,
     "X": 4.25,
     "A": 1.57,
-    "O1.5": 1.15,
-    "U1.5": 3.94,
+    "O1.5": 1.16,
+    "U1.5": 4.16,
     "O2.5": 1.6,
     "U2.5": 2.21,
-    "O3.5": 2.36,
+    "O3.5": 2.38,
     "U3.5": 1.49,
     "BTTS": 1.62,
     "NBTS": 2.01,
     "O0.5": 1.02,
-    "U0.5": 9.26,
+    "U0.5": 11.29,
     "H-1.5": 11.0,
     "A+1.5": 1.05,
     "H+1.5": 1.51,
@@ -2734,191 +2734,197 @@
    "Tottenham|Bournemouth": {
     "H": 2.11,
     "X": 3.53,
-    "A": 3.22,
-    "O1.5": 1.21,
-    "U1.5": 3.41,
-    "O2.5": 1.75,
-    "U2.5": 2.02,
-    "O3.5": 2.59,
-    "U3.5": 1.35,
-    "O0.5": 1.03,
-    "U0.5": 7.7,
-    "H-1.5": 3.72,
-    "A+1.5": 1.22,
-    "H+1.5": 1.08,
-    "A-1.5": 5.9,
-    "H-1": 3.05,
-    "A+1": 1.34,
+    "A": 3.23,
+    "O2.5": 1.76,
+    "U2.5": 2.03,
+    "BTTS": 1.6,
+    "NBTS": 2.15,
+    "H-1.5": 3.79,
+    "A+1.5": 1.23,
+    "H+1.5": 1.09,
+    "A-1.5": 6.22,
+    "H-1": 3.02,
+    "A+1": 1.35,
     "H+1": 1.12,
-    "A-1": 5.53,
-    "n": 68
+    "A-1": 5.65,
+    "n": 64
    },
    "Ipswich Town|Brentford": {
     "H": 3.99,
     "X": 3.9,
     "A": 1.78,
-    "O1.5": 1.15,
-    "U1.5": 3.9,
+    "O1.5": 1.16,
+    "U1.5": 3.92,
     "O2.5": 1.61,
     "U2.5": 2.21,
-    "O3.5": 2.32,
-    "U3.5": 1.45,
-    "BTTS": 1.55,
-    "NBTS": 2.13,
+    "O3.5": 2.33,
+    "U3.5": 1.46,
+    "BTTS": 1.57,
+    "NBTS": 2.16,
     "O0.5": 1.02,
-    "U0.5": 9.04,
+    "U0.5": 8.49,
     "H-1.5": 7.72,
     "A+1.5": 1.06,
     "H+1.5": 1.36,
-    "A-1.5": 2.99,
+    "A-1.5": 3.0,
     "H-1": 6.55,
     "A+1": 1.08,
     "H+1": 1.56,
-    "A-1": 2.32,
+    "A-1": 2.31,
     "n": 70
    },
    "Fulham|Brighton": {
-    "H": 3.52,
-    "X": 3.53,
-    "A": 2.0,
-    "O2.5": 1.77,
-    "U2.5": 2.02,
+    "H": 3.54,
+    "X": 3.54,
+    "A": 1.99,
+    "O1.5": 1.21,
+    "U1.5": 3.65,
+    "O2.5": 1.75,
+    "U2.5": 2.0,
+    "O3.5": 2.7,
+    "U3.5": 1.37,
     "BTTS": 1.63,
     "NBTS": 2.13,
-    "H+1.5": 1.27,
-    "A-1.5": 3.6,
-    "H+1": 1.43,
-    "A-1": 2.88,
-    "n": 64
+    "O0.5": 1.03,
+    "U0.5": 9.11,
+    "H-1.5": 7.01,
+    "A+1.5": 1.07,
+    "H+1.5": 1.26,
+    "A-1.5": 3.53,
+    "H-1": 6.76,
+    "A+1": 1.1,
+    "H+1": 1.41,
+    "A-1": 2.82,
+    "n": 66
    }
   },
   "La Liga": {
    "Deportivo La Coruña|Real Madrid": {
-    "H": 11.32,
-    "X": 6.87,
+    "H": 11.46,
+    "X": 6.92,
     "A": 1.21,
     "O1.5": 1.08,
-    "U1.5": 6.56,
-    "O2.5": 1.32,
-    "U2.5": 3.13,
+    "U1.5": 6.8,
+    "O2.5": 1.33,
+    "U2.5": 3.14,
     "O3.5": 1.85,
     "U3.5": 1.88,
-    "BTTS": 1.75,
-    "DNBH": 8.38,
+    "BTTS": 1.76,
+    "DNBH": 8.86,
     "DNBA": 1.06,
-    "NBTS": 1.98,
+    "NBTS": 1.97,
     "O0.5": 1.01,
-    "U0.5": 20.51,
-    "H-1.5": 24.25,
-    "A+1.5": 1.02,
-    "H+1.5": 2.23,
-    "A-1.5": 1.62,
-    "H-1": 23.34,
-    "A+1": 1.02,
-    "H+1": 3.47,
-    "A-1": 1.3,
-    "n": 78
+    "U0.5": 21.8,
+    "H-1.5": 28.25,
+    "A+1.5": 1.01,
+    "H+1.5": 2.25,
+    "A-1.5": 1.6,
+    "H-1": 28.41,
+    "A+1": 1.01,
+    "H+1": 3.48,
+    "A-1": 1.29,
+    "n": 79
    },
    "Getafe|Levante": {
-    "H": 2.4,
-    "X": 3.11,
-    "A": 3.06,
+    "H": 2.36,
+    "X": 3.1,
+    "A": 3.14,
     "O1.5": 1.38,
-    "U1.5": 2.84,
-    "O2.5": 2.2,
+    "U1.5": 2.85,
+    "O2.5": 2.21,
     "U2.5": 1.62,
-    "O3.5": 3.91,
+    "O3.5": 4.0,
     "U3.5": 1.22,
     "BTTS": 1.9,
     "DNBH": 1.67,
-    "DNBA": 2.1,
+    "DNBA": 2.13,
     "NBTS": 1.83,
     "O0.5": 1.07,
-    "U0.5": 7.43,
-    "H-1.5": 4.91,
+    "U0.5": 7.56,
+    "H-1.5": 4.94,
     "A+1.5": 1.16,
-    "H+1.5": 1.08,
-    "A-1.5": 6.58,
-    "H-1": 4.04,
+    "H+1.5": 1.09,
+    "A-1.5": 6.75,
+    "H-1": 4.06,
     "A+1": 1.24,
     "H+1": 1.13,
-    "A-1": 5.85,
-    "n": 89
+    "A-1": 5.89,
+    "n": 82
    },
    "Alavés|Elche": {
     "H": 1.8,
-    "X": 3.6,
-    "A": 4.35,
+    "X": 3.59,
+    "A": 4.37,
     "O1.5": 1.25,
-    "U1.5": 3.5,
+    "U1.5": 3.57,
     "O2.5": 1.84,
     "U2.5": 1.9,
-    "O3.5": 2.96,
-    "U3.5": 1.34,
-    "BTTS": 1.76,
+    "O3.5": 3.05,
+    "U3.5": 1.33,
+    "BTTS": 1.75,
     "DNBH": 1.33,
-    "DNBA": 3.1,
-    "NBTS": 1.98,
-    "O0.5": 1.03,
-    "U0.5": 9.64,
-    "H-1.5": 3.13,
-    "A+1.5": 1.33,
+    "DNBA": 3.18,
+    "NBTS": 1.99,
+    "O0.5": 1.04,
+    "U0.5": 10.09,
+    "H-1.5": 3.15,
+    "A+1.5": 1.34,
     "H+1.5": 1.04,
-    "A-1.5": 9.81,
-    "H-1": 2.43,
+    "A-1.5": 10.18,
+    "H-1": 2.44,
     "A+1": 1.53,
     "H+1": 1.06,
-    "A-1": 8.66,
-    "n": 81
+    "A-1": 9.08,
+    "n": 84
    },
    "Celta Vigo|Atlético Madrid": {
     "H": 3.59,
     "X": 3.38,
     "A": 2.04,
     "O1.5": 1.29,
-    "U1.5": 3.3,
+    "U1.5": 3.32,
     "O2.5": 1.94,
     "U2.5": 1.8,
-    "O3.5": 3.3,
+    "O3.5": 3.32,
     "U3.5": 1.29,
     "BTTS": 1.76,
     "DNBH": 2.54,
     "DNBA": 1.47,
     "NBTS": 1.97,
-    "O0.5": 1.04,
-    "U0.5": 9.12,
-    "H-1.5": 7.53,
+    "O0.5": 1.05,
+    "U0.5": 9.23,
+    "H-1.5": 7.54,
     "A+1.5": 1.06,
     "H+1.5": 1.24,
-    "A-1.5": 3.8,
-    "H-1": 6.72,
+    "A-1.5": 3.81,
+    "H-1": 6.75,
     "A+1": 1.1,
     "H+1": 1.37,
-    "A-1": 3.02,
-    "n": 89
+    "A-1": 3.03,
+    "n": 82
    },
    "Rayo Vallecano|Málaga": {
-    "H": 1.56,
+    "H": 1.55,
     "X": 4.24,
-    "A": 5.42,
+    "A": 5.43,
     "O1.5": 1.18,
     "U1.5": 4.4,
     "O2.5": 1.62,
     "U2.5": 2.21,
-    "O3.5": 2.52,
+    "O3.5": 2.53,
     "U3.5": 1.48,
     "BTTS": 1.69,
-    "DNBH": 1.22,
-    "DNBA": 4.06,
-    "NBTS": 2.07,
+    "DNBH": 1.21,
+    "DNBA": 4.09,
+    "NBTS": 2.08,
     "O0.5": 1.02,
-    "U0.5": 12.39,
-    "H-1.5": 2.46,
+    "U0.5": 12.48,
+    "H-1.5": 2.45,
     "A+1.5": 1.52,
     "H+1.5": 1.03,
     "A-1.5": 13.54,
-    "H-1": 1.92,
-    "A+1": 1.88,
+    "H-1": 1.91,
+    "A+1": 1.89,
     "H+1": 1.04,
     "A-1": 12.3,
     "n": 90
@@ -2926,7 +2932,7 @@
    "Athletic Bilbao|Real Betis": {
     "H": 1.92,
     "X": 3.71,
-    "A": 3.65,
+    "A": 3.64,
     "O1.5": 1.2,
     "U1.5": 4.03,
     "O2.5": 1.67,
@@ -2937,94 +2943,94 @@
     "NBTS": 2.24,
     "O0.5": 1.02,
     "U0.5": 10.93,
-    "H-1.5": 3.33,
-    "A+1.5": 1.3,
-    "H+1.5": 1.08,
-    "A-1.5": 7.17,
-    "H-1": 2.68,
+    "H-1.5": 3.22,
+    "A+1.5": 1.29,
+    "H+1.5": 1.07,
+    "A-1.5": 6.94,
+    "H-1": 2.62,
     "A+1": 1.47,
-    "H+1": 1.1,
-    "A-1": 7.0,
+    "H+1": 1.09,
+    "A-1": 6.6,
     "n": 75
    }
   },
   "Serie A": {
    "Atalanta|Napoli": {
     "H": 2.43,
-    "X": 3.77,
-    "A": 2.55,
+    "X": 3.78,
+    "A": 2.56,
     "O1.5": 1.13,
-    "U1.5": 5.52,
+    "U1.5": 5.45,
     "O2.5": 1.45,
-    "U2.5": 2.64,
-    "O3.5": 2.14,
+    "U2.5": 2.62,
+    "O3.5": 2.13,
     "U3.5": 1.67,
     "BTTS": 1.4,
     "DNBH": 1.82,
     "DNBA": 1.92,
     "NBTS": 2.77,
-    "O0.5": 1.02,
-    "U0.5": 16.4,
-    "H-1.5": 4.41,
+    "O0.5": 1.01,
+    "U0.5": 15.92,
+    "H-1.5": 4.4,
     "A+1.5": 1.19,
     "H+1.5": 1.17,
-    "A-1.5": 4.68,
+    "A-1.5": 4.67,
     "H-1": 3.7,
     "A+1": 1.27,
     "H+1": 1.25,
     "A-1": 3.94,
-    "n": 86
+    "n": 98
    },
    "Genoa|Udinese": {
     "H": 2.25,
     "X": 3.06,
-    "A": 3.39,
-    "O1.5": 1.4,
-    "U1.5": 2.69,
+    "A": 3.4,
+    "O1.5": 1.41,
+    "U1.5": 2.74,
     "O2.5": 2.28,
     "U2.5": 1.58,
-    "O3.5": 4.09,
+    "O3.5": 4.24,
     "U3.5": 1.19,
-    "BTTS": 1.93,
+    "BTTS": 1.94,
     "DNBH": 1.56,
-    "DNBA": 2.29,
+    "DNBA": 2.35,
     "NBTS": 1.8,
     "O0.5": 1.07,
-    "U0.5": 7.24,
-    "H-1.5": 4.68,
-    "A+1.5": 1.17,
-    "H+1.5": 1.06,
-    "A-1.5": 7.51,
-    "H-1": 3.74,
-    "A+1": 1.26,
+    "U0.5": 7.46,
+    "H-1.5": 4.64,
+    "A+1.5": 1.18,
+    "H+1.5": 1.07,
+    "A-1.5": 7.77,
+    "H-1": 3.7,
+    "A+1": 1.27,
     "H+1": 1.09,
-    "A-1": 7.01,
-    "n": 87
+    "A-1": 6.95,
+    "n": 88
    },
    "Venezia|Monza": {
-    "H": 2.28,
-    "X": 3.35,
-    "A": 3.07,
-    "O1.5": 1.26,
-    "U1.5": 3.63,
+    "H": 2.29,
+    "X": 3.33,
+    "A": 3.08,
+    "O1.5": 1.25,
+    "U1.5": 3.62,
     "O2.5": 1.83,
-    "U2.5": 1.93,
-    "O3.5": 3.04,
-    "U3.5": 1.35,
+    "U2.5": 1.92,
+    "O3.5": 3.02,
+    "U3.5": 1.34,
     "BTTS": 1.65,
     "DNBH": 1.63,
     "DNBA": 2.19,
     "NBTS": 2.14,
     "O0.5": 1.04,
-    "U0.5": 10.04,
-    "H-1.5": 4.39,
+    "U0.5": 10.17,
+    "H-1.5": 4.38,
     "A+1.5": 1.2,
-    "H+1.5": 1.11,
-    "A-1.5": 6.26,
-    "H-1": 3.58,
+    "H+1.5": 1.1,
+    "A-1.5": 6.28,
+    "H-1": 3.57,
     "A+1": 1.29,
-    "H+1": 1.15,
-    "A-1": 5.5,
+    "H+1": 1.14,
+    "A-1": 5.54,
     "n": 95
    },
    "Torino|Cagliari": {
@@ -3032,51 +3038,51 @@
     "X": 3.21,
     "A": 3.91,
     "O1.5": 1.33,
-    "U1.5": 3.13,
+    "U1.5": 3.14,
     "O2.5": 2.06,
     "U2.5": 1.72,
     "O3.5": 3.6,
     "U3.5": 1.26,
     "BTTS": 1.82,
     "DNBH": 1.42,
-    "DNBA": 2.74,
+    "DNBA": 2.72,
     "NBTS": 1.9,
     "O0.5": 1.06,
-    "U0.5": 8.31,
+    "U0.5": 8.36,
     "H-1.5": 3.83,
     "A+1.5": 1.25,
     "H+1.5": 1.05,
-    "A-1.5": 8.97,
-    "H-1": 2.99,
-    "A+1": 1.39,
+    "A-1.5": 8.95,
+    "H-1": 3.0,
+    "A+1": 1.38,
     "H+1": 1.08,
-    "A-1": 7.94,
+    "A-1": 7.88,
     "n": 94
    },
    "Fiorentina|Bologna": {
-    "H": 2.17,
+    "H": 2.16,
     "X": 3.32,
-    "A": 3.31,
+    "A": 3.33,
     "O1.5": 1.26,
-    "U1.5": 3.55,
+    "U1.5": 3.54,
     "O2.5": 1.87,
     "U2.5": 1.87,
-    "O3.5": 3.1,
+    "O3.5": 3.11,
     "U3.5": 1.33,
     "BTTS": 1.69,
     "DNBH": 1.55,
     "DNBA": 2.37,
     "NBTS": 2.08,
     "O0.5": 1.04,
-    "U0.5": 9.71,
-    "H-1.5": 4.07,
+    "U0.5": 9.79,
+    "H-1.5": 4.06,
     "A+1.5": 1.22,
     "H+1.5": 1.08,
-    "A-1.5": 7.09,
+    "A-1.5": 7.1,
     "H-1": 3.28,
     "A+1": 1.33,
     "H+1": 1.12,
-    "A-1": 6.22,
+    "A-1": 6.21,
     "n": 89
    }
   },
@@ -3085,45 +3091,45 @@
     "H": 2.15,
     "X": 3.69,
     "A": 3.02,
-    "O1.5": 1.15,
-    "U1.5": 4.21,
-    "O2.5": 1.57,
-    "U2.5": 2.26,
-    "O3.5": 2.3,
-    "U3.5": 1.5,
+    "O1.5": 1.16,
+    "U1.5": 4.59,
+    "O2.5": 1.58,
+    "U2.5": 2.28,
+    "O3.5": 2.39,
+    "U3.5": 1.52,
     "BTTS": 1.5,
     "DNBH": 1.6,
-    "DNBA": 2.21,
+    "DNBA": 2.24,
     "NBTS": 2.46,
-    "O0.5": 1.01,
-    "U0.5": 11.27,
-    "H-1.5": 3.77,
+    "O0.5": 1.02,
+    "U0.5": 12.98,
+    "H-1.5": 3.85,
     "A+1.5": 1.24,
-    "H+1.5": 1.11,
-    "A-1.5": 5.57,
-    "H-1": 3.15,
-    "A+1": 1.34,
-    "H+1": 1.15,
-    "A-1": 5.08,
-    "n": 82
+    "H+1.5": 1.12,
+    "A-1.5": 5.85,
+    "H-1": 3.16,
+    "A+1": 1.35,
+    "H+1": 1.16,
+    "A-1": 5.22,
+    "n": 83
    },
    "Union Berlin|Hoffenheim": {
-    "H": 3.79,
-    "X": 4.14,
-    "A": 1.78,
+    "H": 3.8,
+    "X": 4.15,
+    "A": 1.77,
     "O1.5": 1.12,
-    "U1.5": 5.85,
-    "O2.5": 1.44,
-    "U2.5": 2.73,
-    "O3.5": 2.11,
-    "U3.5": 1.71,
+    "U1.5": 5.59,
+    "O2.5": 1.43,
+    "U2.5": 2.68,
+    "O3.5": 2.08,
+    "U3.5": 1.7,
     "BTTS": 1.45,
-    "DNBH": 2.94,
+    "DNBH": 2.93,
     "DNBA": 1.37,
     "NBTS": 2.61,
     "O0.5": 1.02,
-    "U0.5": 17.66,
-    "H-1.5": 7.47,
+    "U0.5": 16.41,
+    "H-1.5": 7.46,
     "A+1.5": 1.08,
     "H+1.5": 1.4,
     "A-1.5": 2.87,
@@ -3131,15 +3137,15 @@
     "A+1": 1.1,
     "H+1": 1.61,
     "A-1": 2.31,
-    "n": 83
+    "n": 87
    },
    "SC Freiburg|VfB Stuttgart": {
     "H": 1.98,
-    "X": 3.67,
-    "A": 3.46,
+    "X": 3.65,
+    "A": 3.49,
     "O1.5": 1.16,
-    "U1.5": 4.75,
-    "O2.5": 1.55,
+    "U1.5": 4.78,
+    "O2.5": 1.54,
     "U2.5": 2.35,
     "O3.5": 2.34,
     "U3.5": 1.55,
@@ -3148,16 +3154,16 @@
     "DNBA": 2.57,
     "NBTS": 2.5,
     "O0.5": 1.02,
-    "U0.5": 13.22,
+    "U0.5": 13.59,
     "H-1.5": 3.41,
     "A+1.5": 1.29,
     "H+1.5": 1.09,
     "A-1.5": 6.83,
-    "H-1": 2.74,
+    "H-1": 2.75,
     "A+1": 1.44,
     "H+1": 1.11,
-    "A-1": 6.32,
-    "n": 83
+    "A-1": 6.3,
+    "n": 89
    }
   }
  },
@@ -3902,6 +3908,13 @@
   "La Liga": [
    [
     "19 Dec",
+    "Barcelona",
+    "Real Sociedad",
+    3,
+    0
+   ],
+   [
+    "19 Dec",
     "Osasuna",
     "Villarreal",
     1,
@@ -6479,8 +6492,8 @@
    ],
    [
     "9 Dec",
-    "LASK",
-    "Fenerbahçe",
+    "LASK Linz",
+    "Fenerbahce",
     2,
     2
    ],
@@ -6521,7 +6534,7 @@
    ],
    [
     "9 Dec",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     "Shakhtar Donetsk",
     0,
     3
@@ -6536,7 +6549,7 @@
    [
     "8 Dec",
     "Napoli",
-    "Club Brugge KV",
+    "Club Brugge",
     2,
     1
    ],
@@ -6557,7 +6570,7 @@
    [
     "8 Dec",
     "Bayern Munich",
-    "SK Slavia Praha",
+    "Slavia Prague",
     3,
     5
    ],
@@ -6585,13 +6598,13 @@
    [
     "8 Dec",
     "Villarreal",
-    "Sabah FK",
+    "Sabah",
     4,
     2
    ],
    [
     "8 Dec",
-    "Viking FK",
+    "Viking",
     "Feyenoord",
     3,
     2
@@ -6599,7 +6612,7 @@
    [
     "25 Nov",
     "Shakhtar Donetsk",
-    "Fenerbahçe",
+    "Fenerbahce",
     0,
     1
    ],
@@ -6626,7 +6639,7 @@
    ],
    [
     "25 Nov",
-    "Club Brugge KV",
+    "Club Brugge",
     "Liverpool",
     0,
     3
@@ -6641,27 +6654,27 @@
    [
     "25 Nov",
     "Atlético Madrid",
-    "Viking FK",
+    "Viking",
     2,
     0
    ],
    [
     "25 Nov",
-    "SK Slavia Praha",
+    "Slavia Prague",
     "Villarreal",
     0,
     1
    ],
    [
     "25 Nov",
-    "Sabah FK",
+    "Sabah",
     "Barcelona",
     1,
     4
    ],
    [
     "24 Nov",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     "Real Betis",
     0,
     2
@@ -6711,7 +6724,7 @@
    [
     "24 Nov",
     "Bodø/Glimt",
-    "LASK",
+    "LASK Linz",
     1,
     0
    ],
@@ -6724,8 +6737,8 @@
    ],
    [
     "4 Nov",
-    "Viking FK",
-    "Sabah FK",
+    "Viking",
+    "Sabah",
     4,
     1
    ],
@@ -6739,13 +6752,13 @@
    [
     "4 Nov",
     "PSV Eindhoven",
-    "Club Brugge KV",
+    "Club Brugge",
     1,
     2
    ],
    [
     "4 Nov",
-    "SK Slavia Praha",
+    "Slavia Prague",
     "Arsenal",
     1,
     2
@@ -6780,15 +6793,15 @@
    ],
    [
     "4 Nov",
-    "Fenerbahçe",
+    "Fenerbahce",
     "Liverpool",
     3,
     2
    ],
    [
     "3 Nov",
-    "LASK",
-    "ŠK Slovan Bratislava",
+    "LASK Linz",
+    "Slovan Bratislava",
     4,
     0
    ],
@@ -6851,13 +6864,13 @@
    [
     "21 Oct",
     "Sporting CP",
-    "LASK",
+    "LASK Linz",
     2,
     3
    ],
    [
     "21 Oct",
-    "Club Brugge KV",
+    "Club Brugge",
     "Lens",
     3,
     0
@@ -6872,7 +6885,7 @@
    [
     "21 Oct",
     "Aston Villa",
-    "Viking FK",
+    "Viking",
     3,
     1
    ],
@@ -6928,7 +6941,7 @@
    [
     "20 Oct",
     "Roma",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     4,
     0
    ],
@@ -6962,21 +6975,21 @@
    ],
    [
     "20 Oct",
-    "Fenerbahçe",
-    "SK Slavia Praha",
+    "Fenerbahce",
+    "Slavia Prague",
     2,
     2
    ],
    [
     "20 Oct",
-    "Sabah FK",
+    "Sabah",
     "Borussia Dortmund",
     1,
     2
    ],
    [
     "14 Oct",
-    "ŠK Slovan Bratislava",
+    "Slovan Bratislava",
     "VfB Stuttgart",
     0,
     3
@@ -7005,7 +7018,7 @@
    [
     "14 Oct",
     "Aston Villa",
-    "Fenerbahçe",
+    "Fenerbahce",
     6,
     0
    ],
@@ -7032,7 +7045,7 @@
    ],
    [
     "14 Oct",
-    "LASK",
+    "LASK Linz",
     "Liverpool",
     3,
     6
@@ -7053,7 +7066,7 @@
    ],
    [
     "13 Oct",
-    "Viking FK",
+    "Viking",
     "Bayern Munich",
     3,
     3
@@ -7075,7 +7088,7 @@
    [
     "13 Oct",
     "Inter",
-    "Club Brugge KV",
+    "Club Brugge",
     3,
     4
    ],
@@ -7088,8 +7101,8 @@
    ],
    [
     "13 Oct",
-    "Sabah FK",
-    "SK Slavia Praha",
+    "Sabah",
+    "Slavia Prague",
     2,
     0
    ],
@@ -7105,7 +7118,7 @@
    [
     "10 Dec",
     "Red Bull Salzburg",
-    "AC Sparta Praha",
+    "Sparta Prague",
     1,
     0
    ],
@@ -7119,28 +7132,28 @@
    [
     "10 Dec",
     "Lyon",
-    "Royale Union Saint-Gilloise",
+    "Union SG",
     2,
     2
    ],
    [
     "10 Dec",
     "Levski Sofia",
-    "Lillestrøm SK",
+    "Lillestrom",
     3,
     3
    ],
    [
     "10 Dec",
-    "Lech Poznań",
-    "Ferencváros TC",
+    "Lech Poznan",
+    "Ferencvaros",
     2,
     1
    ],
    [
     "10 Dec",
     "Bournemouth",
-    "FC Viktoria Plzeň",
+    "Viktoria Plzen",
     2,
     3
    ],
@@ -7154,7 +7167,7 @@
    [
     "10 Dec",
     "Bayer Leverkusen",
-    "Beşiktaş JK",
+    "Besiktas",
     4,
     0
    ],
@@ -7168,20 +7181,20 @@
    [
     "10 Dec",
     "Rennes",
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     2,
     1
    ],
    [
     "10 Dec",
-    "RSC Anderlecht",
+    "Anderlecht",
     "Hoffenheim",
     1,
     4
    ],
    [
     "10 Dec",
-    "Omonia Nicosia",
+    "Omonia",
     "Celtic",
     2,
     3
@@ -7195,36 +7208,36 @@
    ],
    [
     "10 Dec",
-    "NK Celje",
-    "Olympiacos FC",
+    "Celje",
+    "Olympiacos",
     1,
     1
    ],
    [
     "10 Dec",
-    "Jagiellonia Białystok",
+    "Jagiellonia Bialystok",
     "Crystal Palace",
     2,
     2
    ],
    [
     "10 Dec",
-    "Hapoel Be'er Sheva",
+    "Hapoel Beer Sheva",
     "Juventus",
     1,
     5
    ],
    [
     "10 Dec",
-    "FC Ararat-Armenia",
-    "NEC Nijmegen",
+    "Ararat-Armenia",
+    "NEC",
     2,
     3
    ],
    [
     "10 Dec",
     "AZ Alkmaar",
-    "SK Sturm Graz",
+    "Sturm Graz",
     1,
     0
    ],
@@ -7238,34 +7251,34 @@
    [
     "26 Nov",
     "Hoffenheim",
-    "SK Sturm Graz",
+    "Sturm Graz",
     3,
     1
    ],
    [
     "26 Nov",
     "Sunderland",
-    "Jagiellonia Białystok",
+    "Jagiellonia Bialystok",
     1,
     1
    ],
    [
     "26 Nov",
     "Lyon",
-    "Lillestrøm SK",
+    "Lillestrom",
     0,
     0
    ],
    [
     "26 Nov",
     "OFI Crete",
-    "RSC Anderlecht",
+    "Anderlecht",
     1,
     3
    ],
    [
     "26 Nov",
-    "NEC Nijmegen",
+    "NEC",
     "Rennes",
     3,
     1
@@ -7273,14 +7286,14 @@
    [
     "26 Nov",
     "Juventus",
-    "Omonia Nicosia",
+    "Omonia",
     4,
     1
    ],
    [
     "26 Nov",
-    "Ferencváros TC",
-    "NK Celje",
+    "Ferencvaros",
+    "Celje",
     0,
     0
    ],
@@ -7293,22 +7306,22 @@
    ],
    [
     "26 Nov",
-    "AC Sparta Praha",
+    "Sparta Prague",
     "AZ Alkmaar",
     2,
     4
    ],
    [
     "26 Nov",
-    "Royale Union Saint-Gilloise",
-    "Lech Poznań",
+    "Union SG",
+    "Lech Poznan",
     2,
     2
    ],
    [
     "26 Nov",
     "Red Bull Salzburg",
-    "FC Ararat-Armenia",
+    "Ararat-Armenia",
     2,
     0
    ],
@@ -7321,21 +7334,21 @@
    ],
    [
     "26 Nov",
-    "Olympiacos FC",
+    "Olympiacos",
     "AC Milan",
     2,
     4
    ],
    [
     "26 Nov",
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     "Bayer Leverkusen",
     0,
     2
    ],
    [
     "26 Nov",
-    "FC Viktoria Plzeň",
+    "Viktoria Plzen",
     "Benfica",
     4,
     0
@@ -7349,35 +7362,35 @@
    ],
    [
     "26 Nov",
-    "Beşiktaş JK",
-    "Hapoel Be'er Sheva",
+    "Besiktas",
+    "Hapoel Beer Sheva",
     2,
     1
    ],
    [
     "5 Nov",
     "Torreense",
-    "FC Ararat-Armenia",
+    "Ararat-Armenia",
     3,
     2
    ],
    [
     "5 Nov",
     "Sunderland",
-    "GNK Dinamo Zagreb",
+    "Dinamo Zagreb",
     0,
     2
    ],
    [
     "5 Nov",
-    "SK Sturm Graz",
-    "NK Celje",
+    "Sturm Graz",
+    "Celje",
     2,
     3
    ],
    [
     "5 Nov",
-    "Hapoel Be'er Sheva",
+    "Hapoel Beer Sheva",
     "OFI Crete",
     0,
     2
@@ -7385,21 +7398,21 @@
    [
     "5 Nov",
     "Celtic",
-    "Beşiktaş JK",
+    "Besiktas",
     3,
     2
    ],
    [
     "5 Nov",
     "Celta Vigo",
-    "Royale Union Saint-Gilloise",
+    "Union SG",
     1,
     2
    ],
    [
     "5 Nov",
     "Benfica",
-    "Lech Poznań",
+    "Lech Poznan",
     3,
     1
    ],
@@ -7426,29 +7439,29 @@
    ],
    [
     "5 Nov",
-    "RSC Anderlecht",
+    "Anderlecht",
     "Red Bull Salzburg",
     2,
     0
    ],
    [
     "5 Nov",
-    "NEC Nijmegen",
-    "Omonia Nicosia",
+    "NEC",
+    "Omonia",
     3,
     1
    ],
    [
     "5 Nov",
-    "Lillestrøm SK",
-    "FC Viktoria Plzeň",
+    "Lillestrom",
+    "Viktoria Plzen",
     0,
     1
    ],
    [
     "5 Nov",
     "Levski Sofia",
-    "Jagiellonia Białystok",
+    "Jagiellonia Bialystok",
     1,
     0
    ],
@@ -7461,7 +7474,7 @@
    ],
    [
     "5 Nov",
-    "AC Sparta Praha",
+    "Sparta Prague",
     "Bournemouth",
     1,
     3
@@ -7469,14 +7482,14 @@
    [
     "5 Nov",
     "AC Milan",
-    "Ferencváros TC",
+    "Ferencvaros",
     0,
     2
    ],
    [
     "4 Nov",
     "Rennes",
-    "Olympiacos FC",
+    "Olympiacos",
     0,
     0
    ],
@@ -7489,42 +7502,42 @@
    ],
    [
     "22 Oct",
-    "Omonia Nicosia",
+    "Omonia",
     "Benfica",
     1,
     4
    ],
    [
     "22 Oct",
-    "Olympiacos FC",
-    "AC Sparta Praha",
+    "Olympiacos",
+    "Sparta Prague",
     1,
     0
    ],
    [
     "22 Oct",
-    "NK Celje",
+    "Celje",
     "Red Bull Salzburg",
     2,
     2
    ],
    [
     "22 Oct",
-    "Lillestrøm SK",
+    "Lillestrom",
     "Real Sociedad",
     0,
     6
    ],
    [
     "22 Oct",
-    "Jagiellonia Białystok",
-    "RSC Anderlecht",
+    "Jagiellonia Bialystok",
+    "Anderlecht",
     0,
     3
    ],
    [
     "22 Oct",
-    "FC Viktoria Plzeň",
+    "Viktoria Plzen",
     "Levski Sofia",
     1,
     2
@@ -7545,22 +7558,22 @@
    ],
    [
     "22 Oct",
-    "Beşiktaş JK",
+    "Besiktas",
     "Crystal Palace",
     2,
     2
    ],
    [
     "22 Oct",
-    "SK Sturm Graz",
+    "Sturm Graz",
     "Marseille",
     1,
     0
    ],
    [
     "22 Oct",
-    "Royale Union Saint-Gilloise",
-    "Hapoel Be'er Sheva",
+    "Union SG",
+    "Hapoel Beer Sheva",
     4,
     0
    ],
@@ -7573,7 +7586,7 @@
    ],
    [
     "22 Oct",
-    "Lech Poznań",
+    "Lech Poznan",
     "Sunderland",
     1,
     1
@@ -7587,21 +7600,21 @@
    ],
    [
     "22 Oct",
-    "GNK Dinamo Zagreb",
-    "NEC Nijmegen",
+    "Dinamo Zagreb",
+    "NEC",
     2,
     4
    ],
    [
     "22 Oct",
-    "Ferencváros TC",
+    "Ferencvaros",
     "Torreense",
     4,
     1
    ],
    [
     "22 Oct",
-    "FC Ararat-Armenia",
+    "Ararat-Armenia",
     "AZ Alkmaar",
     0,
     4
@@ -7609,7 +7622,7 @@
    [
     "15 Oct",
     "Hoffenheim",
-    "Beşiktaş JK",
+    "Besiktas",
     2,
     3
    ],
@@ -7623,35 +7636,35 @@
    [
     "15 Oct",
     "Marseille",
-    "Olympiacos FC",
+    "Olympiacos",
     0,
     1
    ],
    [
     "15 Oct",
-    "NEC Nijmegen",
+    "NEC",
     "Levski Sofia",
     1,
     1
    ],
    [
     "15 Oct",
-    "Jagiellonia Białystok",
-    "FC Ararat-Armenia",
+    "Jagiellonia Bialystok",
+    "Ararat-Armenia",
     3,
     1
    ],
    [
     "15 Oct",
-    "GNK Dinamo Zagreb",
-    "RSC Anderlecht",
+    "Dinamo Zagreb",
+    "Anderlecht",
     1,
     0
    ],
    [
     "15 Oct",
-    "Ferencváros TC",
-    "FC Viktoria Plzeň",
+    "Ferencvaros",
+    "Viktoria Plzen",
     2,
     1
    ],
@@ -7665,7 +7678,7 @@
    [
     "15 Oct",
     "Bournemouth",
-    "SK Sturm Graz",
+    "Sturm Graz",
     3,
     0
    ],
@@ -7685,7 +7698,7 @@
    ],
    [
     "15 Oct",
-    "Royale Union Saint-Gilloise",
+    "Union SG",
     "Real Sociedad",
     1,
     1
@@ -7706,14 +7719,14 @@
    ],
    [
     "15 Oct",
-    "NK Celje",
-    "Omonia Nicosia",
+    "Celje",
+    "Omonia",
     0,
     3
    ],
    [
     "15 Oct",
-    "Lech Poznań",
+    "Lech Poznan",
     "Bayer Leverkusen",
     0,
     4
@@ -7721,14 +7734,14 @@
    [
     "15 Oct",
     "AZ Alkmaar",
-    "Hapoel Be'er Sheva",
+    "Hapoel Beer Sheva",
     2,
     1
    ],
    [
     "15 Oct",
-    "AC Sparta Praha",
-    "Lillestrøm SK",
+    "Sparta Prague",
+    "Lillestrom",
     1,
     1
    ]
@@ -7736,10 +7749,10 @@
  },
  "H2H": {
   "Champions League": {
-   "Lille|ŠK Slovan Bratislava": [
+   "Lille|Slovan Bratislava": [
     [
      "2023-11-09",
-     "ŠK Slovan Bratislava",
+     "Slovan Bratislava",
      "Lille",
      1,
      1,
@@ -7748,14 +7761,14 @@
     [
      "2023-10-26",
      "Lille",
-     "ŠK Slovan Bratislava",
+     "Slovan Bratislava",
      2,
      1,
      ""
     ]
    ],
-   "FC Porto|SK Slavia Praha": [],
-   "VfB Stuttgart|Club Brugge KV": [],
+   "FC Porto|Slavia Prague": [],
+   "VfB Stuttgart|Club Brugge": [],
    "AEK Athens|Roma": [
     [
      "2002-11-12",
@@ -7817,7 +7830,7 @@
      ""
     ]
    ],
-   "Real Madrid|LASK": [],
+   "Real Madrid|LASK Linz": [],
    "Galatasaray|Feyenoord": [],
    "Bodø/Glimt|Atlético Madrid": [
     [
@@ -7849,12 +7862,12 @@
    ]
   },
   "Europa League": {
-   "Rennes|Omonia Nicosia": [],
-   "RSC Anderlecht|Sunderland": [],
+   "Rennes|Omonia": [],
+   "Anderlecht|Sunderland": [],
    "Levski Sofia|AC Milan": [],
-   "Lech Poznań|Torreense": [],
-   "Hapoel Be'er Sheva|Celta Vigo": [],
-   "Crystal Palace|AC Sparta Praha": [],
+   "Lech Poznan|Torreense": [],
+   "Hapoel Beer Sheva|Celta Vigo": [],
+   "Crystal Palace|Sparta Prague": [],
    "Celtic|Marseille": [],
    "Bayer Leverkusen|Red Bull Salzburg": [
     [
@@ -7866,8 +7879,8 @@
      ""
     ]
    ],
-   "AZ Alkmaar|GNK Dinamo Zagreb": [],
-   "SK Sturm Graz|OFI Crete": []
+   "AZ Alkmaar|Dinamo Zagreb": [],
+   "Sturm Graz|OFI Crete": []
   }
  },
  "odds_info": {
@@ -8061,5 +8074,5 @@
    "error": null
   }
  },
- "updated": "19 Dec 2026, 22:02 UTC"
+ "updated": "19 Dec 2026, 23:41 UTC"
 }

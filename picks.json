@@ -2,6 +2,82 @@
  "since": "2026-12-19",
  "picks": [
   {
+   "k": "Europa League|2027-01-21|Rennes|Omonia",
+   "id": 601303,
+   "lg": "Europa League",
+   "date": "2027-01-21",
+   "h": "Rennes",
+   "a": "Omonia",
+   "key": "DNBH",
+   "label": "Home draw no bet",
+   "rule": "Good home team against a mid-table team",
+   "tier": "Strong",
+   "c": 0.7,
+   "fair": 1.44,
+   "min": 1.48,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
+   "k": "Champions League|2027-01-19|Lille|Slovan Bratislava",
+   "id": 601146,
+   "lg": "Champions League",
+   "date": "2027-01-19",
+   "h": "Lille",
+   "a": "Slovan Bratislava",
+   "key": "HO1.5",
+   "label": "Lille over 1.5 goals",
+   "rule": "Strong attack against a leaky defence",
+   "tier": "Good",
+   "c": 0.66,
+   "fair": 1.52,
+   "min": 1.56,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
+   "k": "Champions League|2027-01-19|Real Madrid|LASK Linz",
+   "id": 601028,
+   "lg": "Champions League",
+   "date": "2027-01-19",
+   "h": "Real Madrid",
+   "a": "LASK Linz",
+   "key": "O2.5",
+   "label": "Over 2.5 goals",
+   "rule": "Both teams play open games",
+   "tier": "Good",
+   "c": 0.64,
+   "fair": 1.55,
+   "min": 1.6,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
+   "k": "Champions League|2027-01-19|Galatasaray|Feyenoord",
+   "id": 601135,
+   "lg": "Champions League",
+   "date": "2027-01-19",
+   "h": "Galatasaray",
+   "a": "Feyenoord",
+   "key": "H",
+   "label": "Home win",
+   "rule": "Good home team against a mid-table team",
+   "tier": "Good",
+   "c": 0.64,
+   "fair": 1.57,
+   "min": 1.62,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
    "k": "Bundesliga|2027-01-09|Mönchengladbach|Bayern Munich",
    "id": 213796,
    "lg": "Bundesliga",
@@ -300,7 +376,7 @@
    "c": 0.65,
    "fair": 1.54,
    "min": 1.58,
-   "odds": 1.31,
+   "odds": 1.3,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
@@ -338,7 +414,7 @@
    "c": 0.69,
    "fair": 1.44,
    "min": 1.48,
-   "odds": 1.49,
+   "odds": 1.47,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
@@ -357,7 +433,7 @@
    "c": 0.66,
    "fair": 1.51,
    "min": 1.55,
-   "odds": 1.56,
+   "odds": 1.55,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
@@ -441,7 +517,12 @@
    "odds": 1.13,
    "made": "2026-12-19",
    "upd": "2026-12-19",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    3,
+    0
+   ],
+   "pl": 0.13
   },
   {
    "k": "Serie A|2026-12-19|Roma|Juventus",
@@ -460,7 +541,12 @@
    "odds": 1.51,
    "made": "2026-12-19",
    "upd": "2026-12-19",
-   "st": "pending"
+   "st": "lost",
+   "sc": [
+    0,
+    3
+   ],
+   "pl": -1
   },
   {
    "k": "Bundesliga|2026-12-19|RB Leipzig|Borussia Dortmund",
