@@ -222,11 +222,22 @@ body[data-v] .side{background:#17151b;border-top:1px solid #26242c}
 .vctx{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 10px;line-height:1.5}.vctx b{color:#fff;font-weight:600}.vctx span{display:block;margin-top:2px;font-size:11.5px;color:#b9a46a}
 @media(max-width:640px){.vs2{gap:8px}.vs2>div{padding:10px 6px}.vs2 .tg{margin-bottom:10px}.vsel button{flex-direction:column;gap:2px;min-height:46px;padding:5px 2px;font-size:11px}.vsel svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.vsel .vth{transition:none}}
+/* back bar */
+.nbar{display:none;position:sticky;top:0;z-index:20;align-items:center;gap:12px;margin:-22px -22px 14px;padding:10px 22px;background:rgba(18,16,20,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #26242c}
+body[data-nb='1'] .nbar{display:flex}
+#nback{display:inline-flex;align-items:center;gap:4px;flex:none;min-height:40px;padding:8px 14px 8px 8px;background:#2d2b3a;border:1px solid #3d3a4d;border-radius:999px;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+#nback:hover{border-color:var(--acc)}#nback:active{background:#38354a}
+#nback:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#nback svg{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ntitle{min-width:0;font-size:15px;font-weight:700;color:#cfcdd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){.nbar{margin:-16px -12px 12px;padding:8px 12px}}
+@media(max-width:640px){.nbar{margin:-14px -12px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}#ntitle{font-size:14px}}
 </style>
 </head>
 <body>
 <aside class='side'><div class='logo'>⚽ <b>Poisson</b>Tips</div><nav id='nav'></nav><div class='sidefoot'>Poisson model · data from Bzzoiro Sports Data. Probabilities, not guarantees.</div></aside>
 <div class="w">
+<div class='nbar' id='nbar'><button type='button' id='nback' aria-label='Go back'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg><span>Back</span></button><b id='ntitle'></b></div>
 <div class='top'><div><h1>Match predictions</h1><div class='subl'>Top 5 leagues · tap any row for the full analysis</div></div><input id='q' placeholder='Search team…'><button id='cal' aria-label='Jump to today'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg></button></div>
 <div class="sub">Poisson model · standings and goals as of 18 December 2026</div>
 <div class="tabs" id="tabs"></div>
@@ -382,7 +393,25 @@ const SH={'Premier League':'England','La Liga':'Spain','Serie A':'Italy','Bundes
 const LI={'Premier League':['PL','#6a1b9a','#d17bff'],'La Liga':['LL','#c62828','#ffb300'],'Serie A':['SA','#0b5fa5','#4dd0e1'],'Bundesliga':['BL','#b71c1c','#ffca28'],'Ligue 1':['L1','#1b8a3a','#b9f6ca']};
 const ico=(k,s=32)=>{if(LL[k])return`<span class='lgo' style='width:${s}px;height:${s}px;padding:${Math.max(2,Math.round(s*.13))}px'><img src='${LL[k]}' alt=''></span>`;const[a,b,c]=LI[k];return`<svg width='${s}' height='${s}' viewBox='0 0 40 40' style='flex:none'><defs><linearGradient id='g${a}' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${b}'/><stop offset='1' stop-color='${c}'/></linearGradient></defs><path d='M20 2l15 6v11c0 9-6 16-15 19C11 35 5 28 5 19V8z' fill='url(#g${a})'/><text x='20' y='25' text-anchor='middle' font-size='13' font-weight='800' fill='#fff' font-family='system-ui,sans-serif'>${a}</text></svg>`};
 const bdg=(n,s=22)=>{if(LOGO[n])return`<img src='${LOGO[n]}' width='${s}' height='${s}' alt='' style='object-fit:contain;flex:none'>`;let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const i=n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';return`<span class='bd' style='width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:hsl(${h} 55% 38%)'>${i}</span>`};
-function setV(x){v=x;document.body.dataset.v=x;window.scrollTo(0,0)}
+/* ===== navigation history: Back button + phone/browser back ===== */
+let navD=0,navR=false,navCur=null;
+function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd,tvm,cvA,cvB,d:navD}}
+function navMark(){if(!navR)navCur=snap();updBar()}
+function setV(x,root){
+  if(!navR&&navCur)history.replaceState({...navCur,y:window.scrollY},'');
+  v=x;document.body.dataset.v=x;window.scrollTo(0,0);
+  if(!navR){if(root)navD=0;else navD++;navCur=snap();if(root)history.replaceState(navCur,'');else history.pushState(navCur,'')}
+  updBar()}
+function navGo(s){navR=true;
+  try{navD=s.d||0;lg=s.lg;lt=s.lt;cur=s.cur;mt=s.mt;fl=s.fl;dt=s.dt;pfl=s.pfl;hd=s.hd;tvm=s.tvm;cvA=s.cvA;cvB=s.cvB;
+    build();$('H').value=s.H;$('A').value=s.A;run();setV(s.v);mx();navCur={...s};delete navCur.y}
+  finally{navR=false}
+  window.scrollTo(0,s.y||0);updBar()}
+function navBack(){if(navD>0)history.back();else{setV('home',true);mx()}}
+function updBar(){const on=navD>0;document.body.dataset.nb=on?'1':'';if(!on)return;
+  let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;
+  else if(v==='compare'){const T=D[lg].t,a=T[+$('H').value],b=T[+$('A').value];t=a&&b&&a!==b?a[0]+' vs '+b[0]:'Compare'}
+  $('ntitle').textContent=t||''}
 function order(){return D[lg].t.map(t=>({n:t[0],w:t[1],d:t[2],l:t[3],gf:t[4],ga:t[5],p:t[1]+t[2]+t[3],pt:3*t[1]+t[2]})).sort((a,b)=>b.pt-a.pt||((b.gf??0)-(b.ga??0))-((a.gf??0)-(a.ga??0))||(b.gf??0)-(a.gf??0))}
 function ts(n,m){const L=D[lg],S=strengths(L),s=S.find(z=>z.n===n),H=m==='home',A=m==='away';
   const [lf,la]=lambAvg(lg,n,m);let w=0,dr=0,lo=0;
@@ -394,7 +423,7 @@ function renderNav(){
   const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['cmp','Compare','c',v==='compare']];
   $('nav').innerHTML=T.map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
   document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;
-    if(g==='home'){setV('home')}else if(g==='cmp'){setV('compare')}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league')}
+    if(g==='home'){setV('home',true)}else if(g==='cmp'){setV('compare',true)}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league',true)}
     mx()})}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dk=d=>d.getDate()+' '+MON[d.getMonth()];
@@ -425,7 +454,7 @@ function renderHome(soft){
   const hv=$('hv');if(!hv._sw){hv._sw=1;let x0=0,y0=0;hv.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});hv.addEventListener('touchend',e=>{if(e.target.closest('.hvs'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)){const o=hd+(dx<0?1:-1);if(o>=-5&&o<=9)goDay(o)}},{passive:true})}}
 function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(b&&st)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.clientWidth/2,behavior:smooth?'smooth':'auto'})}
 function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});centerDay(sel,true);renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
-$('cal').onclick=()=>{hd=null;setV('home');mx()};
+$('cal').onclick=()=>{hd=null;setV('home',true);mx()};
 function openTeam(n){cur=n;tvm='all';setV('team');mx()}
 function openCmp(h,a){const nm=D[lg].t.map(t=>t[0]);$('H').value=nm.indexOf(h);$('A').value=nm.indexOf(a);run();setV('compare');mx()}
 function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
@@ -433,7 +462,7 @@ function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
 function mxList(a,res){$('pp').innerHTML=`<div class='card'>${a.map(m=>`<div class='mr' data-h='${m[1]}' data-a='${m[2]}'><span class='md'>${m[0]}</span><span class='mh t' data-n='${m[1]}'>${m[1]}${bdg(m[1],18)}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma t' data-n='${m[2]}'>${bdg(m[2],18)}${m[2]}</span>${!res&&m[3]!=null?`<small>Provider forecast ${m[3]}% · ${m[4]}% · ${m[5]}%</small>`:''}</div>`).join('')}</div><p class='note'>${res?'Latest results.':'Next fixtures.'} Tap a team for its stats, or a match to compare the two sides.</p>`;
   document.querySelectorAll('#pp .mr').forEach(r=>r.onclick=()=>openCmp(r.dataset.h,r.dataset.a))}
 function mx(){
-  renderNav();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();
+  renderNav();navMark();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();
   $('mx').innerHTML=`<div class='lsw'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}' aria-label='${k}'>${ico(k,34)}</button>`).join('')}</div><div class='lh'>${ico(lg,56)}<div><h2>${lg}${flag(lg)}</h2><div class='subl'>${D[lg].t.length} teams · predictions, standings, results and fixtures</div></div></div>${lprof(lg)}<div class='chips lts'>${[['stand','Standings'],['pred','Predictions'],['res','Results'],['fix','Fixtures']].map(([k,n])=>`<button class='${lt===k?'on':''}' data-t='${k}'>${n}</button>`).join('')}</div><div id='pp'></div>`;
   document.querySelectorAll('.lts button').forEach(b=>b.onclick=()=>{lt=b.dataset.t;mx()});
   document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;mt='f';fl='all';dt='all';$('q').value='';build();run();mx()});
@@ -451,15 +480,14 @@ function renderTeam(){
   if(tvm!=='all'&&hs){const q=hs[tvm==='home'?'h':'a'],n=q[0]+q[1]+q[2];real=`<h2 class='sh'>${tvm==='home'?'Home':'Away'} record</h2><div class='sg'>${sc('Played',n,1)}${sc('W-D-L',q[0]+'-'+q[1]+'-'+q[2],1)}${sc('Points / game',((3*q[0]+q[1])/n).toFixed(2),1)}${sc('Goals scored / game',(q[3]/n).toFixed(2),1)}${sc('Goals conceded / game',(q[4]/n).toFixed(2),1)}${sc('Win rate',pc(q[0]/n)+'%',1)}</div>`}
   else if(tvm!=='all')real=`<div class='card note'>Real ${tvm} records are not loaded yet. Run update_data.py to load them from the API. The estimates below use a standard home advantage.</div>`;
   const others=L.t.filter(t=>t[0]!==cur).map(t=>`<option>${t[0]}</option>`).join('');
-  $('tv').innerHTML=`<button class='back' id='bk'>← ${lg}</button><div class='tp'>${bdg(cur,64)}<div><h2>${cur}</h2><div class='subl'>${ico(lg,18)} ${lg} · #${pos} · ${r.pt} pts · ${r.w}W ${r.d}D ${r.l}L</div></div><div class='dots'>${dots}</div></div>`+
+  $('tv').innerHTML=`<div class='tp'>${bdg(cur,64)}<div><h2>${cur}</h2><div class='subl'>${ico(lg,18)} ${lg} · #${pos} · ${r.pt} pts · ${r.w}W ${r.d}D ${r.l}L</div></div><div class='dots'>${dots}</div></div>`+
   `<div class='seg'>${[['all','Σ All'],['home','🏠 Home'],['away','✈️ Away']].map(([k,n])=>`<button class='${tvm===k?'on':''}' data-m='${k}'>${n}</button>`).join('')}</div>`+
   `${(HA[lg]||{})[cur]?'':"<p class='note'>Real home and away records are not available for this competition, so Home and Away use a standard home advantage.</p>"}<h2 class='sh'>Season record (all matches)</h2><div class='sg'>${sc('Played',r.p,1)}${sc('Points / game',ppg.toFixed(2),1)}${r.gf!==undefined?sc('Goals scored / game',(r.gf/r.p).toFixed(2),1)+sc('Goals conceded / game',(r.ga/r.p).toFixed(2),1):''}${sc('Win rate',pc(r.w/r.p)+'%',1)}</div>`+
   real+`<h2 class='sh'>${tvm==='all'?'Overall':tvm==='home'?'At home':'Away'} · model estimates vs an average team (built from the real home and away records)</h2><div class='sg'>${sc('Win chance',pc(x.w)+'%')}${sc('Draw',pc(x.d)+'%')}${sc('Loss',pc(x.l)+'%')}${sc('Expected goals for',x.lf.toFixed(2))}${sc('Expected goals against',x.la.toFixed(2))}${sc('Clean sheet',pc(x.cs)+'%')}${sc('Both teams score',pc(x.bt)+'%')}${sc('Over 2.5 goals',pc(x.o)+'%')}${sc('Corners won',x.cf.toFixed(1))}${sc('Corners conceded',x.ca.toFixed(1))}</div>`+
   `<h2 class='sh'>Recent results</h2><div class='card'>${mine.map(m=>row(m,1)).join('')||'<span class=note>No recent results loaded.</span>'}</div><h2 class='sh'>Next fixtures</h2><div class='card'>${nxt.map(m=>row(m,0)).join('')||'<span class=note>No fixtures loaded.</span>'}</div>`+
   `<h2 class='sh'>Compare</h2><div class='cmpb'><select id='cw'>${others}</select><button class='back' id='c1'>${cur} at home vs them</button><button class='back' id='c2'>${cur} away at them</button></div>`;
-  $('bk').onclick=()=>{setV('league');mx()};
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tvm=b.dataset.m;renderTeam()});
-  $('c1').onclick=()=>openCmp(cur,$('cw').value);$('c2').onclick=()=>openCmp($('cw').value,cur)}
+  $('c1').onclick=()=>openCmp(cur,$('cw').value);$('c2').onclick=()=>openCmp($('cw').value,cur);navMark()}
 function compare(){
   const L=D[lg],ia=+$('H').value,ib=+$('A').value,o=order();
   const chips=`<div class='chips'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}'>${k}</button>`).join('')}</div>`;
@@ -619,10 +647,12 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     g.querySelectorAll('button').forEach(b=>b.onclick=()=>setVenue(b.dataset.s,b.dataset.v));
     g.onkeydown=e=>{const st={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],i=+g.dataset.i;
       const n=e.key==='Home'?0:e.key==='End'?2:st?(i+st+3)%3:-1;if(n<0)return;e.preventDefault();setVenue(g.querySelector('button').dataset.s,VS[n])}});
-  document.querySelectorAll('#cv [data-o]').forEach(e=>e.onclick=()=>openTeam(e.dataset.o))}
+  document.querySelectorAll('#cv [data-o]').forEach(e=>e.onclick=()=>openTeam(e.dataset.o));navMark()}
 /*DATA_START*/const LIVE=null;/*DATA_END*/
 if(LIVE){for(const k in LIVE.D){D[k].t=LIVE.D[k];if(!(LIVE.HA&&LIVE.HA[k]))delete HA[k]}Object.assign(MR,LIVE.MR);Object.assign(MF,LIVE.MF);Object.assign(HA,LIVE.HA||{});document.querySelector('.sub').textContent='Poisson model · data: Bzzoiro Sports Data · updated '+LIVE.updated}
 build();run();mx();
+history.scrollRestoration='manual';navD=0;navCur=snap();history.replaceState(navCur,'');updBar();
+$('nback').onclick=navBack;window.addEventListener('popstate',e=>{if(e.state&&e.state.v)navGo(e.state)});
 </script>
 </body>
 </html>
