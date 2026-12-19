@@ -310,6 +310,21 @@ body[data-v=home] #anb{display:inline-flex}
 @media(max-width:640px){.anfg{grid-template-columns:1fr;gap:22px}
 .anfr{grid-template-columns:minmax(0,1fr) 54px 48px 54px minmax(0,1fr);gap:5px;font-size:12px;padding:10px 4px}.anfrd{display:none}.anfrt img{display:none}
 .anmd button{padding:8px 13px}}
+.anst{padding:12px 14px}
+.anqg{display:grid;grid-template-columns:1.35fr 1.1fr 1fr 1fr 1fr 1.15fr 1fr 1fr;gap:8px}
+.anq{display:flex;flex-direction:column;gap:4px;min-width:0}
+.anq span{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anq select{width:100%;min-width:0;-webkit-appearance:none;appearance:none;background:#1f1d27 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a09dab' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--bd);border-radius:10px;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:9px 26px 9px 10px;cursor:pointer;text-overflow:ellipsis}
+.anq select:focus{outline:2px solid rgba(232,184,74,.5);outline-offset:1px}
+.anq.on select{border-color:#e8b84a;background-color:rgba(232,184,74,.12)}
+.anq.dis select{opacity:.45;cursor:default}
+.anq option{background:#1f1d27;color:#fff}
+.anhint{display:block;color:var(--mut);font-size:11.5px;margin-top:8px}
+.ancov{margin:12px 2px 0;padding:9px 12px;border-radius:10px;background:rgba(232,184,74,.08);border:1px solid rgba(232,184,74,.25);font-size:12.5px;color:#d9d6e0}
+.anhd{margin:4px 2px 10px}.anhd h1{font-size:24px}
+.anmd{margin:0 0 10px}
+@media(max-width:1180px){.anqg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.anqg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.anst{padding:10px}.anq select{font-size:12.5px;padding:8px 24px 8px 9px}.anhd .subl{display:none}.anhd{margin:2px 2px 8px}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
@@ -870,8 +885,14 @@ function anLines(mk,side,half){const H=half!=='f',T=side==='total';
 function anLoad(){if(STATS||stLoad)return;stLoad=true;
   fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{if(v==='analyzer')renderAn()})}
 /* every match as {c,d,h,a,s,ht,f,h1,h2}; without stats.json, the 70-day results (scores only) */
-function anMatches(){const M=STATS&&STATS.m?Object.values(STATS.m):[];if(M.length)return M;
-  const out=[];for(const k in (LIVE&&LIVE.LF)||{})LIVE.LF[k].forEach((m,i)=>out.push({c:k,d:'',o:i,h:m[1],a:m[2],s:[m[3],m[4]]}));return out}
+/* every match as {c,d,h,a,s,ht,f,h1,h2}: the collected statistics plus the 70-day league results
+   (scores only) for matches not collected yet, so goals/BTTS/results always have enough matches */
+let anMC=null,anMK=null;
+function lfIso(l){const m=/(\d{1,2}) ([A-Z][a-z]{2})/.exec(l||'');if(!m)return'';const mo=MON.indexOf(m[2]),t=new Date();let y=t.getUTCFullYear();if(mo>t.getUTCMonth()+1)y--;return`${y}-${String(mo+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+function anMatches(){if(anMC&&anMK===STATS)return anMC;
+  const M=STATS&&STATS.m?Object.values(STATS.m).filter(m=>!/friendl/i.test(m.c||'')):[],seen=new Set(M.map(m=>m.c+'|'+m.h+'|'+m.a)),out=[...M];
+  for(const k in (LIVE&&LIVE.LF)||{})LIVE.LF[k].forEach((m,i)=>{if(!seen.has(k+'|'+m[1]+'|'+m[2]))out.push({c:k,d:lfIso(m[0]),o:i,h:m[1],a:m[2],s:[m[3],m[4]]})});
+  anMK=STATS;return anMC=out}
 const anHas=()=>!!(STATS&&STATS.m&&Object.keys(STATS.m).length);
 /* goals for a half as [home, away] */
 function anGoals(m,half){if(half==='f')return m.s;if(!m.ht)return null;return half==='h1'?m.ht:[m.s[0]-m.ht[0],m.s[1]-m.ht[1]]}
@@ -900,18 +921,24 @@ function anPairOf(a,h,aw){const sp=a.ven==='split',all=anMatches();
 const anCls=p=>p==null?'':p>=.7?'hi':p<=.3?'lo':'';
 function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
   const needStats=!['goals','btts','win'].includes(a.mk)||a.half!=='f'||a.comp==='all';
-  const ch=(key,val,lab,on,dis)=>`<button type='button' class='${on?'on':''}' data-k='${key}' data-v='${val}'${dis?' disabled':''}>${lab}</button>`;
-  const step=(i,t,body,note)=>`<div class='ans'><span class='anu'>${i}</span><div class='anb'><b>${t}</b><div class='anc'>${body}</div>${note?`<small>${note}</small>`:''}</div></div>`;
+  const sel=(k,lab,opts,cur,dis,on)=>`<label class='anq${on?' on':''}${dis?' dis':''}'><span>${lab}</span><select data-k='${k}'${dis?' disabled':''}>${opts.map(([x,l])=>`<option value='${x}'${String(x)===String(cur)?' selected':''}>${l}</option>`).join('')}</select></label>`;
   const lines=mk.out?[]:anLines(a.mk,a.side,a.half),fmt=x=>String(x).replace('.',',');
-  const s1=Object.entries(AMK).map(([k,m])=>ch('mk',k,m.n,a.mk===k)).join('')+(mk.out?'':`<span class='anf'>${Object.entries(ASIDE).map(([k,l])=>ch('side',k,l,a.side===k)).join('')}</span>`);
-  const s2=mk.out?mk.out.map(o=>ch('out',o,o,a.out===o)).join(''):lines.map(x=>ch('ov',x,'Over '+fmt(x),a.ov===x)).join('');
-  const s3=mk.out?`<span class='anx'>Not used for this market</span>`:lines.map(x=>ch('un',x,'Under '+fmt(x),a.un===x)).join('');
-  const s4=Object.entries(AHALF).map(([k,l])=>ch('half',k,l,a.half===k)).join('');
-  const s5=ch('comp','league','League only',a.comp==='league')+ch('comp','all','All competitions',a.comp==='all');
-  const opt=`<div class='ano'><span>Matches</span>${[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']].map(([k,l])=>ch('n',k,l,a.n===k)).join('')}<span>Venue</span>${(a.mode==='fx'?[['all','All matches'],['split','Home side at home \u00b7 away side away']]:[['all','All'],['home','Home'],['away','Away']]).map(([k,l])=>ch('ven',k,l,a.ven===k||(a.mode==='fx'&&k==='all'&&a.ven!=='split')||(a.mode!=='fx'&&k==='all'&&a.ven==='split'))).join('')}</div>`;
+  const ctl=sel('mk','1 \u00b7 Market',Object.entries(AMK).map(([k,m])=>[k,m.n]),a.mk)
+    +(mk.out?sel('side','Counted for',[['x','The match']],'x',true):sel('side','Counted for',Object.entries(ASIDE),a.side))
+    +(mk.out?sel('out','2 \u00b7 Outcome',[['','Choose\u2026'],...mk.out.map(o=>[o,o])],a.out||'',false,!!a.out)
+            :sel('ov','2 \u00b7 Over',[['','\u2014'],...lines.map(x=>[x,'Over '+fmt(x)])],a.ov??'',false,a.ov!=null))
+    +(mk.out?sel('un','3 \u00b7 Under',[['','Not used']],'',true)
+            :sel('un','3 \u00b7 Under',[['','\u2014'],...lines.map(x=>[x,'Under '+fmt(x)])],a.un??'',false,a.un!=null))
+    +sel('half','4 \u00b7 Half',Object.entries(AHALF),a.half)
+    +sel('comp','5 \u00b7 Competitions',[['league','League only'],['all','All competitions']],a.comp)
+    +sel('n','Matches',[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']],a.n)
+    +(a.mode==='fx'?sel('ven','Venue',[['all','All matches'],['split','Home side at home, away side away']],a.ven==='split'?'split':'all')
+                   :sel('ven','Venue',[['all','All'],['home','Home only'],['away','Away only']],a.ven==='split'?'all':a.ven));
   const modes=`<div class='anmd'>${[['rank','Team ranking'],['fx','Next matches']].map(([k,l])=>`<button type='button' class='${a.mode===k?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
   const leagues=`<div class='chips anl'>${NAV.filter(([k])=>LIVE&&LIVE.D&&LIVE.D[k]).map(([k])=>`<button type='button' class='${a.lg===k?'on':''}' data-lg='${k}'>${ico(k,20)} ${k}</button>`).join('')}</div>`;
   const ready=mk.out?!!a.out:(a.ov!=null||a.un!=null);
+  const stOnly=!['goals','btts','win'].includes(a.mk)||a.half!=='f',oldest=has&&STATS.todo!==0?Object.values(STATS.m).reduce((x,m)=>m.d&&m.d<x?m.d:x,'9'):null;
+  const cov=stOnly&&oldest&&oldest!=='9'?`<div class='ancov'>\u23f3 Statistics collected back to <b>${trDay(oldest)}</b> so far \u2014 older matches are added every hour, so some teams have fewer matches for now.</div>`:'';
   let res='';
   if(loading)res=`<div class='card note'>Loading match statistics\u2026</div>`;
   else if(needStats&&!has)res=`<div class='card ane'><b>Match statistics are being collected</b><p>Shots on target, corners, cards, halves and other competitions arrive with the next updates (this season\u2019s matches are added in batches). Until then you can analyse <b>goals, both teams to score and results</b> for the <b>full match</b> in <b>league</b> matches.</p></div>`;
@@ -920,14 +947,14 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     const side=(t,lab)=>`<div class='anfs'><div class='anft t' data-n='${t.n}'>${bdg(t.n,34)}<div><b>${t.n}</b><small>${lab}</small></div></div>
       <div class='anfb'><b class='${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}</b><span>${t.cnt?`${t.hits}/${t.cnt} matches`:'no data'}${t.avg!=null?` \u00b7 avg ${t.avg.toFixed(1)}`:''}</span></div>
       <div class='anfl'>${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='anfm'><i class='${x.r.hit?'y':'n'}'></i><span class='anfd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anfo'>${hm?'vs':'at'} ${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span><span class='anfs2'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='anfx'>${x.r.x!=null?x.r.x:x.r.r||''}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div></div>`;
-    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg}</small></div></div>
+    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg}</small></div></div>
     <div class='card anfx2'><div class='anfc'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>average of the two rates</small></div>
     <div class='anfg'>${side(P.H,'Home')}${side(P.A,'Away')}</div>
     <button type='button' class='anfo2' data-h='${h}' data-a='${aw}'>Open full match analysis \u203a</button></div>
     <p class='note'>Newest match first. Green: it happened; red: it didn\u2019t. The number on the right is the value in that match (or the result).</p>`}
   else if(a.mode==='fx'){const F=(MF[a.lg]||[]).filter(f=>!String(f[0]).includes('live')),all=anMatches();
     const pill=(t)=>`<span class='anpl ${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}<small>${t.cnt?t.hits+'/'+t.cnt:''}</small></span>`;
-    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 next matches \u00b7 tap a match to compare both teams</small></div></div>
+    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 next matches \u00b7 tap a match to compare both teams</small></div></div>
     <div class='card anfxl'>${F.map(f=>{const P=anPairOf(a,f[1],f[2]);return`<button type='button' class='anfr' data-fx='${f[1]}|${f[2]}'>
       <span class='anfrd'>${f[0]}</span><span class='anfrt'>${bdg(f[1],20)}<span>${f[1]}</span></span>${pill(P.H)}
       <span class='anfrc'><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>both</small></span>${pill(P.A)}<span class='anfrt r'><span>${f[2]}</span>${bdg(f[2],20)}</span></button>`}).join('')||`<p class='note' style='padding:14px'>No upcoming ${a.lg} matches in the data.</p>`}</div>
@@ -938,15 +965,15 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
       <span class='anrh'>${r.cnt?`<b>${r.hits}</b>/${r.cnt}`:'no data'}</span>
       <span class='anrp'>${r.cnt?`<b class='${r.pct>=.7?'hi':r.pct<=.3?'lo':''}'>${pc(r.pct)}%</b><i style='width:${r.pct*100}%'></i>`:''}</span>
       <span class='anra'>${r.avg!=null?'avg '+r.avg.toFixed(1):''}</span></div>`;
-    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
+    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
     <div class='card anlst'><div class='anr hd'><span>#</span><span>Team</span><span>Latest, newest first</span><span>Hits</span><span>Rate</span><span></span></div>${R.map(row).join('')}</div>
     <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'?' at '+a.ven:''} that have this statistic. Green squares: it happened; red: it didn\u2019t. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
-  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick a market and see how often it happened for every team or in the next matches.</div></div></div>${leagues}${modes}
-   <div class='card anst'>${step(1,'Market',s1,mk.hint||'')}${step(2,mk.out?'Outcome':'Over',s2)}${step(3,'Under',s3)}${step(4,'Half',s4)}${step(5,'Competitions',s5)}${opt}</div>${res}`;
-  document.querySelectorAll('#av .anst button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.v;
+  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>How often did it happen? Pick a market, then rank the teams or check the next matches.</div></div></div>${leagues}${modes}
+   <div class='card anst'><div class='anqg'>${ctl}</div>${mk.hint?`<small class='anhint'>${mk.hint}</small>`:''}</div>${res}`;
+  document.querySelectorAll('#av .anst select[data-k]').forEach(b=>b.onchange=()=>{const k=b.dataset.k,x=b.value;
     if(k==='mk'){a.mk=x;a.out=null;const L=anLines(x,a.side,a.half);if(!AMK[x].out&&!L.includes(a.ov)&&!L.includes(a.un)){a.ov=L[Math.min(2,L.length-1)];a.un=null}}
-    else if(k==='ov'){a.ov=+x===a.ov?null:+x;a.un=null}else if(k==='un'){a.un=+x===a.un?null:+x;a.ov=null}
-    else if(k==='out')a.out=x;else if(k==='n')a.n=+x;else a[k]=x;
+    else if(k==='ov'){a.ov=x===''?null:+x;if(x!=='')a.un=null}else if(k==='un'){a.un=x===''?null:+x;if(x!=='')a.ov=null}
+    else if(k==='out')a.out=x||null;else if(k==='n')a.n=+x;else a[k]=x;
     if((k==='side'||k==='half')&&!mk.out){const L=anLines(a.mk,a.side,a.half);if(a.ov!=null&&!L.includes(a.ov))a.ov=L[Math.min(2,L.length-1)];if(a.un!=null&&!L.includes(a.un))a.un=L[Math.min(2,L.length-1)]}
     navMark();renderAn()});
   document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;a.fx=null;navMark();renderAn()});

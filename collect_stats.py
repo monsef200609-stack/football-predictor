@@ -223,6 +223,10 @@ def comp_name(e, lid_to_name, api=None, probe=None):
     return name or "Other"
 
 
+def is_friendly(name):
+    return "friendl" in str(name).lower()
+
+
 def team_id(e, side):
     v = e.get(side + "_team")
     return ud.first(e, side + "_team_id") or (v.get("id") if isinstance(v, dict) else None)
@@ -254,6 +258,8 @@ def main():
     lid_to_name = {v: k for k, v in ud.LEAGUES.items()}
     probe = json.loads(PROBE.read_text(encoding="utf-8")) if PROBE.exists() else {}
     M, teams = store["m"], store["teams"]
+    for k in [k for k, m in M.items() if is_friendly(m.get("c"))]:
+        del M[k]
     if store.get("v", 1) < 2:
         for k in [k for k, m in M.items() if m.get("c") == "Other"]:
             del M[k]
@@ -278,7 +284,9 @@ def main():
                 for e in api.get_all("/events/", team_id=tid, status="finished", limit=200,
                                      date_from=str(season_start), date_to=str(today)):
                     if e.get("id") is not None and str(e["id"]) not in found:
-                        found[str(e["id"])] = (e, comp_name(e, lid_to_name, api, probe))
+                        c = comp_name(e, lid_to_name, api, probe)
+                        if not is_friendly(c):  # friendlies (rotated squads) would skew the stats
+                            found[str(e["id"])] = (e, c)
             store["cups_day"] = today.isoformat()
         # 3. stats for matches not stored yet, newest first
         todo = sorted((k for k in found if k not in M), key=lambda k: str(ud.first(found[k][0], "event_date", "date", default="")), reverse=True)
@@ -310,6 +318,7 @@ def main():
     except requests.RequestException as ex:
         errors.append(f"network error: {ex.__class__.__name__}")
 
+    store["todo"] = len([k for k in found if k not in M]) if found else store.get("todo", 0)
     store["updated"] = datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
     store["since"] = season_start.isoformat()
     STORE.write_text(json.dumps(store, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
