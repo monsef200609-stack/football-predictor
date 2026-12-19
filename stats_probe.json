@@ -714,5 +714,54 @@
   },
   "has_xg": false,
   "previous_leg_event_id": null
+ },
+ "league": {
+  "id": 43,
+  "name": "DFB Pokal",
+  "country": "Germany",
+  "is_women": false,
+  "is_active": true,
+  "current_season": {
+   "id": 1210,
+   "name": "DFB Pokal 26/27",
+   "year": 2026,
+   "start_date": "2026-07-01",
+   "end_date": "2027-06-30",
+   "is_current": true,
+   "stages": [
+    {
+     "stage": "round-1",
+     "stage_name": "Round 1",
+     "matches": 32,
+     "rounds": 1,
+     "start_date": "2026-08-21",
+     "end_date": "2026-09-02"
+    },
+    {
+     "stage": "round-2",
+     "stage_name": "Round 2",
+     "matches": 16,
+     "rounds": 1,
+     "start_date": "2026-10-27",
+     "end_date": "2026-10-28"
+    },
+    {
+     "stage": "round-of-16",
+     "stage_name": "Round of 16",
+     "matches": 8,
+     "rounds": 1,
+     "start_date": "2026-12-01",
+     "end_date": "2026-12-02"
+    },
+    {
+     "stage": "quarterfinals",
+     "stage_name": "Quarterfinals",
+     "matches": 4,
+     "rounds": 1,
+     "start_date": "2027-02-02",
+     "end_date": "2027-02-10"
+    }
+   ]
+  }
  }
 }
