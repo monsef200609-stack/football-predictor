@@ -108,7 +108,7 @@ body[data-v=compare] #mx{display:none}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:6px}
 .sc2{background:#17151b;border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
 .sc2 span{font-size:11px;color:var(--mut)}.sc2 b{font-size:22px}.sc2 em{font-style:normal;font-size:10px;border-radius:99px;padding:1px 8px;align-self:flex-start}
-.rl{background:rgba(76,212,138,.16);color:#4cd48a}.es{background:rgba(155,135,245,.18);color:#b3a5f8}
+.rlb{background:rgba(76,212,138,.16);color:#4cd48a}.es{background:rgba(155,135,245,.18);color:#b3a5f8}
 .dots{display:flex;gap:5px}.dots i{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;font-weight:800;color:#021208}
 .cr{margin:12px 0}.cl{display:flex;justify-content:space-between;font-size:14px}.cl span{color:var(--mut);font-size:12px}
 .cbar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:5px;background:var(--trk)}.cbar i{display:block;background:var(--h)}.cbar i.r{background:var(--a)}
@@ -440,6 +440,45 @@ button:active:not(:disabled),.chips button:active,.anfr:active,.hc:active,.pc:ac
 @media(max-width:640px){.trsc{flex-wrap:wrap;overflow:visible}.trsep{flex-basis:100%;width:auto;height:0;margin:0}.mr small.pkl{grid-column:1/-1}.trs{grid-template-columns:repeat(3,1fr);gap:8px}.trc{padding:10px 4px}.trc b{font-size:20px}
 .trb{padding:11px 12px;gap:6px 12px;font-size:12.5px}.trbt{flex-basis:100%}.trbg{margin-left:0}
 .tr2{font-size:12.5px;gap:4px}.tr3{gap:10px;padding:9px 10px}.trp b{font-size:13px}}
+/* ===== polish: one calm, consistent look ===== */
+:root{--r:12px;--line:#26242c;--surf:#17151b;--surf2:#1f1d27}
+body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* numbers line up in every table and stat */
+.sr,.tr,.mkt,.hm b,.pc2 b,.tr2 b,.l5s,.anr,.anfr,.usr,.h2r b,.h2s b,.sc2 b,.trc b,.hc b,.fbs b,.anrh,.cl b,.dy b{font-variant-numeric:tabular-nums}
+/* headings: tighter, steadier */
+h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
+.sech,.sh,.sec{font-size:11px;font-weight:700;letter-spacing:.09em;color:#8d8a97;margin:22px 2px 8px}
+/* one card style */
+.card,.lb,.pc,.trr,.l5c,.vs2>div,.tw,.stt,.sc2,.trc,.hc,.lh,.anst,.anlst,.anfxl,.anfx2,.h2c,.usc{border-radius:var(--r);border-color:var(--line);background-color:var(--surf)}
+.pickbox{border-radius:var(--r)}
+.pc3,.tr3,.fb2,.vbx{border-radius:10px}
+/* calmer controls: rounded rectangles instead of pills */
+.chips button,.seg button,.anc button,.ano button,.tabs button{border-radius:9px;font-weight:600}
+.chips button.on,.seg button.on{background:rgba(232,184,74,.12);border-color:rgba(232,184,74,.55);color:#fff}
+.anmd,.anf{border-radius:11px}.anmd button,.anf button{border-radius:8px}
+#nback{border-radius:10px}
+.tier,.vb,.lkb,.tg i,.dc em,.sc2 em{border-radius:6px}
+/* Matches: league rows */
+.lc{border-radius:var(--r);border:1px solid var(--line);background:var(--surf);padding:10px 14px 10px 10px}
+.lc:hover{border-color:#3a3746}
+.lc .ln{text-transform:none;letter-spacing:-.01em;font-weight:700;font-size:15.5px}
+.lc .lcn{font-size:13.5px;color:#8d8a97}
+.lc .cnt{width:30px;height:26px;border-radius:8px;font-size:13px;background:var(--surf2);color:#cfcdd6}
+.lc.open{border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.lb{margin-top:-8px;border-top-left-radius:6px;border-top-right-radius:6px}
+.hm b,.pc2 b,.tr2 b{border-radius:7px}
+@media(max-width:640px){.lc .ln{font-size:14px;letter-spacing:-.01em}.lc .lcn{font-size:12.5px}.lc .cnt{width:28px;height:24px}}
+/* league switcher: logos, not stretched boxes */
+.lsw button{border-radius:10px;border-width:1px;border-color:var(--line)}
+@media(min-width:641px){.lsw{justify-content:flex-start}.lsw button{flex:0 0 76px}}
+/* quiet notes and warnings */
+.vctx span{color:#8d8a97;font-size:11.5px}
+.note,.hvn{color:#8d8a97}
+/* status colours, a little softer */
+.rlb{background:rgba(76,212,138,.12);color:#6fdca0}.es{background:rgba(155,135,245,.12);color:#b8acf6}
+/* computer screens: centre the page in the space next to the sidebar */
+@media(min-width:821px){.w{margin-left:calc(216px + max(0px,(100vw - 216px - 1060px)/2))}}
+.side{border-right-color:var(--line)}
 </style>
 </head>
 <body>
@@ -671,7 +710,7 @@ function vAnim(back){if(RM.matches)return;const w=document.querySelector('.w');i
 const CU='.anfc b,.anfb b,.anrp b,.anpl,.anfrc b,.trc b,.pct b,.sb b';
 function countUp(el){if(el.dataset.cu)return;el.dataset.cu=1;const n=el.firstChild;if(!n||n.nodeType!==3)return;
   const m=/^([+\u2212-]?)(\d+(?:[.,]\d+)?)(.*)$/.exec(n.nodeValue);if(!m)return;const to=parseFloat(m[2].replace(',','.')),dec=(m[2].split(/[.,]/)[1]||'').length;if(!(to>0))return;
-  const t0=performance.now(),D=650;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.nodeValue=m[1]+(to*e).toFixed(dec)+m[3];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const t0=performance.now(),D=650;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);n.nodeValue=m[1]+(to*e).toFixed(dec)+m[3];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 if(!RM.matches&&'MutationObserver' in window){let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;document.querySelectorAll(CU).forEach(countUp)})}).observe(document.body,{childList:true,subtree:true})}
 $('anb').onclick=()=>{AN.fx=null;setV('analyzer');mx()};
 function openTeam(n){cur=n;tvm='all';setV('team');mx()}
@@ -691,7 +730,7 @@ function mx(){
 function renderTeam(){
   const L=D[lg],o=order(),r=o.find(x=>x.n===cur);if(!r){setV('league');return mx()}
   const pos=o.indexOf(r)+1,x=ts(cur,tvm),ppg=r.pt/r.p;
-  const sc=(a,b,real)=>`<div class='sc2'><span>${a}</span><b>${b}</b><em class='${real?'rl':'es'}'>${real?'Real':'Estimate'}</em></div>`;
+  const sc=(a,b,real)=>`<div class='sc2'><span>${a}</span><b>${b}</b><em class='${real?'rlb':'es'}'>${real?'Real':'Estimate'}</em></div>`;
   const mine=recentOf(lg).filter(m=>m[1]===cur||m[2]===cur),nxt=MF[lg].filter(m=>m[1]===cur||m[2]===cur);
   const dots=mine.slice(0,6).map(m=>{const h=m[1]===cur,gs=h?m[3]:m[4],gc=h?m[4]:m[3],k=gs>gc?'W':gs<gc?'L':'D';return`<i style='background:${k==='W'?'#4cd48a':k==='L'?'#ff6e50':'#9aa8a0'}' title='${m[1]} ${m[3]}-${m[4]} ${m[2]}'>${k}</i>`}).join('');
   const row=(m,res)=>`<div class='mr'><span class='md'>${m[0]}</span><span class='mh'>${m[1]}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma'>${m[2]}</span></div>`;
