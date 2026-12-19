@@ -258,6 +258,8 @@ def main():
     lid_to_name = {v: k for k, v in {**ud.LEAGUES, **ud.CUPS}.items()}
     probe = json.loads(PROBE.read_text(encoding="utf-8")) if PROBE.exists() else {}
     M, teams = store["m"], store["teams"]
+    for m in M.values():  # keep stored names in step with the site's names (they can be improved later)
+        m["h"], m["a"] = canon(m["h"]), canon(m["a"])
     for k in [k for k, m in M.items() if is_friendly(m.get("c"))]:
         del M[k]
     if store.get("v", 1) < 2:

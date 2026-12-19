@@ -614,7 +614,7 @@ function navGo(s){navR=true;
   finally{navR=false}
   window.scrollTo(0,s.y||0);updBar()}
 function navBack(){if(navD>0)history.back();else{setV('home',true);mx()}}
-function updBar(){const on=navD>0||v==='analyzer';document.body.dataset.nb=on?'1':'';if(!on)return;
+function updBar(){const on=navD>0||v!=='home';document.body.dataset.nb=on?'1':'';if(!on)return;
   let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;else if(v==='analyzer')t=AN.mode==='fx'&&AN.fx?AN.fx.replace('|',' vs '):'Analyzer';
   else if(v==='compare'){const T=D[lg].t,a=T[+$('H').value],b=T[+$('A').value];t=a&&b&&a!==b?a[0]+' vs '+b[0]:'Compare'}
   $('ntitle').textContent=t||''}

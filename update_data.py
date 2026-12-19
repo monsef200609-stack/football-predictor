@@ -385,23 +385,41 @@ ALIASES = {
     "rcd espanyol barcelona": "Espanyol", "rcd espanyol": "Espanyol", "celta de vigo": "Celta Vigo",
     "deportivo a coruna": "Deportivo La Coruña", "rayo vallecano de madrid": "Rayo Vallecano", "athletic club": "Athletic Bilbao",
 }
+# European cup clubs: the API's spelling -> the site's name (which has the logo)
+CUP_ALIASES = {
+    "AC Sparta Praha": "Sparta Prague", "SK Slavia Praha": "Slavia Prague", "Club Brugge KV": "Club Brugge",
+    "FC Ararat-Armenia": "Ararat-Armenia", "FC Viktoria Plzeň": "Viktoria Plzen", "Fenerbahçe": "Fenerbahce",
+    "Beşiktaş JK": "Besiktas", "Ferencváros TC": "Ferencvaros", "GNK Dinamo Zagreb": "Dinamo Zagreb",
+    "Hapoel Be'er Sheva": "Hapoel Beer Sheva", "Jagiellonia Białystok": "Jagiellonia Bialystok", "LASK": "LASK Linz",
+    "Lech Poznań": "Lech Poznan", "Lillestrøm SK": "Lillestrom", "NEC Nijmegen": "NEC", "NK Celje": "Celje",
+    "Olympiacos FC": "Olympiacos", "Omonia Nicosia": "Omonia", "RSC Anderlecht": "Anderlecht",
+    "Royale Union Saint-Gilloise": "Union SG", "SK Sturm Graz": "Sturm Graz", "Sabah FK": "Sabah", "Viking FK": "Viking",
+    "ŠK Slovan Bratislava": "Slovan Bratislava",
+}
 STOP = {"fc", "cf", "sc", "sk", "fk", "ac", "as", "us", "afc", "club", "de", "the", "ssc", "rc", "cd", "ud", "sv", "fsv", "tsg"}
 
 
 def _norm(n):
     n = unicodedata.normalize("NFKD", n)
-    n = "".join(c for c in n if not unicodedata.combining(c)).lower().replace("&", " and ").replace("ø", "o")
+    n = "".join(c for c in n if not unicodedata.combining(c)).lower().replace("&", " and ").replace("ø", "o").replace("ł", "l")
     return re.sub(r"[^a-z0-9 ]", " ", n)
 
 
 def known_names(template):
+    """Every team the page has a logo for (the main LOGO list and the ones added later with Object.assign)."""
     html = Path(template).read_text(encoding="utf-8")
-    m = re.search(r"const LOGO=(\{.*?\});\n", html, re.S)
-    return list(json.loads(m.group(1)).keys()) if m else []
+    names = []
+    for m in re.finditer(r"(?:const LOGO=|Object\.assign\(LOGO,)(\{.*?\})\)?;", html, re.S):
+        try:
+            names += list(json.loads(m.group(1)).keys())
+        except ValueError:
+            pass
+    return names
 
 
 def make_canon(known):
     idx = {" ".join(t for t in _norm(k).split() if t not in STOP): k for k in known}
+    CUP_AL = {" ".join(_norm(k).split()): v for k, v in CUP_ALIASES.items()}
     seen, unmatched = {}, set()
 
     def canon(name):
@@ -409,7 +427,7 @@ def make_canon(known):
             return seen[name]
         n = " ".join(_norm(name).split())
         key = " ".join(t for t in n.split() if t not in STOP)
-        out = ALIASES.get(n) or idx.get(key)
+        out = ALIASES.get(n) or CUP_AL.get(n) or idx.get(key)
         if not out and idx:
             best = max(idx, key=lambda k: difflib.SequenceMatcher(None, key, k).ratio())
             if difflib.SequenceMatcher(None, key, best).ratio() >= 0.84:
@@ -454,7 +472,8 @@ def main():
             payload["odds_info"][name] = oi
             if cup:
                 h2h, hi = fetch_h2h(api, fx, canon, today)
-                payload["H2H"][name] = {canon(e["h"]) + "|" + canon(e["a"]): h2h[str(e["id"])]
+                payload["H2H"][name] = {canon(e["h"]) + "|" + canon(e["a"]):
+                                        [[r[0], canon(r[1]), canon(r[2])] + r[3:] for r in h2h[str(e["id"])]]
                                         for e in fx if str(e.get("id")) in h2h}
                 print(f"      {name} head-to-head: {hi['found']} with past meetings, {hi['asked']} asked this run"
                       + (f" (error: {hi['error']})" if hi["error"] else ""))
