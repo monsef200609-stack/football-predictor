@@ -1,0 +1,37 @@
+name: Update football data
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # every day at 06:30 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Update data
+        run: python update_data.py --debug
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+      - name: Save debug files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug
+          if-no-files-found: ignore
+      - name: Commit the updated site
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add index.html football_data.json
+          git commit -m "Daily data update" || exit 0
+          git push
