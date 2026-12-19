@@ -97,6 +97,25 @@
    "st": "pending"
   },
   {
+   "k": "Bundesliga|2027-01-09|1. FC Köln|SC Freiburg",
+   "id": 213794,
+   "lg": "Bundesliga",
+   "date": "2027-01-09",
+   "h": "1. FC Köln",
+   "a": "SC Freiburg",
+   "key": "BTTS",
+   "label": "Both teams score",
+   "rule": "Both teams likely to score",
+   "tier": "Good",
+   "c": 0.66,
+   "fair": 1.51,
+   "min": 1.56,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
    "k": "Bundesliga|2027-01-08|Borussia Dortmund|Mainz",
    "id": 213795,
    "lg": "Bundesliga",
@@ -230,6 +249,25 @@
    "st": "pending"
   },
   {
+   "k": "Premier League|2026-12-26|Fulham|Brighton",
+   "id": 209699,
+   "lg": "Premier League",
+   "date": "2026-12-26",
+   "h": "Fulham",
+   "a": "Brighton",
+   "key": "DNBA",
+   "label": "Away draw no bet",
+   "rule": "Strong team against a weak team",
+   "tier": "Good",
+   "c": 0.66,
+   "fair": 1.52,
+   "min": 1.57,
+   "odds": null,
+   "made": "2026-12-19",
+   "upd": "2026-12-19",
+   "st": "pending"
+  },
+  {
    "k": "Premier League|2026-12-20|Arsenal|Man United",
    "id": 209685,
    "lg": "Premier League",
@@ -300,7 +338,7 @@
    "c": 0.69,
    "fair": 1.44,
    "min": 1.48,
-   "odds": null,
+   "odds": 1.49,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
@@ -357,7 +395,7 @@
    "c": 0.64,
    "fair": 1.56,
    "min": 1.61,
-   "odds": 1.48,
+   "odds": 1.49,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
