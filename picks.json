@@ -357,7 +357,7 @@
    "c": 0.66,
    "fair": 1.51,
    "min": 1.55,
-   "odds": 1.57,
+   "odds": 1.56,
    "made": "2026-12-19",
    "upd": "2026-12-19",
    "st": "pending"
@@ -417,7 +417,12 @@
    "odds": 1.43,
    "made": "2026-12-19",
    "upd": "2026-12-19",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    2,
+    1
+   ],
+   "pl": 0.43
   },
   {
    "k": "La Liga|2026-12-19|Barcelona|Real Sociedad",
@@ -474,7 +479,12 @@
    "odds": 1.27,
    "made": "2026-12-19",
    "upd": "2026-12-19",
-   "st": "pending"
+   "st": "lost",
+   "sc": [
+    2,
+    0
+   ],
+   "pl": -1
   },
   {
    "k": "La Liga|2026-12-19|Sevilla|Real Racing Club",
