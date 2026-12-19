@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+/*
+ * FootEdge pick tracker.
+ *
+ * Runs after update_data.py (in the daily GitHub workflow). It:
+ *   1. loads index.html and runs the page's own pick engine (so the saved
+ *      picks are exactly the ones the site shows),
+ *   2. saves every pick for matches that have not kicked off yet,
+ *   3. grades saved picks once the final score is in: won, lost or void,
+ *   4. writes picks.json and puts the record into index.html for the site.
+ *
+ * A pick is frozen once its match leaves the fixtures list (kick-off), so the
+ * record only ever contains picks that were published before the match.
+ *
+ * Usage: node track.js [--html index.html] [--store picks.json] [--today YYYY-MM-DD]
+ * BSD_TOKEN (optional) lets it check goal times for "1UP" picks.
+ */
+'use strict';
+const fs = require('fs');
+const vm = require('vm');
+
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
+const HTML = arg('html', 'index.html'), STORE = arg('store', 'picks.json');
+const TODAY = arg('today', new Date().toISOString().slice(0, 10));
+const BASE = 'https://sports.bzzoiro.com/api/v2';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/* ---------- 1. run the page's engine ---------- */
+function stub() {
+  const f = function () { return P; };
+  const P = new Proxy(f, {
+    get(t, k) {
+      if (k === Symbol.toPrimitive) return h => (h === 'number' ? 0 : '');
+      if (k === Symbol.iterator) return function* () {};
+      if (k === 'length') return 0;
+      return P;
+    },
+    set() { return true; },
+    apply() { return P; },
+    construct() { return P; },
+  });
+  return P;
+}
+function loadEngine(html) {
+  const s = html.indexOf('<script>'), e = html.lastIndexOf('</script>');
+  if (s < 0 || e < 0) throw new Error('no <script> block in ' + HTML);
+  let code = html.slice(s + 8, e);
+  const init = code.lastIndexOf('\nbuild();run();mx();');
+  if (init < 0) throw new Error('page init line not found');
+  code = code.slice(0, init) +
+    '\n;globalThis.__T={D,MR,MF,OD,LIVE,analyse,tierOf,PK};';
+  const S = stub();
+  const ctx = { document: S, window: S, history: S, navigator: S, localStorage: S, location: S,
+    setTimeout: () => 0, clearTimeout: () => 0, requestAnimationFrame: () => 0, console };
+  vm.createContext(ctx);
+  vm.runInContext(code, ctx, { filename: HTML });
+  return ctx.__T;
+}
+
+/* ---------- helpers ---------- */
+function isoOf(label) { // "19 Dec" -> "2026-12-19", picking the year closest to TODAY
+  const m = /^(\d{1,2}) ([A-Z][a-z]{2})/.exec(label || '');
+  if (!m) return null;
+  const mo = MON.indexOf(m[2]), t = new Date(TODAY + 'T12:00:00Z');
+  let best = null;
+  for (const y of [t.getUTCFullYear() - 1, t.getUTCFullYear(), t.getUTCFullYear() + 1]) {
+    const d = new Date(Date.UTC(y, mo, +m[1], 12));
+    if (!best || Math.abs(d - t) < Math.abs(best - t)) best = d;
+  }
+  return best.toISOString().slice(0, 10);
+}
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const r2 = x => Math.round(x * 100) / 100;
+
+/* settle a market from the final score: 'won' | 'lost' | 'void' | null (needs goal times) */
+function settle(key, hs, as) {
+  const d = hs - as, t = hs + as;
+  const ah = (x) => (x > 0 ? 'won' : x < 0 ? 'lost' : 'void'); // integer Asian handicap
+  const yes = c => (c ? 'won' : 'lost');
+  let m;
+  switch (key) {
+    case 'H': return yes(d > 0);
+    case 'A': return yes(d < 0);
+    case 'X': return yes(d === 0);
+    case 'DNBH': return ah(d);
+    case 'DNBA': return ah(-d);
+    case 'BTTS': return yes(hs > 0 && as > 0);
+    case 'NBTS': return yes(!(hs > 0 && as > 0));
+    case '1UPH': return d > 0 ? 'won' : hs === 0 ? 'lost' : null;
+    case '1UPA': return d < 0 ? 'won' : as === 0 ? 'lost' : null;
+  }
+  if ((m = /^([OU])(\d+\.5)$/.exec(key))) return yes(m[1] === 'O' ? t > +m[2] : t < +m[2]);
+  if ((m = /^([HA])([OU])(\d+\.5)$/.exec(key))) { const g = m[1] === 'H' ? hs : as; return yes(m[2] === 'O' ? g > +m[3] : g < +m[3]); }
+  if ((m = /^([HA])([+-]\d+(?:\.5)?)$/.exec(key))) { const x = (m[1] === 'H' ? d : -d) + +m[2]; return ah(x); }
+  throw new Error('unknown market ' + key);
+}
+
+/* did a side lead at any moment? reads goal incidents; null if unknown */
+async function ledAtSomePoint(id, side) {
+  const tok = process.env.BSD_TOKEN;
+  if (!tok || !id || typeof fetch !== 'function') return null;
+  try {
+    const r = await fetch(`${BASE}/events/${id}/incidents/`, { headers: { Authorization: 'Token ' + tok } });
+    if (!r.ok) return null;
+    let j = await r.json();
+    const list = Array.isArray(j) ? j : j.results || j.incidents || j.data || [];
+    const goals = list.filter(x => /goal/i.test(String(x.type || x.incident_type || '')) && !/miss|disallow|cancel/i.test(String(x.type || '') + String(x.detail || '')));
+    goals.sort((a, b) => (a.period_second ?? a.minute ?? 0) - (b.period_second ?? b.minute ?? 0));
+    let h = 0, a = 0;
+    for (const g of goals) {
+      const hs = g.home_score ?? (g.score && g.score.home), as = g.away_score ?? (g.score && g.score.away);
+      if (Number.isFinite(+hs) && Number.isFinite(+as) && hs !== null && as !== null) { h = +hs; a = +as; }
+      else {
+        let home = g.is_home ?? (g.side ? /home/i.test(g.side) : g.team ? /home/i.test(String(g.team)) : undefined);
+        if (home === undefined) return null;
+        if (/own/i.test(String(g.type))) home = !home; // an own goal counts for the other side, if the feed tags the scorer's side
+        home ? h++ : a++;
+      }
+      if (side === 'H' ? h > a : a > h) return true;
+    }
+    return goals.length ? false : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- 2. main ---------- */
+(async () => {
+  const html = fs.readFileSync(HTML, 'utf8');
+  const T = loadEngine(html);
+  if (!T.LIVE) { console.log('No live data in ' + HTML + ', nothing to track.'); return; }
+  const leagues = Object.keys(T.LIVE.D || {});
+  const store = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : { since: TODAY, picks: [] };
+  const P = store.picks;
+  const keyOf = (lg, iso, h, a) => `${lg}|${iso}|${h}|${a}`;
+  const byKey = new Map(P.map(p => [p.k, p]));
+  const upcoming = new Set();
+  let added = 0, updated = 0, dropped = 0, graded = 0;
+
+  // save or refresh picks for matches that have not started
+  for (const lg of leagues) {
+    for (const f of T.MF[lg] || []) {
+      const iso = isoOf(f[0]); if (!iso) continue;
+      const k = keyOf(lg, iso, f[1], f[2]); upcoming.add(k);
+      const old = byKey.get(k);
+      if (old && old.st !== 'pending') continue;
+      const an = T.analyse(lg, f[1], f[2]), p = an.pick;
+      if (!p) { if (old) { P.splice(P.indexOf(old), 1); byKey.delete(k); dropped++; } continue; }
+      const o = (T.OD[lg] || {})[f[1] + '|' + f[2]] || {};
+      const rec = {
+        k, id: f[6] ?? null, lg, date: iso, h: f[1], a: f[2], key: p.key, label: p.label,
+        rule: an.rule, tier: T.tierOf(p)[0], c: r2(p.c), fair: r2(p.f), min: r2(an.minOdds),
+        odds: o[p.key] ? r2(o[p.key]) : null, made: old ? old.made : TODAY, upd: TODAY, st: 'pending',
+      };
+      if (old) { Object.assign(old, rec); updated++; } else { P.push(rec); byKey.set(k, rec); added++; }
+    }
+  }
+
+  // grade picks whose match is over
+  for (const p of P) {
+    if (p.st !== 'pending' || upcoming.has(p.k)) continue;
+    const res = (T.MR[p.lg] || []).find(m => !String(m[0]).includes('live') && m[1] === p.h && m[2] === p.a && isoOf(m[0]) === p.date);
+    if (!res) {
+      if (daysBetween(p.date, TODAY) > 7) { p.st = 'void'; p.note = 'Match not played (postponed or cancelled)'; p.pl = 0; graded++; }
+      continue;
+    }
+    const hs = +res[3], as = +res[4];
+    let st = settle(p.key, hs, as);
+    if (st === null) { // 1UP: the side drew or lost after scoring; did it lead at some point?
+      const led = await ledAtSomePoint(res[5] ?? p.id, p.key === '1UPH' ? 'H' : 'A');
+      if (led === null) { p.tries = (p.tries || 0) + 1; if (p.tries < 3) continue; st = 'void'; p.note = 'Could not check goal times'; }
+      else st = led ? 'won' : 'lost';
+    }
+    p.st = st; p.sc = [hs, as];
+    // profit for a 1-unit stake at the saved bookmaker odds; null when no odds were saved
+    p.pl = !p.odds ? (st === 'void' ? 0 : null) : st === 'won' ? r2(p.odds - 1) : st === 'lost' ? -1 : 0;
+    graded++;
+  }
+
+  P.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
+  store.updated = TODAY;
+  fs.writeFileSync(STORE, JSON.stringify(store, null, 1) + '\n');
+
+  // put the record into the page
+  const blob = JSON.stringify(store).replace(/<\//g, '<\\/');
+  const out = html.replace(/\/\*PICKS_START\*\/[\s\S]*?\/\*PICKS_END\*\//, () => '/*PICKS_START*/const PICKS=' + blob + ';/*PICKS_END*/');
+  if (out === html && !html.includes('/*PICKS_START*/const PICKS=' + blob)) throw new Error('PICKS markers not found in ' + HTML);
+  fs.writeFileSync(HTML, out);
+
+  const s = P.reduce((a, p) => (a[p.st] = (a[p.st] || 0) + 1, a), {});
+  console.log(`Picks: +${added} new, ${updated} refreshed, ${dropped} withdrawn, ${graded} graded. ` +
+    `Record: ${s.won || 0} won, ${s.lost || 0} lost, ${s.void || 0} void, ${s.pending || 0} pending.`);
+})().catch(e => { console.error('track.js failed:', e.message); process.exit(1); });

@@ -25,6 +25,14 @@ jobs:
         run: python update_data.py --debug
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Save and grade picks (track record)
+        run: node track.js
+        continue-on-error: true
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
       - name: Save debug files
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,7 +44,7 @@ jobs:
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add index.html football_data.json
+          git add index.html football_data.json picks.json
           git commit -m "Daily data update" || exit 0
           git pull --rebase origin main
           git push

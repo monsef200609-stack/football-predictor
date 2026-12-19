@@ -263,8 +263,8 @@ def build_league(api, name, lid, today):
     odds, odds_info = fetch_odds(api, name, fixtures)
     return (
         standings,
-        [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"])] for e in results],
-        [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None])] for e in fixtures],
+        [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"]), e["id"]] for e in results],
+        [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None]), e["id"]] for e in fixtures],
         fetch_splits(api, name, lid, standings),
         odds,
         odds_info,
