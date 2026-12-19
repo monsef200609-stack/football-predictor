@@ -2,7 +2,7 @@ name: Update football data
 
 on:
   schedule:
-    - cron: "30 6 * * *"   # every day at 06:30 UTC
+    - cron: "15 * * * *"   # every hour, at 15 minutes past
   workflow_dispatch:        # lets you run it by hand from the Actions tab
 
 permissions:
@@ -45,6 +45,6 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add index.html football_data.json picks.json
-          git commit -m "Daily data update" || exit 0
+          git commit -m "Hourly data update" || exit 0
           git pull --rebase origin main
           git push

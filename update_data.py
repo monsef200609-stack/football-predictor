@@ -22,7 +22,7 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -349,7 +349,7 @@ def main():
         sys.exit("Set the BSD_TOKEN environment variable first.")
     api, today = Api(token, args.debug), date.today()
     canon, unmatched = make_canon(known_names(args.template))
-    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "odds_info": {}, "updated": today.strftime("%d %b %Y")}
+    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "odds_info": {}, "updated": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")}
 
     for name, lid in LEAGUES.items():
         try:
