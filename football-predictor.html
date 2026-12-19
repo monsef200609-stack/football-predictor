@@ -249,6 +249,21 @@ body[data-nb='1'] .nbar{display:flex}
 #ntitle{min-width:0;font-size:15px;font-weight:700;color:#cfcdd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:820px){.nbar{margin:-16px -12px 12px;padding:8px 12px}}
 @media(max-width:640px){.nbar{margin:-14px -12px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}#ntitle{font-size:14px}}
+/* last 5 matches */
+.l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
+.l5h{display:flex;align-items:center;gap:8px;font-size:15px}.l5h small{margin-left:auto;color:var(--mut);font-size:11px}
+.l5f{display:flex;align-items:center;gap:5px;margin:12px 0 6px}.l5f span{margin-left:6px;font-size:10.5px;color:#77747f}
+.fp{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-style:normal;font-size:12px;font-weight:800;color:#fff;flex:none}
+.fp.W{background:linear-gradient(180deg,#36cf7f,#1a9c59)}.fp.D{background:#5b5866}.fp.L{background:linear-gradient(180deg,#ff6b6b,#d23a3a)}
+.l5sum{font-size:12px;color:var(--mut);margin-bottom:6px}.l5sum b{color:#fff}
+.l5r{display:grid;grid-template-columns:22px 46px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #26242c;font-size:13px}
+.l5r .fp{width:22px;height:22px;font-size:11px;border-radius:6px}
+.l5d{font-size:11px;color:var(--mut)}
+.l5o{display:flex;align-items:center;gap:6px;min-width:0;cursor:pointer}.l5o>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.l5o:hover>span{color:#e8b84a}
+.l5v{font-style:normal;font-size:10px;font-weight:700;color:#9a97a5;border:1px solid #3a3746;border-radius:5px;padding:0 4px;flex:none}
+.l5s{font-weight:800;font-size:13px;min-width:40px;text-align:right}.l5s.W{color:#4cd48a}.l5s.L{color:#ff7a7a}.l5s.D{color:#cfcdd6}
+@media(max-width:640px){.l5w{grid-template-columns:1fr}}
 /* track record */
 .lkb{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#cfcdd6;background:#2d2b3a;border-radius:99px;padding:2px 9px 2px 7px}.lkb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .pb1 .lkb{margin-left:auto}
@@ -372,14 +387,12 @@ function run(){
   const lt=lh+la,btts=(1-Math.exp(-lh))*(1-Math.exp(-la));
   const ch=cl(L.c/2*1.08*Math.pow(h.a,.5)*Math.pow(a.d,.5),2.5,9),ca=cl(L.c/2*.92*Math.pow(a.a,.5)*Math.pow(h.d,.5),2,8),ct=ch+ca;
   const M=[["Home win",H],["Draw",Dr],["Away win",A],["Home or draw",H+Dr],["Away or draw",A+Dr],["Over 1.5 goals",ov(lt,1.5)],["Under 1.5 goals",1-ov(lt,1.5)],["Over 2.5 goals",ov(lt,2.5)],["Under 2.5 goals",1-ov(lt,2.5)],["Over 3.5 goals",ov(lt,3.5)],["Under 3.5 goals",1-ov(lt,3.5)],["Both teams score",btts],["Not both score",1-btts],["Over 8.5 corners",ov(ct,8.5)],["Over 9.5 corners",ov(ct,9.5)],["Over 10.5 corners",ov(ct,10.5)],["Under 11.5 corners",1-ov(ct,11.5)],["Under 12.5 corners",1-ov(ct,12.5)]];
-  const best=M.filter(m=>m[1]>=.6&&m[1]<.97).sort((x,y)=>y[1]-x[1]).slice(0,5);
   const topP=Math.max(H,Dr,A),verdict=H===topP?h.n+" win":A===topP?a.n+" win":"Draw";
   $("out").innerHTML=`
 <div class="card"><div class="hero"><div class="t">${h.n}<small>${h.rec}</small></div><div class="x">${sc[0][0].replace("-"," - ")}</div><div class="t">${a.n}<small>${a.rec}</small></div></div>
 <div class="note" style="text-align:center;margin-top:6px">${blended?'Blended with the provider forecast · ':''}Most likely score (${pc(sc[0][1])}%) · Lean: <b style="color:var(--acc)">${verdict}</b></div>
 <div class="tri"><div style="width:${H*100}%;background:var(--h)">${pc(H)}%</div><div style="width:${Dr*100}%;background:var(--d)">${pc(Dr)}%</div><div style="width:${A*100}%;background:var(--a)">${pc(A)}%</div></div>
 <div class="leg"><span>${h.n}</span><span>Draw</span><span>${a.n}</span></div></div>
-<div class="card"><h2>Strongest angles</h2><div class="best">${best.length?best.map(m=>`<span>${m[0]} <b>${pc(m[1])}%</b></span>`).join(""):"<span>No clear edge in this match</span>"}</div></div>
 <div class="g2">
 <div class="card"><h2>Goals</h2><div class="exp"><div><strong>${lh.toFixed(2)}</strong><span>${h.n} xG</span></div><div><strong>${lt.toFixed(2)}</strong><span>Total</span></div><div><strong>${la.toFixed(2)}</strong><span>${a.n} xG</span></div></div>
 ${row("Over 1.5",ov(lt,1.5))}${row("Over 2.5",ov(lt,2.5))}${row("Over 3.5",ov(lt,3.5))}${row("Both teams score",btts)}${row("Home clean sheet",Math.exp(-la))}${row("Away clean sheet",Math.exp(-lh))}</div>
@@ -537,7 +550,7 @@ function renderTeam(){
   const L=D[lg],o=order(),r=o.find(x=>x.n===cur);if(!r){setV('league');return mx()}
   const pos=o.indexOf(r)+1,x=ts(cur,tvm),ppg=r.pt/r.p;
   const sc=(a,b,real)=>`<div class='sc2'><span>${a}</span><b>${b}</b><em class='${real?'rl':'es'}'>${real?'Real':'Estimate'}</em></div>`;
-  const mine=MR[lg].filter(m=>m[1]===cur||m[2]===cur),nxt=MF[lg].filter(m=>m[1]===cur||m[2]===cur);
+  const mine=recentOf(lg).filter(m=>m[1]===cur||m[2]===cur),nxt=MF[lg].filter(m=>m[1]===cur||m[2]===cur);
   const dots=mine.slice(0,6).map(m=>{const h=m[1]===cur,gs=h?m[3]:m[4],gc=h?m[4]:m[3],k=gs>gc?'W':gs<gc?'L':'D';return`<i style='background:${k==='W'?'#4cd48a':k==='L'?'#ff6e50':'#9aa8a0'}' title='${m[1]} ${m[3]}-${m[4]} ${m[2]}'>${k}</i>`}).join('');
   const row=(m,res)=>`<div class='mr'><span class='md'>${m[0]}</span><span class='mh'>${m[1]}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma'>${m[2]}</span></div>`;
   const hs=(HA[lg]||{})[cur];let real='';
@@ -706,7 +719,7 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I)+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P)+br('Loss rate',sA.lr,sB.lr,P)+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
     const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N)+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P)+br('Over 2.5 goals',xA.o,xB.o,P)+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C);
     const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td>${m.label}</td><td>${P(m.c)}${m.u>0?'*':''}</td><td>${m.f>50?'\u2013':m.f.toFixed(2)}</td>${otd(lg,A,B,m)}<td>${P(m.cmin)}</td><td>${P(m.nb)}</td></tr>`).join('');
-    body=head+ctx+pbox+`<h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
+    body=head+ctx+pbox+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div><h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
   $('cv').innerHTML=chips+body;
   document.querySelectorAll('#cv .chips button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;build();run();compare();renderNav()});
   document.querySelectorAll('#cv .vsel').forEach(g=>{void g.offsetWidth;g.style.setProperty('--i',g.dataset.i);
@@ -770,6 +783,18 @@ function analyseL(k,h,a){const an=analyse(k,h,a),p=lockOf(k,h,a);if(!p)return an
   const pick={...base,key:p.key,label:p.label,c:p.c,f:p.fair,cmin:cm};
   const now=an.pick&&an.pick.key===p.key?'':` The latest data ${an.pick?`would now point to ${an.pick.label}`:'would not give a pick now'}, but a published pick never changes.`;
   return{...an,pick,rule:p.rule,minOdds:p.min,locked:p,why:`Rule: ${p.rule}. Pick published ${trDay(p.made)} and locked until the match is over, so it stays the same when the data updates.${now}`}}
+/* last 5 matches: 70 days of results (LIVE.LF, written by update_data.py), else the latest results list */
+function recentOf(k){const L=LIVE&&LIVE.LF&&LIVE.LF[k];return(L&&L.length?L:(MR[k]||[])).filter(m=>!String(m[0]).includes('live'))}
+function lastN(k,n,v,c=5){return recentOf(k).filter(m=>v==='home'?m[1]===n:v==='away'?m[2]===n:m[1]===n||m[2]===n).slice(0,c)}
+function l5box(k,n,v){const L=lastN(k,n,v),VT2={all:'all matches',home:'home matches',away:'away matches'};
+  const rs=L.map(m=>{const h=m[1]===n,gf=h?m[3]:m[4],ga=h?m[4]:m[3],r=gf>ga?'W':gf<ga?'L':'D',o=h?m[2]:m[1];return{m,h,gf,ga,r,o}});
+  const w=rs.filter(x=>x.r==='W').length,d=rs.filter(x=>x.r==='D').length,l=rs.length-w-d,gf=rs.reduce((a,x)=>a+x.gf,0),ga=rs.reduce((a,x)=>a+x.ga,0);
+  const head=`<div class='l5h'>${bdg(n,24)}<b>${n}</b><small>${VT2[v]}</small></div>`;
+  if(!rs.length)return`<div class='l5c'>${head}<p class='note' style='margin:10px 0 0'>No recent ${v==='all'?'':VT2[v].replace(' matches','')+' '}results loaded for ${n}.</p></div>`;
+  return`<div class='l5c'>${head}<div class='l5f' aria-label='Form, newest first'>${rs.map(x=>`<i class='fp ${x.r}'>${x.r}</i>`).join('')}<span>newest first</span></div>
+  <div class='l5sum'><b>${w}</b>W <b>${d}</b>D <b>${l}</b>L · scored <b>${gf}</b> · conceded <b>${ga}</b></div>
+  ${rs.map(x=>`<div class='l5r'><i class='fp ${x.r}'>${x.r}</i><span class='l5d'>${String(x.m[0])}</span><span class='l5o' data-o='${x.o}'><em class='l5v'>${x.h?'H':'A'}</em>${bdg(x.o,18)}<span>${x.o}</span></span><b class='l5s ${x.r}'>${x.gf} - ${x.ga}</b></div>`).join('')}
+  ${rs.length<5?`<p class='note' style='margin:8px 0 0'>Only ${rs.length} ${v==='all'?'':VT2[v].replace(' matches','')+' '}match${rs.length>1?'es':''} in the last 70 days.</p>`:''}</div>`}
 const isVal=p=>p.odds!=null&&p.odds>=p.min;
 function mxRec(){const all=trs==='all',L=TR.filter(p=>(all||p.lg===lg)&&(!trv||isVal(p))),s=trSum(L),done=L.filter(p=>p.st!=='pending'||trD(p.date)<=new Date());
   const sc=(v,l,c='')=>`<div class='trc ${c}'><b>${v}</b><span>${l}</span></div>`;

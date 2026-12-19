@@ -247,8 +247,8 @@ def build_league(api, name, lid, today):
     standings = [parse_standing(r) for r in api.get_all(f"/leagues/{lid}/standings/", f"{name}_standings")]
     if not standings:
         raise ValueError("no standings rows returned")
-    past = api.get_all("/events/", f"{name}_past", league_id=lid,
-                       date_from=str(today - timedelta(days=12)), date_to=str(today))
+    past = api.get_all("/events/", f"{name}_past", league_id=lid, limit=200,  # 70 days: enough for each team's last 5
+                       date_from=str(today - timedelta(days=70)), date_to=str(today))
     nxt = api.get_all("/events/", f"{name}_next", league_id=lid,
                       date_from=str(today), date_to=str(today + timedelta(days=21)))
     events = [parse_event(e) for e in past + nxt]
@@ -258,6 +258,7 @@ def build_league(api, name, lid, today):
         if k not in seen:
             seen.add(k)
             uniq.append(e)
+    played = sorted((e for e in uniq if e["played"] and not e["live"]), key=lambda e: e["d"], reverse=True)
     results = sorted((e for e in uniq if e["played"]), key=lambda e: e["d"], reverse=True)[:10]
     fixtures = sorted((e for e in uniq if not e["played"] and e["d"] >= today), key=lambda e: e["d"])[:10]
     odds, odds_info = fetch_odds(api, name, fixtures)
@@ -268,6 +269,7 @@ def build_league(api, name, lid, today):
         fetch_splits(api, name, lid, standings),
         odds,
         odds_info,
+        [[label(e["d"]), e["h"], e["a"], int(e["hs"]), int(e["as"])] for e in played[:200]],
     )
 
 
@@ -350,14 +352,15 @@ def main():
         sys.exit("Set the BSD_TOKEN environment variable first.")
     api, today = Api(token, args.debug), date.today()
     canon, unmatched = make_canon(known_names(args.template))
-    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "odds_info": {}, "updated": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")}
+    payload = {"D": {}, "MR": {}, "MF": {}, "HA": {}, "OD": {}, "LF": {}, "odds_info": {}, "updated": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")}
 
     for name, lid in LEAGUES.items():
         try:
-            t, r, f, ha, od, oi = build_league(api, name, lid, today)
+            t, r, f, ha, od, oi, lf = build_league(api, name, lid, today)
             t = [[canon(x[0])] + x[1:] for x in t]
             r = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in r]
             f = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in f]
+            payload["LF"][name] = [[x[0], canon(x[1]), canon(x[2])] + x[3:] for x in lf]
             ha = {canon(k): v for k, v in ha.items()}
             payload["D"][name], payload["MR"][name], payload["MF"][name] = t, r, f
             if ha:
@@ -367,7 +370,7 @@ def main():
             payload["odds_info"][name] = oi
             print(f"OK    {name}: {len(t)} teams, {len(r)} results, {len(f)} fixtures, "
                   f"home/away records: {'yes' if ha else 'NOT FOUND'}, "
-                  f"odds: {oi['priced']}/{oi['asked']} fixtures"
+                  f"odds: {oi['priced']}/{oi['asked']} fixtures, form: {len(lf)} past results"
                   + (f" (last error: {oi['error']})" if oi["error"] else ""))
         except Exception as ex:  # keep going; that league keeps its built-in data
             print(f"FAIL  {name}: {ex}")
