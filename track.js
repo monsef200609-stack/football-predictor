@@ -123,6 +123,42 @@ async function ledAtSomePoint(id, side) {
   } catch (e) { return null; }
 }
 
+/* closing pre-match consensus odds of a finished match, for picks saved without odds
+   (the same market mapping as update_data.py's odds_key) */
+function oddsKey(r) {
+  const m = String(r.market ?? r.market_key ?? '').toLowerCase(), o = String(r.outcome ?? r.selection ?? '').toLowerCase();
+  if (/half|1h|2h/.test(String(r.period || '').toLowerCase())) return null;
+  if (['1x2', 'match_winner', 'full_time_result'].includes(m)) return { home: 'H', draw: 'X', away: 'A', 1: 'H', x: 'X', 2: 'A' }[o] || null;
+  if (m === 'draw_no_bet') return { home: 'DNBH', away: 'DNBA', 1: 'DNBH', 2: 'DNBA' }[o] || null;
+  if (m === 'btts') return { yes: 'BTTS', no: 'NBTS' }[o] || null;
+  if (m.startsWith('over_under')) {
+    const side = { over: 'O', under: 'U' }[o], t = m.slice(11), line = /^\d+$/.test(t) ? +t / 10 : +r.line;
+    return side && [0.5, 1.5, 2.5, 3.5].includes(line) ? side + line : null;
+  }
+  if (m === 'asian_handicap') {
+    const side = { home: 'H', away: 'A', 1: 'H', 2: 'A' }[o], l = +r.line;
+    if (!side || !Number.isFinite(l)) return null;
+    const v = side === 'H' ? l : -l;
+    return side + (v > 0 ? '+' : '-') + Math.abs(v);
+  }
+  return null;
+}
+async function closingOdds(id, key) {
+  const tok = process.env.BSD_TOKEN;
+  if (!tok || !id || typeof fetch !== 'function') return null;
+  try {
+    const r = await fetch(`${BASE}/odds/?event_id=${id}&bookmaker_slug=consensus&is_live=false&limit=200`, { headers: { Authorization: 'Token ' + tok } });
+    if (!r.ok) return null;
+    const j = await r.json(), rows = Array.isArray(j) ? j : j.results || [];
+    for (const x of rows) {
+      if (oddsKey(x) !== key) continue;
+      const v = +(x.closing_decimal_odds ?? x.decimal_odds);
+      if (v > 1) return r2(v);
+    }
+    return null;
+  } catch (e) { return null; }
+}
+
 /* ---------- 2. main ---------- */
 (async () => {
   const html = fs.readFileSync(HTML, 'utf8');
@@ -181,6 +217,16 @@ async function ledAtSomePoint(id, side) {
     graded++;
   }
 
+  // finished picks saved without odds: use the match's closing pre-match odds (3 tries)
+  let filled = 0;
+  for (const p of P) {
+    if ((p.st !== 'won' && p.st !== 'lost') || p.odds || (p.otries || 0) >= 3) continue;
+    const o = await closingOdds(p.id, p.key);
+    if (!o) { p.otries = (p.otries || 0) + 1; continue; }
+    p.odds = o; p.oddsSrc = 'closing'; delete p.otries;
+    p.pl = p.st === 'won' ? r2(o - 1) : -1; filled++;
+  }
+
   P.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
   store.updated = TODAY;
   fs.writeFileSync(STORE, JSON.stringify(store, null, 1) + '\n');
@@ -192,6 +238,6 @@ async function ledAtSomePoint(id, side) {
   fs.writeFileSync(HTML, out);
 
   const s = P.reduce((a, p) => (a[p.st] = (a[p.st] || 0) + 1, a), {});
-  console.log(`Picks: +${added} new, ${updated} locked (odds refreshed), ${graded} graded. ` +
+  console.log(`Picks: +${added} new, ${updated} locked (odds refreshed), ${graded} graded, ${filled} closing odds added. ` +
     `Record: ${s.won || 0} won, ${s.lost || 0} lost, ${s.void || 0} void, ${s.pending || 0} pending.`);
 })().catch(e => { console.error('track.js failed:', e.message); process.exit(1); });

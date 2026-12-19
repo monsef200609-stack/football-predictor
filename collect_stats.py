@@ -182,11 +182,35 @@ def ht_from_incidents(raw, final):
     return [h, a]
 
 
-def comp_name(e, lid_to_name):
+def league_id(e):
     lg = e.get("league")
-    lid = ud.first(e, "league_id") or (lg.get("id") if isinstance(lg, dict) else lg if isinstance(lg, int) else None)
+    return ud.first(e, "league_id") or (lg.get("id") if isinstance(lg, dict) else lg if isinstance(lg, int) else None)
+
+
+def comp_name(e, lid_to_name, api=None, probe=None):
+    """The competition's name. Events only carry a league number, so an unknown
+    number is looked up once (GET /leagues/{id}/) and remembered in stats.json."""
+    lg = e.get("league")
+    lid = league_id(e)
     if lid in lid_to_name:
         return lid_to_name[lid]
+    names = api.store.setdefault("lg", {}) if api else {}
+    if lid is not None and str(lid) in names:
+        return names[str(lid)] or "Other"
+    if api and lid is not None:
+        try:
+            raw = api.get(f"/leagues/{lid}/")
+        except requests.HTTPError:
+            raw = None
+        if probe is not None and raw and "league" not in probe:
+            probe["league"] = raw
+        n = ud.first(raw, "name", "short_name", "display_name") if isinstance(raw, dict) else None
+        if n and isinstance(raw, dict) and raw.get("country") and n.lower() in ("cup", "super cup", "league cup"):
+            c = raw["country"]
+            n = f"{ud.first(c, 'name') if isinstance(c, dict) else c} {n}"
+        names[str(lid)] = n
+        if n:
+            return n
     name = ud.first(e, "league_name", "competition_name", "tournament_name")
     if not name and isinstance(lg, dict):
         name = ud.first(lg, "name", "short_name")
@@ -230,6 +254,11 @@ def main():
     lid_to_name = {v: k for k, v in ud.LEAGUES.items()}
     probe = json.loads(PROBE.read_text(encoding="utf-8")) if PROBE.exists() else {}
     M, teams = store["m"], store["teams"]
+    if store.get("v", 1) < 2:
+        for k in [k for k, m in M.items() if m.get("c") == "Other"]:
+            del M[k]
+        store.pop("cups_day", None)
+        store["v"] = 2
     found, added, errors = {}, 0, []
 
     try:
@@ -249,7 +278,7 @@ def main():
                 for e in api.get_all("/events/", team_id=tid, status="finished", limit=200,
                                      date_from=str(season_start), date_to=str(today)):
                     if e.get("id") is not None and str(e["id"]) not in found:
-                        found[str(e["id"])] = (e, comp_name(e, lid_to_name))
+                        found[str(e["id"])] = (e, comp_name(e, lid_to_name, api, probe))
             store["cups_day"] = today.isoformat()
         # 3. stats for matches not stored yet, newest first
         todo = sorted((k for k in found if k not in M), key=lambda k: str(ud.first(found[k][0], "event_date", "date", default="")), reverse=True)
