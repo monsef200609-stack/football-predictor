@@ -624,7 +624,7 @@
     32
    ],
    [
-    "Borussia M'gladbach",
+    "Mönchengladbach",
     1,
     3,
     9,
@@ -1093,7 +1093,7 @@
    ],
    [
     "12 Dec",
-    "Borussia M'gladbach",
+    "Mönchengladbach",
     "Eintracht Frankfurt",
     2,
     2,
@@ -1473,7 +1473,7 @@
    [
     "20 Dec",
     "Schalke 04",
-    "Borussia M'gladbach",
+    "Mönchengladbach",
     null,
     null,
     null,
@@ -1508,7 +1508,7 @@
    ],
    [
     "9 Jan",
-    "Borussia M'gladbach",
+    "Mönchengladbach",
     "Bayern Munich",
     null,
     null,
@@ -2249,7 +2249,7 @@
     "A-1": 5.86,
     "n": 97
    },
-   "Schalke 04|Borussia M'gladbach": {
+   "Schalke 04|Mönchengladbach": {
     "H": 2.14,
     "X": 3.7,
     "A": 3.04,

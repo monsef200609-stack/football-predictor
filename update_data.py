@@ -289,6 +289,7 @@ ALIASES = {
     "afc bournemouth": "Bournemouth", "wolverhampton wanderers": "Wolves", "west ham united": "West Ham",
     "internazionale": "Inter", "inter milan": "Inter", "ac milan": "AC Milan", "milan": "AC Milan",
     "bayern munchen": "Bayern Munich", "fc bayern munchen": "Bayern Munich", "borussia monchengladbach": "Mönchengladbach",
+    "borussia m gladbach": "Mönchengladbach", "m gladbach": "Mönchengladbach", "gladbach": "Mönchengladbach",
     "bayer 04 leverkusen": "Bayer Leverkusen", "fsv mainz 05": "Mainz", "1 fsv mainz 05": "Mainz", "tsg hoffenheim": "Hoffenheim",
     "tsg 1899 hoffenheim": "Hoffenheim", "1 fc koln": "1. FC Köln", "fc koln": "1. FC Köln", "koln": "1. FC Köln",
     "paris saint germain": "Paris Saint-Germain", "psg": "Paris Saint-Germain", "olympique de marseille": "Marseille",

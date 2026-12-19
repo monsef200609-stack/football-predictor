@@ -9,8 +9,9 @@
  *   3. grades saved picks once the final score is in: won, lost or void,
  *   4. writes picks.json and puts the record into index.html for the site.
  *
- * A pick is frozen once its match leaves the fixtures list (kick-off), so the
- * record only ever contains picks that were published before the match.
+ * A pick is locked as soon as it is saved: later updates never change or
+ * remove it (only its bookmaker odds are refreshed until kick-off). So the
+ * record only ever contains picks exactly as they were published.
  *
  * Usage: node track.js [--html index.html] [--store picks.json] [--today YYYY-MM-DD]
  * BSD_TOKEN (optional) lets it check goal times for "1UP" picks.
@@ -133,7 +134,7 @@ async function ledAtSomePoint(id, side) {
   const keyOf = (lg, iso, h, a) => `${lg}|${iso}|${h}|${a}`;
   const byKey = new Map(P.map(p => [p.k, p]));
   const upcoming = new Set();
-  let added = 0, updated = 0, dropped = 0, graded = 0;
+  let added = 0, updated = 0, graded = 0;
 
   // save or refresh picks for matches that have not started
   for (const lg of leagues) {
@@ -142,15 +143,20 @@ async function ledAtSomePoint(id, side) {
       const k = keyOf(lg, iso, f[1], f[2]); upcoming.add(k);
       const old = byKey.get(k);
       if (old && old.st !== 'pending') continue;
-      const an = T.analyse(lg, f[1], f[2]), p = an.pick;
-      if (!p) { if (old) { P.splice(P.indexOf(old), 1); byKey.delete(k); dropped++; } continue; }
       const o = (T.OD[lg] || {})[f[1] + '|' + f[2]] || {};
+      if (old) { // locked: the pick never changes once published; keep its odds current until kick-off
+        if (o[old.key]) old.odds = r2(o[old.key]);
+        if (f[6] != null) old.id = f[6];
+        old.upd = TODAY; updated++; continue;
+      }
+      const an = T.analyse(lg, f[1], f[2]), p = an.pick;
+      if (!p) continue;
       const rec = {
         k, id: f[6] ?? null, lg, date: iso, h: f[1], a: f[2], key: p.key, label: p.label,
         rule: an.rule, tier: T.tierOf(p)[0], c: r2(p.c), fair: r2(p.f), min: r2(an.minOdds),
-        odds: o[p.key] ? r2(o[p.key]) : null, made: old ? old.made : TODAY, upd: TODAY, st: 'pending',
+        odds: o[p.key] ? r2(o[p.key]) : null, made: TODAY, upd: TODAY, st: 'pending',
       };
-      if (old) { Object.assign(old, rec); updated++; } else { P.push(rec); byKey.set(k, rec); added++; }
+      P.push(rec); byKey.set(k, rec); added++;
     }
   }
 
@@ -186,6 +192,6 @@ async function ledAtSomePoint(id, side) {
   fs.writeFileSync(HTML, out);
 
   const s = P.reduce((a, p) => (a[p.st] = (a[p.st] || 0) + 1, a), {});
-  console.log(`Picks: +${added} new, ${updated} refreshed, ${dropped} withdrawn, ${graded} graded. ` +
+  console.log(`Picks: +${added} new, ${updated} locked (odds refreshed), ${graded} graded. ` +
     `Record: ${s.won || 0} won, ${s.lost || 0} lost, ${s.void || 0} void, ${s.pending || 0} pending.`);
 })().catch(e => { console.error('track.js failed:', e.message); process.exit(1); });

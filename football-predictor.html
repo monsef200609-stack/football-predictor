@@ -250,6 +250,8 @@ body[data-nb='1'] .nbar{display:flex}
 @media(max-width:820px){.nbar{margin:-16px -12px 12px;padding:8px 12px}}
 @media(max-width:640px){.nbar{margin:-14px -12px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}#ntitle{font-size:14px}}
 /* track record */
+.lkb{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#cfcdd6;background:#2d2b3a;border-radius:99px;padding:2px 9px 2px 7px}.lkb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pb1 .lkb{margin-left:auto}
 .pickbox.fin{background:#17151b;border-color:#2c2a33}
 .fb1{display:flex;align-items:center;gap:12px}.fbs{display:inline-flex;align-items:center;gap:10px;margin:0 auto}.fbs b{font-size:20px;background:#2d2b3a;border-radius:10px;padding:4px 14px}.fbd{font-size:12px;color:var(--mut)}
 .fb2{display:flex;align-items:center;gap:12px;margin-top:12px;background:#1f1d27;border:1px solid #2c2a33;border-left:4px solid #4a4856;border-radius:12px;padding:10px 12px}
@@ -672,13 +674,13 @@ function vstats(k,n,v){const r=D[k].t.find(t=>t[0]===n),sp=(HA[k]||{})[n];if(!r)
   if(v==='all')q=[r[1],r[2],r[3],r[4]===undefined?null:r[4],r[5]===undefined?null:r[5]];else if(sp)q=v==='home'?sp.h:sp.a;else return{na:true};
   const g=q[0]+q[1]+q[2];return{g,W:q[0],D:q[1],L:q[2],wr:q[0]/g,dr:q[1]/g,lr:q[2]/g,ppg:(3*q[0]+q[1])/g,gf:q[3]==null?null:q[3]/g,ga:q[4]==null?null:q[4]/g}}
 const tierOf=p=>p.cmin>=.62?['Strong','t-s']:p.cmin>=.57?['Good','t-g']:['Fair','t-f'];
-function mxPred(){const q=($('q').value||'').toLowerCase(),F=(MF[lg]||[]).map(f=>({f,a:analyse(lg,f[1],f[2])}));
+function mxPred(){const q=($('q').value||'').toLowerCase(),F=(MF[lg]||[]).map(f=>({f,a:analyseL(lg,f[1],f[2])}));
   const nk=F.filter(x=>x.a.pick).length,dates=[...new Set(F.map(x=>x.f[0]))];if(dt!=='all'&&!dates.includes(dt))dt='all';
   const list=F.filter(x=>(dt==='all'||x.f[0]===dt)&&(!q||(x.f[1]+' '+x.f[2]).toLowerCase().includes(q))&&(pfl==='all'||(pfl==='pick'?x.a.pick:!x.a.pick)));
   const card=(k,n,l)=>`<div class='hc${pfl===k?' on':''}' data-k='${k}'><b>${n}</b><span>${l}</span></div>`;
   const rows=list.map(({f,a})=>{const p=a.pick,t=p?tierOf(p):null;
-    return`<div class='pc' data-h='${f[1]}' data-a='${f[2]}'><div class='pc1'><span>${f[0]}</span>${t?`<span class='tier ${t[1]}'>${t[0]}</span>`:`<span class='tier t-n'>No pick</span>`}</div><div class='pc2'><span class='t' data-n='${f[1]}'>${f[1]}${bdg(f[1],18)}</span><b>vs</b><span class='t' data-n='${f[2]}'>${bdg(f[2],18)}${f[2]}</span></div>${oddsRow(lg,f[1],f[2])}${p?`<div class='pc3'><span class='lab'>${p.label}</span><span>${a.rule}</span><span>Chance ${pc(p.c)}%</span><span>Fair odds ${p.f.toFixed(2)}</span><span>Play at ${a.minOdds.toFixed(2)}+</span>${vchip(lg,f[1],f[2],p,a.minOdds)}</div>`:`<div class='pc3 np'>${a.why}</div>`}</div>`}).join('');
-  $('pp').innerHTML=`${trMini(lg)}<div class='hcs'>${card('pick',nk,'Picks')}${card('none',F.length-nk,'No pick')}${card('all',F.length,'All matches')}</div><div class='chips'><button class='${dt==='all'?'on':''}' data-d='all'>All</button>${dates.map(d=>`<button class='${dt===d?'on':''}' data-d='${d}'>${d}</button>`).join('')}</div>${rows||`<div class='note' style='padding:14px'>${F.length?'No matches in this filter.':'No upcoming fixtures loaded for this competition.'}</div>`}<p class='note'>Odds shown are our own fair-price estimates, not bookmaker prices. Only play a pick if your bookmaker offers the \u201cPlay at\u201d price or better, and never less than 1.40 (1.30 for both teams to score). A match gets no pick when nothing is clear enough.</p>`;
+    return`<div class='pc' data-h='${f[1]}' data-a='${f[2]}'><div class='pc1'><span>${f[0]}</span>${t?`<span class='trtg'>${a.locked?LKB:''}<span class='tier ${t[1]}'>${t[0]}</span></span>`:`<span class='tier t-n'>No pick</span>`}</div><div class='pc2'><span class='t' data-n='${f[1]}'>${f[1]}${bdg(f[1],18)}</span><b>vs</b><span class='t' data-n='${f[2]}'>${bdg(f[2],18)}${f[2]}</span></div>${oddsRow(lg,f[1],f[2])}${p?`<div class='pc3'><span class='lab'>${p.label}</span><span>${a.rule}</span><span>Chance ${pc(p.c)}%</span><span>Fair odds ${p.f.toFixed(2)}</span><span>Play at ${a.minOdds.toFixed(2)}+</span>${vchip(lg,f[1],f[2],p,a.minOdds)}</div>`:`<div class='pc3 np'>${a.why}</div>`}</div>`}).join('');
+  $('pp').innerHTML=`${trMini(lg)}<div class='hcs'>${card('pick',nk,'Picks')}${card('none',F.length-nk,'No pick')}${card('all',F.length,'All matches')}</div><div class='chips'><button class='${dt==='all'?'on':''}' data-d='all'>All</button>${dates.map(d=>`<button class='${dt===d?'on':''}' data-d='${d}'>${d}</button>`).join('')}</div>${rows||`<div class='note' style='padding:14px'>${F.length?'No matches in this filter.':'No upcoming fixtures loaded for this competition.'}</div>`}<p class='note'>Odds shown are our own fair-price estimates, not bookmaker prices. Only play a pick if your bookmaker offers the \u201cPlay at\u201d price or better, and never less than 1.40 (1.30 for both teams to score). A match gets no pick when nothing is clear enough. Once a pick is published it is locked until the match is over, and it goes into the track record.</p>`;
   document.querySelectorAll('#pp .hc').forEach(c=>c.onclick=()=>{pfl=c.dataset.k;mx()});
   const tm=document.querySelector('#pp .trm');if(tm)tm.onclick=()=>{lt='rec';trs='lg';mx()};
   document.querySelectorAll('#pp .chips button').forEach(c=>c.onclick=()=>{dt=c.dataset.d;mx()});
@@ -692,7 +694,7 @@ function setVenue(s,v){if((s==='A'?cvA:cvB)===v)return;if(s==='A')cvA=v;else cvB
 function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg];
   const chips=`<div class='chips'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}'>${k}</button>`).join('')}</div>`;
   let body=`<div class='card'>Please choose two different teams.</div>`;
-  if(ia!==ib){const A=L.t[ia][0],B=L.t[ib][0],an=analyse(lg,A,B),sA=vstats(lg,A,cvA),sB=vstats(lg,B,cvB),xA=ts(A,cvA),xB=ts(B,cvB);
+  if(ia!==ib){const A=L.t[ia][0],B=L.t[ib][0],an=analyseL(lg,A,B),sA=vstats(lg,A,cvA),sB=vstats(lg,B,cvB),xA=ts(A,cvA),xB=ts(B,cvB);
     const fin=(MF[lg]||[]).some(f=>f[1]===A&&f[2]===B)?null:(MR[lg]||[]).find(m=>m[1]===A&&m[2]===B),pk=fin?null:an.pick;
     const P=v=>pc(v)+'%',N=v=>v.toFixed(2),C=v=>v.toFixed(1),I=v=>String(v);
     const br=(l,a,b,f)=>(a==null||b==null)?'':`<div class='cr'><div class='cl'><b>${f(a)}</b><span>${l}</span><b>${f(b)}</b></div><div class='cbar'><i style='width:${a/((a+b)||1)*100}%'></i><i class='r' style='width:${b/((a+b)||1)*100}%'></i></div></div>`;
@@ -700,7 +702,7 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     const vw=(n,v)=>`<b>${n}</b> ${v==='home'?'at home':v==='away'?'away':'in all matches'}`;
     const ctx=`<div class='vctx'>Showing ${vw(A,cvA)} · ${vw(B,cvB)}${!hasSp&&(cvA!=='all'||cvB!=='all')?`<span>Real home/away records are not loaded for ${lg}, so home and away figures are model estimates with a standard home advantage.</span>`:''}</div>`;
     const t=pk?tierOf(pk):null;
-    const pbox=fin?finBox(lg,fin):pk?`<div class='pickbox'><div class='pb1'><span class='tier ${t[1]}'>${t[0]}</span><b>${pk.label}</b></div><div class='pb2'><span>Chance <b>${P(pk.c)}</b></span><span>Fair odds <b>${pk.f.toFixed(2)}</b></span><span>Play at <b>${an.minOdds.toFixed(2)}+</b></span>${oddsSpan(lg,A,B,pk.key)}</div>${vbox(lg,A,B,pk,an.minOdds)}<div class='pb3'>${an.why}</div></div>`:`<div class='pickbox none'><div class='pb1'><span class='tier t-n'>No pick</span></div><div class='pb3' style='margin-top:6px'>${an.why}</div></div>`;
+    const pbox=fin?finBox(lg,fin):pk?`<div class='pickbox'><div class='pb1'><span class='tier ${t[1]}'>${t[0]}</span><b>${pk.label}</b>${an.locked?LKB:''}</div><div class='pb2'><span>Chance <b>${P(pk.c)}</b></span><span>Fair odds <b>${pk.f.toFixed(2)}</b></span><span>Play at <b>${an.minOdds.toFixed(2)}+</b></span>${oddsSpan(lg,A,B,pk.key)}</div>${vbox(lg,A,B,pk,an.minOdds)}<div class='pb3'>${an.why}</div></div>`:`<div class='pickbox none'><div class='pb1'><span class='tier t-n'>No pick</span></div><div class='pb3' style='margin-top:6px'>${an.why}</div></div>`;
     const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I)+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P)+br('Loss rate',sA.lr,sB.lr,P)+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
     const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N)+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P)+br('Over 2.5 goals',xA.o,xB.o,P)+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C);
     const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td>${m.label}</td><td>${P(m.c)}${m.u>0?'*':''}</td><td>${m.f>50?'\u2013':m.f.toFixed(2)}</td>${otd(lg,A,B,m)}<td>${P(m.cmin)}</td><td>${P(m.nb)}</td></tr>`).join('');
@@ -732,6 +734,7 @@ function otd(k,h,a,m){const x=(oddsOf(k,h,a)||{})[m.key];return x?`<td class='${
 /* ===== track record: picks saved before kick-off, graded after the final whistle (PICKS, written by track.js) ===== */
 let trs='lg',trv=false;
 const TR=(PICKS&&PICKS.picks)||[];
+const LKB=`<span class='lkb' title='Published pick, locked until the match is over'><svg viewBox='0 0 20 20' aria-hidden='true'><rect x='4.5' y='9' width='11' height='8' rx='2'/><path d='M7 9V6.8a3 3 0 016 0V9'/></svg>Locked</span>`;
 const RK={won:"<path d='M5.2 10.6l3.1 3.1 6.5-7'/>",lost:"<path d='M6.4 6.4l7.2 7.2M13.6 6.4l-7.2 7.2'/>",void:"<path d='M6 10h8'/>",pending:"<circle cx='10' cy='10' r='5.6'/><path d='M10 7v3.2l2 1.3'/>"};
 const STL={won:'Won',lost:'Lost',void:'Void',pending:'Awaiting result'};
 const rk=(st,s='')=>`<span class='rk ${st}${s}' role='img' aria-label='${STL[st]}'><svg viewBox='0 0 20 20' aria-hidden='true'>${RK[st]}</svg></span>`;
@@ -760,6 +763,13 @@ function finBox(k,m){const live=String(m[0]).includes('live'),lab=String(m[0]).r
     body=`<div class='fb2 ${p.st}'>${rk(p.st)}<div class='fbp'><small>FootEdge pick before kick-off</small><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)} · `:''}chance ${pc(p.c)}% · play at ${p.min.toFixed(2)}+</small></div><div class='trv'><em>${done?STL[p.st]:live?'In play':'Awaiting result'}</em>${done&&p.pl!=null?`<b>${plTxt(p.pl)}</b>`:''}</div></div>`}
   else body=`<div class='fb2 void'>${rk('void')}<div class='fbp'><b>No FootEdge pick for this match</b><small>${!since||iso<since?`Played before FootEdge started tracking picks${since?` (${trDay(since)})`:''}.`:iso===since?`Tracking started on ${trDay(since)}, so matches that kicked off earlier that day were not tracked.`:'Nothing was clear enough before kick-off, so no pick was made.'}</small></div></div>`;
   return`<div class='pickbox fin'>${head}${body}<div class='pb3'>${live?'This match is being played.':'This match has been played.'} The numbers below use the latest data, which already includes this match where it has finished, so they are <b>not</b> a pick for it.</div></div>`}
+/* a published pick is locked until the match is over: show the saved pick, not a recalculated one */
+function lockOf(k,h,a){const f=(MF[k]||[]).find(x=>x[1]===h&&x[2]===a);return f?TR.find(p=>p.lg===k&&p.h===h&&p.a===a&&trLbl(p.date)===f[0])||null:null}
+function analyseL(k,h,a){const an=analyse(k,h,a),p=lockOf(k,h,a);if(!p)return an;
+  const cm={Strong:.62,Good:.57}[p.tier]??.55,base=an.cand.find(c=>c.key===p.key)||{};
+  const pick={...base,key:p.key,label:p.label,c:p.c,f:p.fair,cmin:cm};
+  const now=an.pick&&an.pick.key===p.key?'':` The latest data ${an.pick?`would now point to ${an.pick.label}`:'would not give a pick now'}, but a published pick never changes.`;
+  return{...an,pick,rule:p.rule,minOdds:p.min,locked:p,why:`Rule: ${p.rule}. Pick published ${trDay(p.made)} and locked until the match is over, so it stays the same when the data updates.${now}`}}
 const isVal=p=>p.odds!=null&&p.odds>=p.min;
 function mxRec(){const all=trs==='all',L=TR.filter(p=>(all||p.lg===lg)&&(!trv||isVal(p))),s=trSum(L),done=L.filter(p=>p.st!=='pending'||trD(p.date)<=new Date());
   const sc=(v,l,c='')=>`<div class='trc ${c}'><b>${v}</b><span>${l}</span></div>`;
