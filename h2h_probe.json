@@ -1,0 +1,35 @@
+{
+ "total_matches": 2,
+ "home_wins": 1,
+ "draws": 1,
+ "away_wins": 0,
+ "home_goals": 3,
+ "away_goals": 2,
+ "avg_total_goals": 2.5,
+ "home_win_rate": 0.5,
+ "away_win_rate": 0.0,
+ "recent_matches": [
+  {
+   "away": "Lille",
+   "date": "2023-11-09T20:00:00+00:00",
+   "home": "ŠK Slovan Bratislava",
+   "score": "1-1",
+   "event_id": 240905,
+   "away_score": 1,
+   "home_score": 1,
+   "away_team_id": 106,
+   "home_team_id": 374
+  },
+  {
+   "away": "ŠK Slovan Bratislava",
+   "date": "2023-10-26T16:45:00+00:00",
+   "home": "Lille",
+   "score": "2-1",
+   "event_id": 240879,
+   "away_score": 1,
+   "home_score": 2,
+   "away_team_id": 374,
+   "home_team_id": 106
+  }
+ ]
+}
