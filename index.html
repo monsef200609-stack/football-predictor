@@ -286,6 +286,30 @@ body[data-v=home] #anb{display:inline-flex}
 .ane b{font-size:15px}.ane p{margin:6px 0 0;font-size:13px;color:var(--mut);line-height:1.5}
 @media(max-width:640px){.anst{padding:4px 12px}.anf{margin-left:0}
 .anr{grid-template-columns:22px 1fr 44px 74px;gap:8px;font-size:12.5px}.anrd,.anra{display:none}.anr.hd span:nth-child(3),.anr.hd span:nth-child(6){display:none}}
+.anmd{display:inline-flex;gap:2px;margin:2px 0 12px;padding:3px;border:1px solid var(--bd);border-radius:99px;background:#17151b}
+.anmd button{border:0;background:none;color:#cfcdd6;font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:99px;cursor:pointer}
+.anmd button.on{background:#e8b84a;color:#17151b}
+.anfxl{padding:4px 6px}
+.anfr{display:grid;grid-template-columns:52px minmax(0,1fr) 64px 60px 64px minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:10px 8px;border:0;border-bottom:1px solid #26242c;background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer;border-radius:10px}
+.anfr:last-child{border-bottom:0}.anfr:hover{background:#1f1d27}
+.anfrd{font-size:11.5px;color:var(--mut)}
+.anfrt{display:flex;align-items:center;gap:7px;min-width:0;font-weight:600}.anfrt>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.anfrt.r{justify-content:flex-end;text-align:right}
+.anpl{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:9px;background:#26242c;font-weight:800;font-size:13px}.anpl small{font-size:10px;color:var(--mut);font-weight:600}
+.anpl.hi,.anfrc b.hi,.anfb b.hi,.anfc b.hi{color:#7de8ad}.anpl.lo,.anfrc b.lo,.anfb b.lo,.anfc b.lo{color:#ff9a9a}.anpl.hi{background:rgba(47,199,119,.13)}.anpl.lo{background:rgba(228,80,79,.12)}
+.anfrc{display:flex;flex-direction:column;align-items:center}.anfrc b{font-size:15px}.anfrc small{font-size:10px;color:var(--mut)}
+.anfx2{padding:16px}
+.anfc{display:flex;flex-direction:column;align-items:center;padding:4px 0 14px;border-bottom:1px solid #26242c;margin-bottom:14px}.anfc span{font-size:12px;color:var(--mut)}.anfc b{font-size:34px;letter-spacing:-1px}.anfc small{font-size:11px;color:var(--mut)}
+.anfg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.anft{display:flex;align-items:center;gap:10px;cursor:pointer}.anft b{display:block;font-size:15px}.anft small{color:var(--mut);font-size:11.5px}.anft:hover b{color:#e8b84a}
+.anfb{display:flex;align-items:baseline;gap:10px;margin:12px 0 8px}.anfb b{font-size:26px}.anfb span{font-size:12px;color:var(--mut)}
+.anfm{display:grid;grid-template-columns:10px 44px minmax(0,1fr) 38px 40px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #222029;font-size:12.5px}
+.anfm i{width:10px;height:10px;border-radius:3px}.anfm i.y{background:#2fc777}.anfm i.n{background:#e4504f}
+.anfd{color:var(--mut);font-size:11.5px}.anfo{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.anfo em{font-style:normal;color:var(--mut);font-size:11px}
+.anfs2{font-weight:700;text-align:center}.anfx{text-align:right;color:#e8b84a;font-weight:700}
+.anfo2{display:block;margin:16px auto 0;border:1px solid #6b5420;background:none;color:#e8b84a;font:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;cursor:pointer}
+@media(max-width:640px){.anfg{grid-template-columns:1fr;gap:22px}
+.anfr{grid-template-columns:minmax(0,1fr) 54px 48px 54px minmax(0,1fr);gap:5px;font-size:12px;padding:10px 4px}.anfrd{display:none}.anfrt img{display:none}
+.anmd button{padding:8px 13px}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .l5c{background:#17151b;border:1px solid #26242c;border-radius:16px;padding:14px}
@@ -521,8 +545,8 @@ function navGo(s){navR=true;
   finally{navR=false}
   window.scrollTo(0,s.y||0);updBar()}
 function navBack(){if(navD>0)history.back();else{setV('home',true);mx()}}
-function updBar(){const on=navD>0;document.body.dataset.nb=on?'1':'';if(!on)return;
-  let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;else if(v==='analyzer')t='Analyzer';
+function updBar(){const on=navD>0||v==='analyzer';document.body.dataset.nb=on?'1':'';if(!on)return;
+  let t='Matches';if(v==='team')t=cur;else if(v==='league')t=lg;else if(v==='analyzer')t=AN.mode==='fx'&&AN.fx?AN.fx.replace('|',' vs '):'Analyzer';
   else if(v==='compare'){const T=D[lg].t,a=T[+$('H').value],b=T[+$('A').value];t=a&&b&&a!==b?a[0]+' vs '+b[0]:'Compare'}
   $('ntitle').textContent=t||''}
 function order(){return D[lg].t.map(t=>({n:t[0],w:t[1],d:t[2],l:t[3],gf:t[4],ga:t[5],p:t[1]+t[2]+t[3],pt:3*t[1]+t[2]})).sort((a,b)=>b.pt-a.pt||((b.gf??0)-(b.ga??0))-((a.gf??0)-(a.ga??0))||(b.gf??0)-(a.gf??0))}
@@ -569,7 +593,7 @@ function renderHome(soft){
 function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(b&&st)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.clientWidth/2,behavior:smooth?'smooth':'auto'})}
 function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});centerDay(sel,true);renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
 $('cal').onclick=()=>{hd=null;setV('home',true);mx()};
-$('anb').onclick=()=>{setV('analyzer',true);mx()};
+$('anb').onclick=()=>{AN.fx=null;setV('analyzer');mx()};
 function openTeam(n){cur=n;tvm='all';setV('team');mx()}
 function openCmp(h,a){const nm=D[lg].t.map(t=>t[0]);$('H').value=nm.indexOf(h);$('A').value=nm.indexOf(a);run();setV('compare');mx()}
 function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
@@ -834,7 +858,7 @@ function l5box(k,n,v){const L=lastN(k,n,v),VT2={all:'all matches',home:'home mat
   ${rs.map(x=>`<div class='l5r'><i class='fp ${x.r}'>${x.r}</i><span class='l5d'>${String(x.m[0])}</span><span class='l5o' data-o='${x.o}'><em class='l5v'>${x.h?'H':'A'}</em>${bdg(x.o,18)}<span>${x.o}</span></span><b class='l5s ${x.r}'>${x.gf} - ${x.ga}</b></div>`).join('')}
   ${rs.length<5?`<p class='note' style='margin:8px 0 0'>Only ${rs.length} ${v==='all'?'':VT2[v].replace(' matches','')+' '}match${rs.length>1?'es':''} in the last 70 days.</p>`:''}</div>`}
 /* ===== Analyzer: how often did it happen? Team rankings from per-match stats (stats.json, written by collect_stats.py) ===== */
-const AN={lg:'Premier League',mk:'goals',side:'total',ov:2.5,un:null,out:null,half:'f',comp:'league',n:10,ven:'all'};
+const AN={lg:'Premier League',mk:'goals',side:'total',ov:2.5,un:null,out:null,half:'f',comp:'league',n:10,ven:'all',mode:'rank',fx:null};
 let STATS=null,stLoad=false;
 const AMK={goals:{n:'Goals',k:'g'},sot:{n:'Shots on target',k:'sot'},cor:{n:'Corners',k:'cor'},cards:{n:'Cards',k:'cards',hint:'Yellow and red cards (each card counts 1)'},btts:{n:'Both teams to score',out:['Yes','No']},win:{n:'Match result',out:['Win','Draw','Loss','Win or draw','Draw or loss']}};
 const AHALF={f:'Full match',h1:'1st half',h2:'2nd half'},ASIDE={team:'Team',against:'Conceded',total:'Match total'};
@@ -858,16 +882,22 @@ function anVal(m,n,a){const p=anPair(m,a.mk,a.half);if(!p)return null;const H=m.
   if(a.mk==='btts'){const y=p[0]>0&&p[1]>0;return{hit:a.out==='No'?!y:y}}
   if(a.mk==='win'){const r=me>op?'Win':me<op?'Loss':'Draw',o=a.out;return{hit:o===r||(o==='Win or draw'&&r!=='Loss')||(o==='Draw or loss'&&r!=='Win'),r}}
   const x=a.side==='team'?me:a.side==='against'?op:p[0]+p[1];return{x,hit:a.ov!=null?x>a.ov:a.un!=null?x<a.un:false}}
-function anRank(a){const all=anMatches(),T=(D[a.lg]||{t:[]}).t.map(t=>t[0]);
-  return T.map(n=>{let L=all.filter(m=>(m.h===n||m.a===n)&&(a.comp==='all'||m.c===a.lg)&&(a.ven==='all'||(a.ven==='home'?m.h===n:m.a===n)));
+function anTeam(a,n,ven,all=anMatches()){let L=all.filter(m=>(m.h===n||m.a===n)&&(a.comp==='all'||m.c===a.lg)&&(ven==='all'||(ven==='home'?m.h===n:m.a===n)));
     L.sort((x,y)=>x.d===y.d?(x.o||0)-(y.o||0):(x.d<y.d?1:-1));
     const R=[];for(const m of L){const r=anVal(m,n,a);if(r){R.push({m,r});if(a.n&&R.length>=a.n)break}}
     const hits=R.filter(x=>x.r.hit).length,xs=R.filter(x=>x.r.x!=null);
-    return{n,R,hits,cnt:R.length,pct:R.length?hits/R.length:null,avg:xs.length?xs.reduce((s,x)=>s+x.r.x,0)/xs.length:null}})
+    return{n,R,hits,cnt:R.length,pct:R.length?hits/R.length:null,avg:xs.length?xs.reduce((s,x)=>s+x.r.x,0)/xs.length:null}}
+function anRank(a){const all=anMatches(),T=(D[a.lg]||{t:[]}).t.map(t=>t[0]),ven=a.ven==='split'?'all':a.ven;
+  return T.map(n=>anTeam(a,n,ven,all))
    .sort((x,y)=>(y.pct??-1)-(x.pct??-1)||y.cnt-x.cnt||((a.un!=null?(x.avg??0)-(y.avg??0):(y.avg??0)-(x.avg??0))))}
 function anDesc(a){const mk=AMK[a.mk],sel=mk.out?(a.out||'\u2026'):(a.ov!=null?'Over '+a.ov:a.un!=null?'Under '+a.un:'\u2026');
   const what=mk.out?(a.mk==='btts'?'Both teams to score: '+sel:'Result: '+sel):`${sel} ${mk.n.toLowerCase()} (${a.side==='team'?'team':a.side==='against'?'conceded':'match total'})`;
-  return`${what} \u00b7 ${AHALF[a.half]} \u00b7 ${a.n?'last '+a.n:'all'} ${a.comp==='league'?'league':''} matches${a.ven!=='all'?' \u00b7 '+a.ven+' only':''}`}
+  return`${what} \u00b7 ${AHALF[a.half]} \u00b7 ${a.n?'last '+a.n:'all'} ${a.comp==='league'?'league':''} matches${a.ven==='split'&&a.mode==='fx'?' \u00b7 home side at home, away side away':a.mode!=='fx'&&(a.ven==='home'||a.ven==='away')?' \u00b7 '+a.ven+' only':''}`}
+/* the two teams of a fixture: each side's record and the average of both */
+function anPairOf(a,h,aw){const sp=a.ven==='split',all=anMatches();
+  const H=anTeam(a,h,sp?'home':'all',all),A=anTeam(a,aw,sp?'away':'all',all);
+  return{H,A,avg:H.cnt&&A.cnt?(H.pct+A.pct)/2:null}}
+const anCls=p=>p==null?'':p>=.7?'hi':p<=.3?'lo':'';
 function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
   const needStats=!['goals','btts','win'].includes(a.mk)||a.half!=='f'||a.comp==='all';
   const ch=(key,val,lab,on,dis)=>`<button type='button' class='${on?'on':''}' data-k='${key}' data-v='${val}'${dis?' disabled':''}>${lab}</button>`;
@@ -878,13 +908,30 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
   const s3=mk.out?`<span class='anx'>Not used for this market</span>`:lines.map(x=>ch('un',x,'Under '+fmt(x),a.un===x)).join('');
   const s4=Object.entries(AHALF).map(([k,l])=>ch('half',k,l,a.half===k)).join('');
   const s5=ch('comp','league','League only',a.comp==='league')+ch('comp','all','All competitions',a.comp==='all');
-  const opt=`<div class='ano'><span>Matches</span>${[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']].map(([k,l])=>ch('n',k,l,a.n===k)).join('')}<span>Venue</span>${[['all','All'],['home','Home'],['away','Away']].map(([k,l])=>ch('ven',k,l,a.ven===k)).join('')}</div>`;
+  const opt=`<div class='ano'><span>Matches</span>${[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']].map(([k,l])=>ch('n',k,l,a.n===k)).join('')}<span>Venue</span>${(a.mode==='fx'?[['all','All matches'],['split','Home side at home \u00b7 away side away']]:[['all','All'],['home','Home'],['away','Away']]).map(([k,l])=>ch('ven',k,l,a.ven===k||(a.mode==='fx'&&k==='all'&&a.ven!=='split')||(a.mode!=='fx'&&k==='all'&&a.ven==='split'))).join('')}</div>`;
+  const modes=`<div class='anmd'>${[['rank','Team ranking'],['fx','Next matches']].map(([k,l])=>`<button type='button' class='${a.mode===k?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
   const leagues=`<div class='chips anl'>${NAV.filter(([k])=>LIVE&&LIVE.D&&LIVE.D[k]).map(([k])=>`<button type='button' class='${a.lg===k?'on':''}' data-lg='${k}'>${ico(k,20)} ${k}</button>`).join('')}</div>`;
   const ready=mk.out?!!a.out:(a.ov!=null||a.un!=null);
   let res='';
   if(loading)res=`<div class='card note'>Loading match statistics\u2026</div>`;
   else if(needStats&&!has)res=`<div class='card ane'><b>Match statistics are being collected</b><p>Shots on target, corners, cards, halves and other competitions arrive with the next updates (this season\u2019s matches are added in batches). Until then you can analyse <b>goals, both teams to score and results</b> for the <b>full match</b> in <b>league</b> matches.</p></div>`;
   else if(!ready)res=`<div class='card note'>${mk.out?'Choose an outcome in step 2.':'Choose an Over line (step 2) or an Under line (step 3).'}</div>`;
+  else if(a.mode==='fx'&&a.fx){const [h,aw]=a.fx.split('|'),P=anPairOf(a,h,aw);
+    const side=(t,lab)=>`<div class='anfs'><div class='anft t' data-n='${t.n}'>${bdg(t.n,34)}<div><b>${t.n}</b><small>${lab}</small></div></div>
+      <div class='anfb'><b class='${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}</b><span>${t.cnt?`${t.hits}/${t.cnt} matches`:'no data'}${t.avg!=null?` \u00b7 avg ${t.avg.toFixed(1)}`:''}</span></div>
+      <div class='anfl'>${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='anfm'><i class='${x.r.hit?'y':'n'}'></i><span class='anfd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anfo'>${hm?'vs':'at'} ${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span><span class='anfs2'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='anfx'>${x.r.x!=null?x.r.x:x.r.r||''}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div></div>`;
+    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg}</small></div></div>
+    <div class='card anfx2'><div class='anfc'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>average of the two rates</small></div>
+    <div class='anfg'>${side(P.H,'Home')}${side(P.A,'Away')}</div>
+    <button type='button' class='anfo2' data-h='${h}' data-a='${aw}'>Open full match analysis \u203a</button></div>
+    <p class='note'>Newest match first. Green: it happened; red: it didn\u2019t. The number on the right is the value in that match (or the result).</p>`}
+  else if(a.mode==='fx'){const F=(MF[a.lg]||[]).filter(f=>!String(f[0]).includes('live')),all=anMatches();
+    const pill=(t)=>`<span class='anpl ${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}<small>${t.cnt?t.hits+'/'+t.cnt:''}</small></span>`;
+    res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 next matches \u00b7 tap a match to compare both teams</small></div></div>
+    <div class='card anfxl'>${F.map(f=>{const P=anPairOf(a,f[1],f[2]);return`<button type='button' class='anfr' data-fx='${f[1]}|${f[2]}'>
+      <span class='anfrd'>${f[0]}</span><span class='anfrt'>${bdg(f[1],20)}<span>${f[1]}</span></span>${pill(P.H)}
+      <span class='anfrc'><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>both</small></span>${pill(P.A)}<span class='anfrt r'><span>${f[2]}</span>${bdg(f[2],20)}</span></button>`}).join('')||`<p class='note' style='padding:14px'>No upcoming ${a.lg} matches in the data.</p>`}</div>
+    <p class='note'>The percentage next to each team is how often it happened in that team\u2019s matches; \u201cboth\u201d is the average of the two.</p>`}
   else{const R=anRank(a),tot=R.reduce((s,r)=>s+r.cnt,0),th=R.reduce((s,r)=>s+r.hits,0);
     const row=(r,i)=>`<div class='anr${r.cnt?'':' na'}'><span class='anrk'>${r.cnt?i+1:'\u2013'}</span><span class='anrt t' data-n='${r.n}'>${bdg(r.n,22)}<span>${r.n}</span></span>
       <span class='anrd'>${r.R.slice(0,10).map(x=>`<i class='${x.r.hit?'y':'n'}' title='${x.m.h} ${x.m.s[0]}-${x.m.s[1]} ${x.m.a}${x.r.x!=null?' \u00b7 '+x.r.x:''}${x.m.c!==a.lg?' \u00b7 '+x.m.c:''}'></i>`).join('')}</span>
@@ -894,7 +941,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     res=`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
     <div class='card anlst'><div class='anr hd'><span>#</span><span>Team</span><span>Latest, newest first</span><span>Hits</span><span>Rate</span><span></span></div>${R.map(row).join('')}</div>
     <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'?' at '+a.ven:''} that have this statistic. Green squares: it happened; red: it didn\u2019t. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
-  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick a market and see how often it happened for every team.</div></div></div>${leagues}
+  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick a market and see how often it happened for every team or in the next matches.</div></div></div>${leagues}${modes}
    <div class='card anst'>${step(1,'Market',s1,mk.hint||'')}${step(2,mk.out?'Outcome':'Over',s2)}${step(3,'Under',s3)}${step(4,'Half',s4)}${step(5,'Competitions',s5)}${opt}</div>${res}`;
   document.querySelectorAll('#av .anst button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.v;
     if(k==='mk'){a.mk=x;a.out=null;const L=anLines(x,a.side,a.half);if(!AMK[x].out&&!L.includes(a.ov)&&!L.includes(a.un)){a.ov=L[Math.min(2,L.length-1)];a.un=null}}
@@ -902,7 +949,10 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     else if(k==='out')a.out=x;else if(k==='n')a.n=+x;else a[k]=x;
     if((k==='side'||k==='half')&&!mk.out){const L=anLines(a.mk,a.side,a.half);if(a.ov!=null&&!L.includes(a.ov))a.ov=L[Math.min(2,L.length-1)];if(a.un!=null&&!L.includes(a.un))a.un=L[Math.min(2,L.length-1)]}
     navMark();renderAn()});
-  document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;navMark();renderAn()});
+  document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;a.fx=null;navMark();renderAn()});
+  document.querySelectorAll('#av .anmd button').forEach(b=>b.onclick=()=>{if(a.mode===b.dataset.m&&!a.fx)return;a.mode=b.dataset.m;a.fx=null;if(a.mode!=='fx'&&a.ven==='split')a.ven='all';navMark();renderAn()});
+  document.querySelectorAll('#av .anfr').forEach(b=>b.onclick=()=>{a.fx=b.dataset.fx;setV('analyzer');mx()});
+  document.querySelectorAll('#av .anfo2').forEach(b=>b.onclick=()=>{lg=a.lg;build();openCmp(b.dataset.h,b.dataset.a)});
   document.querySelectorAll('#av .t').forEach(e=>e.onclick=()=>{lg=a.lg;build();run();openTeam(e.dataset.n)});
   navMark()}
 const isVal=p=>p.odds!=null&&p.odds>=p.min;
