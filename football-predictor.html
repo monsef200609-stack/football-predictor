@@ -358,7 +358,12 @@ button:active:not(:disabled),.chips button:active,.anfr:active,.hc:active,.pc:ac
 .chips button:hover,.anmd button:not(.on):hover{color:#fff;border-color:#4a4658}}
 .dy b{white-space:nowrap;letter-spacing:-.2px}
 .hvs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
-@media(max-width:640px){.dy b{font-size:14px}.dy span{font-size:12.5px}}
+.dy{padding:7px 0 6px;gap:3px;border-radius:12px}
+.dy span{font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.dy b{font-size:13.5px;font-weight:600}
+.dy u{width:4px;height:4px;margin-top:1px}
+@media(min-width:641px){.dy span{font-size:11px}.dy b{font-size:14.5px}}
+@media(max-width:640px){.dy b{font-size:12.5px}.dy span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* last 5 matches */
 .l5w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
@@ -582,7 +587,7 @@ const ico=(k,s=32)=>{if(LL[k])return`<span class='lgo' style='width:${s}px;heigh
 const bdg=(n,s=22)=>{if(LOGO[n])return`<img src='${LOGO[n]}' width='${s}' height='${s}' alt='' style='object-fit:contain;flex:none'>`;let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const i=n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';return`<span class='bd' style='width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:hsl(${h} 55% 38%)'>${i}</span>`};
 /* ===== navigation history: Back button + phone/browser back ===== */
 let navD=0,navR=false,navCur=null;
-function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd,tvm,cvA,cvB,trs,trv,an:{...AN},d:navD}}
+function snap(){return{v,lg,lt,cur,H:$('H').value,A:$('A').value,mt,fl,dt,pfl,hd,hx:{...hx},tvm,cvA,cvB,trs,trv,an:{...AN},d:navD}}
 function navMark(){if(!navR)navCur=snap();updBar()}
 function setV(x,root){
   if(!navR&&navCur)history.replaceState({...navCur,y:window.scrollY},'');
@@ -590,7 +595,7 @@ function setV(x,root){
   if(!navR){if(root)navD=0;else navD++;navCur=snap();if(root)history.replaceState(navCur,'');else history.pushState(navCur,'')}
   updBar()}
 function navGo(s){navR=true;
-  try{navD=s.d||0;lg=s.lg;lt=s.lt;cur=s.cur;mt=s.mt;fl=s.fl;dt=s.dt;pfl=s.pfl;trs=s.trs||'lg';trv=!!s.trv;if(s.an)Object.assign(AN,s.an);hd=s.hd;tvm=s.tvm;cvA=s.cvA;cvB=s.cvB;
+  try{navD=s.d||0;lg=s.lg;lt=s.lt;cur=s.cur;mt=s.mt;fl=s.fl;dt=s.dt;pfl=s.pfl;trs=s.trs||'lg';trv=!!s.trv;if(s.hx)hx={...s.hx};if(s.an)Object.assign(AN,s.an);hd=s.hd;tvm=s.tvm;cvA=s.cvA;cvB=s.cvB;
     build();$('H').value=s.H;$('A').value=s.A;run();setV(s.v);mx();navCur={...s};delete navCur.y}
   finally{navR=false}
   window.scrollTo(0,s.y||0);updBar()}
@@ -634,7 +639,7 @@ function renderHome(soft){
   const ban=trBanner();if(soft&&$('hc'))$('hc').innerHTML=ban+cards+note;else $('hv').innerHTML=`<div class='hvs'>${strip}</div><div id='hc'>${ban}${cards}${note}</div>`;
   const tb=document.querySelector('#hv .trb');if(tb)tb.onclick=()=>{lg=NAV[0][0];lt='rec';trs='all';$('q').value='';build();run();setV('league');mx()};
   document.querySelectorAll('#hv .dy').forEach(b=>b.onclick=()=>goDay(+b.dataset.o));
-  document.querySelectorAll('#hv .lc').forEach(c=>c.onclick=()=>{hx[c.dataset.k]=!hx[c.dataset.k];renderHome()});
+  document.querySelectorAll('#hv .lc').forEach(c=>c.onclick=()=>{hx[c.dataset.k]=!hx[c.dataset.k];navMark();renderHome()});
   document.querySelectorAll('#hv .ol').forEach(b=>b.onclick=()=>{lg=b.dataset.k;lt='stand';mt='f';fl='all';dt='all';$('q').value='';build();run();setV('league');mx()});
   document.querySelectorAll('#hv .hm').forEach(r=>r.onclick=()=>{lg=r.dataset.k;build();openCmp(r.dataset.h,r.dataset.a)});
   document.querySelectorAll('#hv .t').forEach(s=>s.onclick=e=>{e.stopPropagation();lg=s.dataset.k;openTeam(s.dataset.n)});
@@ -643,7 +648,7 @@ function renderHome(soft){
 /* put the chosen day in the middle, lined up on whole days (so the snapping bar never shifts afterwards) */
 function centerDay(b,smooth){const st=document.querySelector('#hv .hvs');if(!b||!st)return;const it=[...st.querySelectorAll('.dy')],i=it.indexOf(b),iw=it[0].getBoundingClientRect().width||1,per=Math.max(1,Math.round(st.clientWidth/iw));
   const left=Math.max(0,Math.min(st.scrollWidth-st.clientWidth,(i-Math.floor(per/2))*iw));st.scrollTo({left,behavior:smooth?'smooth':'instant'})}
-function goDay(o){hd=o;let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
+function goDay(o){hd=o;navMark();let sel=null;document.querySelectorAll('#hv .dy').forEach(x=>{const on=+x.dataset.o===o;x.classList.toggle('on',on);if(on)sel=x});renderHome(true);const c=$('hc');if(c){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx')}}
 $('cal').onclick=()=>{hd=null;setV('home',true);mx()};
 /* ===== motion helpers: screen transition and numbers that count up ===== */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
