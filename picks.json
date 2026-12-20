@@ -344,6 +344,25 @@
    "st": "pending"
   },
   {
+   "k": "Serie A|2027-01-03|Inter|Sassuolo",
+   "id": 210222,
+   "lg": "Serie A",
+   "date": "2027-01-03",
+   "h": "Inter",
+   "a": "Sassuolo",
+   "key": "H",
+   "label": "Home win",
+   "rule": "Strong team against a weak team",
+   "tier": "Strong",
+   "c": 0.67,
+   "fair": 1.48,
+   "min": 1.53,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
    "k": "La Liga|2027-01-02|Espanyol|Barcelona",
    "id": 215691,
    "lg": "La Liga",
@@ -518,7 +537,7 @@
     2
    ],
    "pl": null,
-   "otries": 1
+   "otries": 2
   },
   {
    "k": "Premier League|2026-12-20|Brighton|Ipswich Town",
