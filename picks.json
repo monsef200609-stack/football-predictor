@@ -306,6 +306,44 @@
    "st": "pending"
   },
   {
+   "k": "La Liga|2027-01-03|Málaga|Elche",
+   "id": 215693,
+   "lg": "La Liga",
+   "date": "2027-01-03",
+   "h": "Málaga",
+   "a": "Elche",
+   "key": "DNBA",
+   "label": "Away draw no bet",
+   "rule": "Away team clearly better",
+   "tier": "Fair",
+   "c": 0.62,
+   "fair": 1.6,
+   "min": 1.65,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
+   "k": "La Liga|2027-01-03|Real Madrid|Getafe",
+   "id": 215696,
+   "lg": "La Liga",
+   "date": "2027-01-03",
+   "h": "Real Madrid",
+   "a": "Getafe",
+   "key": "HO1.5",
+   "label": "Real Madrid over 1.5 goals",
+   "rule": "Strong team against a weak team",
+   "tier": "Strong",
+   "c": 0.69,
+   "fair": 1.45,
+   "min": 1.5,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
    "k": "La Liga|2027-01-02|Espanyol|Barcelona",
    "id": 215691,
    "lg": "La Liga",
@@ -536,7 +574,12 @@
    "odds": 1.41,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    0,
+    2
+   ],
+   "pl": 0.41
   },
   {
    "k": "La Liga|2026-12-20|Rayo Vallecano|Málaga",
