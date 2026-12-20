@@ -580,7 +580,13 @@
    "odds": null,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    0,
+    3
+   ],
+   "pl": null,
+   "otries": 1
   },
   {
    "k": "La Liga|2026-12-20|Celta Vigo|Atlético Madrid",
