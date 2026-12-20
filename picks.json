@@ -97,6 +97,25 @@
    "st": "pending"
   },
   {
+   "k": "Bundesliga|2027-01-10|Werder Bremen|Union Berlin",
+   "id": 213800,
+   "lg": "Bundesliga",
+   "date": "2027-01-10",
+   "h": "Werder Bremen",
+   "a": "Union Berlin",
+   "key": "O2.5",
+   "label": "Over 2.5 goals",
+   "rule": "Both teams likely to score",
+   "tier": "Good",
+   "c": 0.66,
+   "fair": 1.52,
+   "min": 1.56,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
    "k": "Bundesliga|2027-01-09|Mönchengladbach|Bayern Munich",
    "id": 213796,
    "lg": "Bundesliga",
@@ -262,6 +281,25 @@
    "c": 0.63,
    "fair": 1.59,
    "min": 1.64,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
+   "k": "Serie A|2027-01-03|Como|Lecce",
+   "id": 210220,
+   "lg": "Serie A",
+   "date": "2027-01-03",
+   "h": "Como",
+   "a": "Lecce",
+   "key": "H",
+   "label": "Home win",
+   "rule": "Strong team against a weak team",
+   "tier": "Strong",
+   "c": 0.67,
+   "fair": 1.49,
+   "min": 1.53,
    "odds": null,
    "made": "2026-12-20",
    "upd": "2026-12-20",
@@ -455,7 +493,12 @@
    "odds": 1.29,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    4,
+    0
+   ],
+   "pl": 0.29
   },
   {
    "k": "La Liga|2026-12-20|Deportivo La Coruña|Real Madrid",
@@ -555,7 +598,12 @@
    "odds": 1.5,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    2,
+    1
+   ],
+   "pl": 0.5
   },
   {
    "k": "Premier League|2026-12-19|Liverpool|Tottenham",
