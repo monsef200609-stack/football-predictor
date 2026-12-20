@@ -78,6 +78,25 @@
    "st": "pending"
   },
   {
+   "k": "Bundesliga|2027-01-10|Hamburger SV|Bayer Leverkusen",
+   "id": 213798,
+   "lg": "Bundesliga",
+   "date": "2027-01-10",
+   "h": "Hamburger SV",
+   "a": "Bayer Leverkusen",
+   "key": "1UPA",
+   "label": "Away 1UP (leads at any time)",
+   "rule": "Strong team against a weak team",
+   "tier": "Good",
+   "c": 0.65,
+   "fair": 1.54,
+   "min": 1.59,
+   "odds": null,
+   "made": "2026-12-20",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
    "k": "Bundesliga|2027-01-09|Mönchengladbach|Bayern Munich",
    "id": 213796,
    "lg": "Bundesliga",
@@ -226,6 +245,25 @@
    "min": 1.47,
    "odds": null,
    "made": "2026-12-19",
+   "upd": "2026-12-20",
+   "st": "pending"
+  },
+  {
+   "k": "Serie A|2027-01-03|Udinese|Atalanta",
+   "id": 210226,
+   "lg": "Serie A",
+   "date": "2027-01-03",
+   "h": "Udinese",
+   "a": "Atalanta",
+   "key": "1UPA",
+   "label": "Away 1UP (leads at any time)",
+   "rule": "Away team clearly better",
+   "tier": "Good",
+   "c": 0.63,
+   "fair": 1.59,
+   "min": 1.64,
+   "odds": null,
+   "made": "2026-12-20",
    "upd": "2026-12-20",
    "st": "pending"
   },
@@ -452,7 +490,7 @@
    "c": 0.69,
    "fair": 1.44,
    "min": 1.48,
-   "odds": 1.44,
+   "odds": 1.41,
    "made": "2026-12-19",
    "upd": "2026-12-20",
    "st": "pending"
@@ -474,7 +512,12 @@
    "odds": 1.5,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    3,
+    2
+   ],
+   "pl": 0.5
   },
   {
    "k": "Bundesliga|2026-12-20|Union Berlin|Hoffenheim",
