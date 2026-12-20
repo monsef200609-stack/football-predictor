@@ -512,7 +512,13 @@
    "odds": null,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    3,
+    2
+   ],
+   "pl": null,
+   "otries": 1
   },
   {
    "k": "Premier League|2026-12-20|Brighton|Ipswich Town",
@@ -622,7 +628,12 @@
    "odds": 1.41,
    "made": "2026-12-19",
    "upd": "2026-12-20",
-   "st": "pending"
+   "st": "won",
+   "sc": [
+    1,
+    5
+   ],
+   "pl": 0.41
   },
   {
    "k": "Bundesliga|2026-12-20|SC Freiburg|VfB Stuttgart",
