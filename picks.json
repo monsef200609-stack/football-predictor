@@ -249,6 +249,25 @@
    "st": "pending"
   },
   {
+   "k": "La Liga|2027-01-04|Real Betis|Alavés",
+   "id": 215695,
+   "lg": "La Liga",
+   "date": "2027-01-04",
+   "h": "Real Betis",
+   "a": "Alavés",
+   "key": "DNBH",
+   "label": "Home draw no bet",
+   "rule": "Good home team against a mid-table team",
+   "tier": "Strong",
+   "c": 0.71,
+   "fair": 1.42,
+   "min": 1.46,
+   "odds": null,
+   "made": "2026-12-21",
+   "upd": "2026-12-21",
+   "st": "pending"
+  },
+  {
    "k": "Ligue 1|2027-01-03|Paris FC|Le Havre",
    "id": 210567,
    "lg": "Ligue 1",
