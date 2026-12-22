@@ -1031,20 +1031,24 @@ function ruleFor(k,hn,an,pH,pA,xh,xa,bt){const g=(n,v)=>{const s=vstats(k,n,v);r
   if(pH>=.45&&pH-pA>=.2)add('Good home team against a mid-table team',['DNBH','H']);
   if(!R.length)return null;const by={},keys=[];for(const r of R)for(const x of r.keys)if(!(x in by)){by[x]=r.n;keys.push(x)}
   return{n:R[0].n,keys,by}}
-function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;
-  const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[m.key];return!x||x>=mn}
+/* no pick until the match has bookmaker odds (real, or estimated from the real ones) at the minimum or better */
+function bkOk(k,hn,an,key,mn){const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[key];return!!x&&x>=mn}
+function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;return bkOk(k,hn,an,m.key,mn)}
 function analyse(k,hn,an){const ms=ENG.mix,base=lamb(k,hn,an);ENG.mix=0;const l0=lamb(k,hn,an);ENG.mix=1;const l1=lamb(k,hn,an);ENG.mix=ms;
   const sc=[base,l0,l1,[base[0]*.9,base[1]*.9],[base[0]*1.1,base[1]*1.1],[base[0]*1.08,base[1]*.92],[base[0]*.92,base[1]*1.08]];
   const all=sc.map(s=>mkts(cl(s[0],.2,4.8),cl(s[1],.2,4.8))),m0=all[0],pf=provFc(k,hn,an),strict=D[k].t[0].length<=4,cMin=strict?.58:PK.cMin;
   const dis=!!pf&&(Math.abs(m0[0].c-pf[0]/100)>.15||Math.abs(m0[1].c-pf[2]/100)>.15),mn=gneutral();
-  const cand=m0.map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),side=/^(H|A|X|DNB|1UP)/.test(m.key);const nb=m.key==='BTTS'?.55:mn[i].c,edge=m.c-nb,edgeMin=cmin-nb;return{...m,label:m.label.replace('Home team',hn).replace('Away team',an),cmin,nb,edge,edgeMin,ok:SB[m.key]?sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side):m.f>=fMinOf(m.key)&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side)}});
+  const cand=m0.map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),side=/^(H|A|X|DNB|1UP)/.test(m.key);const nb=m.key==='BTTS'?.55:mn[i].c,edge=m.c-nb,edgeMin=cmin-nb;return{...m,label:m.label.replace('Home team',hn).replace('Away team',an),cmin,nb,edge,edgeMin,ok:SB[m.key]?sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side):m.f>=fMinOf(m.key)&&bkOk(k,hn,an,m.key,fMinOf(m.key))&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side)}});
   const pick=cand.filter(m=>m.ok).sort((x,y)=>y.edgeMin-x.edgeMin||y.cmin-x.cmin)[0]||null;
-  const rule=ruleFor(k,hn,an,m0[0].c,m0[1].c,base[0],base[1],m0.find(x=>x.key==='BTTS').c);let pickR=null,pickB=null;if(rule&&!dis)for(const key of rule.keys){const m=cand.find(x=>x.key===key);if(m&&m.ok){if(SB[key]){if(!pickB)pickB=m}else if(!pickR)pickR=m}}
+  const rule=ruleFor(k,hn,an,m0[0].c,m0[1].c,base[0],base[1],m0.find(x=>x.key==='BTTS').c);let pickR=null;if(rule&&!dis)for(const key of rule.keys){const m=cand.find(x=>x.key===key);if(m&&m.ok&&!SB[key]){pickR=m;break}}
+  /* Big odds: every match is checked on its own (not tied to the normal pick); the safest two-part bet that passes wins */
+  const pickB=dis?null:cand.filter(m=>SB[m.key]&&m.ok).sort((p,q)=>q.c-p.c)[0]||null;
   const tp1=tprof(k,hn),tp2=tprof(k,an),xg=`Expected goals ${base[0].toFixed(1)} \u2013 ${base[1].toFixed(1)}.${tp1&&tp2?` ${hn}: ${tp1.tags.join(', ').toLowerCase()}. ${an}: ${tp2.tags.join(', ').toLowerCase()}.`:''}`;
   const nm=rule?rule.keys.filter(x=>!SB[x]).map(x=>(cand.find(c=>c.key===x)||{}).label).filter(Boolean).slice(0,2).join(' or '):'';
-  const why=pickR?`Rule: ${rule.by[pickR.key]}. ${xg} The model gives ${pc(pickR.c)}% against ${pc(pickR.nb)}% for an average match, and it stays at ${pc(pickR.cmin)}% or better in all 7 model checks.${pf?' It agrees with the provider forecast.':''}`:(dis?`${xg} Our model and the provider forecast disagree, so the match is not clear.`:rule?`${xg} Rule: ${rule.n}. It points to ${nm}, but nothing is priced at ${PK.fMin.toFixed(2)} or better with a stable edge, so no pick. The app never plays below 1.40 (1.30 for both teams to score, double chance and 1UP).`:`${xg} No clear situation (for example evenly matched teams), so no pick.`);
+  const noOdds=!(typeof oddsOf==='function'&&oddsOf(k,hn,an));
+  const why=noOdds&&!pickR?`No bookmaker odds for this match yet. FootEdge only picks once the odds are out, so it can check they reach the minimum (1.30 / 1.40, Big odds 1.70 / 2.00).`:pickR?`Rule: ${rule.by[pickR.key]}. ${xg} The model gives ${pc(pickR.c)}% against ${pc(pickR.nb)}% for an average match, and it stays at ${pc(pickR.cmin)}% or better in all 7 model checks.${pf?' It agrees with the provider forecast.':''}`:(dis?`${xg} Our model and the provider forecast disagree, so the match is not clear.`:rule?`${xg} Rule: ${rule.n}. It points to ${nm}, but nothing is priced at ${PK.fMin.toFixed(2)} or better with a stable edge, so no pick. The app never plays below 1.40 (1.30 for both teams to score, double chance and 1UP).`:`${xg} No clear situation (for example evenly matched teams), so no pick.`);
   return{lh:base[0],la:base[1],cand,pick:pickR,rule:pickR?rule.by[pickR.key]:(rule?rule.n:null),why,minOdds:pickR?Math.max(fMinOf(pickR.key),pickR.f*(1+PK.margin)):null,pf,dis,
-    bpick:pickB,brule:pickB?rule.by[pickB.key]:null,bmin:pickB?Math.max(sbMin(pickB.key),pickB.f*(1+PK.margin)):null}}
+    bpick:pickB,brule:pickB?(rule&&rule.by[pickB.key])||'Best two-part bet for this match':null,bmin:pickB?Math.max(sbMin(pickB.key),pickB.f*(1+PK.margin)):null}}
 function vstats(k,n,v){const r=D[k].t.find(t=>t[0]===n),sp=(HA[k]||{})[n];if(!r)return{na:true};let q;
   if(v==='all')q=[r[1],r[2],r[3],r[4]===undefined?null:r[4],r[5]===undefined?null:r[5]];else if(sp)q=v==='home'?sp.h:sp.a;else return{na:true};
   const g=q[0]+q[1]+q[2];return{g,W:q[0],D:q[1],L:q[2],wr:q[0]/g,dr:q[1]/g,lr:q[2]/g,ppg:(3*q[0]+q[1])/g,gf:q[3]==null?null:q[3]/g,ga:q[4]==null?null:q[4]/g}}
