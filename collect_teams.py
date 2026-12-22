@@ -8,6 +8,8 @@ For every team in the top 5 leagues it stores, once a day:
   - each player's season stats (all competitions): games, minutes,
     goals, assists, rating, xG, xA, shots, cards, saves
   - the formation and starting XI of the team's last match
+and, for every league and European cup, the top scorers, assists,
+yellow cards and red cards (about 4 requests per competition a day).
 
 Results go to teams.json, which the site loads when someone opens a team.
 Team ids and last matches come from stats.json (written by
@@ -132,6 +134,27 @@ def parse_lineup(data, tid, tname, canon):
     return None
 
 
+TOPS = ("scorers", "assists", "yellowcards", "redcards")
+
+
+def parse_leaders(data, canon):
+    """Leaderboard rows as [player id, name, position, team, value, matches]."""
+    rows = (data or {}).get("leaders") if isinstance(data, dict) else data
+    out = []
+    for r in rows or []:
+        if not isinstance(r, dict) or not r.get("player_name"):
+            continue
+        v = r.get("value")
+        try:
+            v = float(v)
+            v = int(v) if v.is_integer() else round(v, 2)
+        except (TypeError, ValueError):
+            v = 0
+        out.append([r.get("player_id"), r["player_name"], r.get("position") or "",
+                    canon(ud.team_name(r.get("team_name")) or ""), v, num(r.get("matches"))])
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--max-requests", type=int, default=220, help="most API requests in one run")
@@ -180,6 +203,24 @@ def main():
     todo.sort(key=lambda n: (T.get(n, {}).get("at") == today and T.get(n, {}).get("lm") == (last.get(n) or {}).get("id"),
                              T.get(n, {}).get("at", "")))
     try:
+        # 1. league leaderboards, once a day (small, so they come first)
+        top = store.setdefault("top", {})
+        for lg, lid in {**ud.LEAGUES, **ud.CUPS}.items():
+            if (top.get(lg) or {}).get("at") == today:
+                continue
+            rec = {"at": today, "s": {}}
+            for k in TOPS:
+                try:
+                    r = api.get(f"/leagues/{lid}/top/{k}/", limit=20)
+                    probe.setdefault("top_" + k, trim(r))
+                    rec["s"][k] = parse_leaders(r, canon)
+                except Budget:
+                    raise
+                except Exception as e:
+                    errors.append(f"{lg} top {k}: {e}")
+            if any(rec["s"].values()):
+                top[lg] = rec
+        # 2. team details
         for name in todo:
             old = T.get(name, {})
             lm = last.get(name)
@@ -229,6 +270,7 @@ def main():
           f"requests: {api.run_used} this run, {store['used']} today")
     print("With squad:", sum(1 for t in T.values() if t.get("sq")), "· with player stats:",
           sum(1 for t in T.values() if t.get("ps")), "· with lineup:", sum(1 for t in T.values() if t.get("lu")))
+    print("Leaderboards:", ", ".join(f"{lg} {sum(len(v) for v in t['s'].values())}" for lg, t in store.get("top", {}).items()) or "none")
     for e in errors[:10]:
         print("  error:", e)
 
