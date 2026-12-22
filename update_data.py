@@ -234,7 +234,16 @@ def parse_odds(rows):
 # 1) fit the bookmakers' expected goals for each team to their 1X2 and over/under 2.5 prices,
 # 2) the chance of each bet from those expected goals (Poisson),
 # 3) the same margin the bookmakers take on that match's 1X2.
-EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5", "DNBH", "DNBA")
+# two-part single markets bookmakers sell (result & BTTS, result & goals, BTTS & goals): score test per key
+SB_TESTS = {
+    "H&BTTS": lambda i, j: i > j and j > 0, "A&BTTS": lambda i, j: j > i and i > 0,
+    "1X&BTTS": lambda i, j: i >= j and i > 0 and j > 0, "X2&BTTS": lambda i, j: j >= i and i > 0 and j > 0,
+    "12&BTTS": lambda i, j: i != j and i > 0 and j > 0,
+    "H&O1.5": lambda i, j: i > j and i + j >= 2, "H&O2.5": lambda i, j: i > j and i + j >= 3, "H&U3.5": lambda i, j: i > j and i + j <= 3,
+    "A&O1.5": lambda i, j: j > i and i + j >= 2, "A&O2.5": lambda i, j: j > i and i + j >= 3, "A&U3.5": lambda i, j: j > i and i + j <= 3,
+    "BTTS&O2.5": lambda i, j: i > 0 and j > 0 and i + j >= 3, "BTTS&U3.5": lambda i, j: i > 0 and j > 0 and i + j <= 3,
+}
+EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5", "DNBH", "DNBA") + tuple(SB_TESTS)
 
 
 def _pois_row(lam, n=11):
@@ -313,6 +322,8 @@ def estimate_odds(od):
     probs = {"1UPH": _one_up(lh, la), "1UPA": _one_up(la, lh),
              "HO1.5": hge(ph, 2), "AO1.5": hge(pa, 2), "HU1.5": 1 - hge(ph, 2), "AU1.5": 1 - hge(pa, 2),
              "HO2.5": hge(ph, 3), "AO2.5": hge(pa, 3)}
+    for k, t in SB_TESTS.items():
+        probs[k] = sum(a * b for i, a in enumerate(ph) for j, b in enumerate(pa) if t(i, j))
     est = []
     # draw no bet straight from the real 1X2: a win bet plus enough on the draw to get the stake back
     for k, w in (("DNBH", "H"), ("DNBA", "A")):

@@ -93,6 +93,10 @@ function settle(key, hs, as) {
     case '1UPH': return d > 0 ? 'won' : hs === 0 ? 'lost' : null;
     case '1UPA': return d < 0 ? 'won' : as === 0 ? 'lost' : null;
   }
+  if (key.includes('&')) { const r = key.split('&').map(k => settle(k, hs, as)); return yes(r.every(x => x === 'won')); }
+  if (key === '1X') return yes(d >= 0);
+  if (key === 'X2') return yes(d <= 0);
+  if (key === '12') return yes(d !== 0);
   if ((m = /^([OU])(\d+\.5)$/.exec(key))) return yes(m[1] === 'O' ? t > +m[2] : t < +m[2]);
   if ((m = /^([HA])([OU])(\d+\.5)$/.exec(key))) { const g = m[1] === 'H' ? hs : as; return yes(m[2] === 'O' ? g > +m[3] : g < +m[3]); }
   if ((m = /^([HA])([+-]\d+(?:\.5)?)$/.exec(key))) { const x = (m[1] === 'H' ? d : -d) + +m[2]; return ah(x); }
@@ -149,7 +153,16 @@ function oddsKey(r) {
 /* estimated prices for bets the API has no market for (1UP, one team's goals): the same method as
    update_data.py's estimate_odds. Fit the bookmakers' expected goals to their 1X2 and over/under 2.5
    prices, work out each bet's chance from them, and add the margin of that match's 1X2. */
-const EST_KEYS = ['1UPH', '1UPA', 'HO1.5', 'AO1.5', 'HU1.5', 'AU1.5', 'HO2.5', 'AO2.5', 'DNBH', 'DNBA'];
+// two-part single markets bookmakers sell (result & BTTS, result & goals, BTTS & goals): score test per key
+const SB_TESTS = {
+  'H&BTTS': (i, j) => i > j && j > 0, 'A&BTTS': (i, j) => j > i && i > 0,
+  '1X&BTTS': (i, j) => i >= j && i > 0 && j > 0, 'X2&BTTS': (i, j) => j >= i && i > 0 && j > 0,
+  '12&BTTS': (i, j) => i !== j && i > 0 && j > 0,
+  'H&O1.5': (i, j) => i > j && i + j >= 2, 'H&O2.5': (i, j) => i > j && i + j >= 3, 'H&U3.5': (i, j) => i > j && i + j <= 3,
+  'A&O1.5': (i, j) => j > i && i + j >= 2, 'A&O2.5': (i, j) => j > i && i + j >= 3, 'A&U3.5': (i, j) => j > i && i + j <= 3,
+  'BTTS&O2.5': (i, j) => i > 0 && j > 0 && i + j >= 3, 'BTTS&U3.5': (i, j) => i > 0 && j > 0 && i + j <= 3,
+};
+const EST_KEYS = ['1UPH', '1UPA', 'HO1.5', 'AO1.5', 'HU1.5', 'AU1.5', 'HO2.5', 'AO2.5', 'DNBH', 'DNBA', ...Object.keys(SB_TESTS)];
 function poisRow(l, n = 11) { const r = []; let t = Math.exp(-l); for (let k = 0; k < n; k++) { r.push(t); t *= l / (k + 1); } return r; }
 function matchProbs(lh, la) {
   const ph = poisRow(lh), pa = poisRow(la); let H = 0, X = 0, O = 0;
@@ -184,6 +197,7 @@ function estimateOdds(od) {
   const [lh, la] = fitGoals(1 / od.H / ov, 1 / od.X / ov, 1 / od.A / ov, pO), ph = poisRow(lh), pa = poisRow(la);
   const ge = (r, x) => r.slice(x).reduce((s, v) => s + v, 0);
   const pr = { '1UPH': oneUp(lh, la), '1UPA': oneUp(la, lh), 'HO1.5': ge(ph, 2), 'AO1.5': ge(pa, 2), 'HU1.5': 1 - ge(ph, 2), 'AU1.5': 1 - ge(pa, 2), 'HO2.5': ge(ph, 3), 'AO2.5': ge(pa, 3) };
+  for (const [k, t] of Object.entries(SB_TESTS)) { let s = 0; ph.forEach((a, i) => pa.forEach((b, j) => { if (t(i, j)) s += a * b; })); pr[k] = s; }
   const est = [];
   // draw no bet straight from the real 1X2: a win bet plus enough on the draw to get the stake back
   for (const [k, w] of [['DNBH', 'H'], ['DNBA', 'A']]) if (!od[k]) { od[k] = Math.max(1.01, r2(od[w] * (od.X - 1) / od.X)); est.push(k); }
