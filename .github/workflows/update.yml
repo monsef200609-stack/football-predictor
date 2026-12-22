@@ -38,6 +38,11 @@ jobs:
         continue-on-error: true
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+      - name: Collect team details (squads, player stats, lineups)
+        run: python collect_teams.py
+        continue-on-error: true
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
       - name: Save debug files
         if: always()
         uses: actions/upload-artifact@v4
@@ -54,6 +59,8 @@ jobs:
           git add h2h_probe.json 2>/dev/null || true
           git add stats.json
           git add stats_probe.json 2>/dev/null || true
+          git add teams.json 2>/dev/null || true
+          git add teams_probe.json 2>/dev/null || true
           git commit -m "Hourly data update" || exit 0
           git pull --rebase origin main
           git push
