@@ -915,7 +915,7 @@ if(LIVE){for(const k in LIVE.D){D[k].t=LIVE.D[k];if(!(LIVE.HA&&LIVE.HA[k]))delet
 const OD=(LIVE&&LIVE.OD)||{};
 const oddsOf=(k,h,a)=>(OD[k]||{})[h+'|'+a]||null;
 const bkN=o=>o&&o.n?` (average of ${o.n} bookmakers)`:'';
-/* estimated price: the API has no market for this bet (1UP, one team's goals), so it is worked out from the match's real 1X2 and goals odds */
+/* estimated price: the API has no market for this bet (1UP, one team's goals, draw no bet), so it is worked out from the match's real 1X2 and goals odds */
 const isEst=(o,key)=>!!(o&&o.est&&o.est.includes(key));
 const ESTT='Estimated: no bookmaker market for this bet in our data, so the price is worked out from the real home/draw/away and goals odds of this match';
 const estM=`<em class='est' title='${ESTT}'>est.</em>`;

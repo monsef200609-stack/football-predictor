@@ -219,7 +219,7 @@ def parse_odds(rows):
 # 1) fit the bookmakers' expected goals for each team to their 1X2 and over/under 2.5 prices,
 # 2) the chance of each bet from those expected goals (Poisson),
 # 3) the same margin the bookmakers take on that match's 1X2.
-EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5")
+EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5", "DNBH", "DNBA")
 
 
 def _pois_row(lam, n=11):
@@ -299,8 +299,13 @@ def estimate_odds(od):
              "HO1.5": hge(ph, 2), "AO1.5": hge(pa, 2), "HU1.5": 1 - hge(ph, 2), "AU1.5": 1 - hge(pa, 2),
              "HO2.5": hge(ph, 3), "AO2.5": hge(pa, 3)}
     est = []
+    # draw no bet straight from the real 1X2: a win bet plus enough on the draw to get the stake back
+    for k, w in (("DNBH", "H"), ("DNBA", "A")):
+        if not od.get(k):
+            od[k] = max(1.01, round(od[w] * (od["X"] - 1) / od["X"], 2))
+            est.append(k)
     for k in EST_KEYS:
-        if od.get(k) or probs[k] <= 0:
+        if k in est or od.get(k) or k not in probs or probs[k] <= 0:
             continue
         od[k] = max(1.01, round(1 / (probs[k] * ov), 2))
         est.append(k)
