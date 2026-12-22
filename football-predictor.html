@@ -494,6 +494,12 @@ h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
 @media(hover:hover){.lco:hover .ln{color:#e8b84a}}
 .lco:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:640px){.lco{gap:7px}}
+.srl{display:flex;flex-direction:column;gap:6px;margin:4px 0 14px}
+.srh{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut,#9a97a5);margin:2px 4px 4px}
+.sri{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;color:var(--fg);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.sri:hover,.sri:focus-visible{border-color:rgba(232,184,74,.6);background:rgba(232,184,74,.06)}
+.sri .srn{flex:1;font-weight:600;font-size:15px}
+.sri .srlg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut,#9a97a5);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -704,7 +710,13 @@ function renderHome(soft){
     const rows=ms.map(m=>`<div class='hm${!m.sc&&fxLine(k,m.h,m.a)?' pk':''}' data-k='${k}' data-h='${m.h}' data-a='${m.a}'><span class='hh t' data-k='${k}' data-n='${m.h}'>${m.h}${bdg(m.h,20)}</span><b>${m.sc?m.sc[0]+' - '+m.sc[1]:'vs'}</b><span class='t' data-k='${k}' data-n='${m.a}'>${bdg(m.a,20)}${m.a}</span>${m.fp?`<small>Provider forecast ${m.fp[0]}% · ${m.fp[1]}% · ${m.fp[2]}%</small>`:m.live?'<small>Live</small>':''}${m.sc?(m.live?'':pkLine(k,m.r)):oddsRow(k,m.h,m.a)+fxLine(k,m.h,m.a)}</div>`).join('');
     return`<div class='lc${op?' open':''}' data-k='${k}'><span class='lco' data-k='${k}' role='link' tabindex='0' title='Open ${k}'>${ico(k,42)}<b class='ln'>${k}</b></span>${flag(k)}<span class='lcn'>${FL[k][0]}</span><span class='cnt'>${ms.length}</span>${chev}</div>`+(op?`<div class='lb'>${rows||"<div class='note' style='padding:12px'>No matches on this day.</div>"}</div>`:'')}).join('');
   const note=`<p class='hvn'>Tap a league to see its matches, a match to compare the teams, or a team for its stats.<br>Standings and goals as of ${(typeof LIVE!=='undefined'&&LIVE&&LIVE.updated)||'18 Dec 2026'} · Poisson model · probabilities, not guarantees.</p>`;
-  const ban=trBanner();if(soft&&$('hc'))$('hc').innerHTML=ban+cards+note;else $('hv').innerHTML=`<div class='hvs'>${strip}</div><div id='hc'>${ban}${cards}${note}</div>`;
+  // typing in the search box: list matching teams from every league (any day), each opens its stats
+  let body=cards;if(q){const seen=new Set(),hits=[];
+    for(const [k] of NAV)for(const t of (D[k]&&D[k].t)||[]){const n=t[0];if(seen.has(n)||!n.toLowerCase().includes(q))continue;seen.add(n);hits.push({n,k,st:n.toLowerCase().startsWith(q)})}
+    hits.sort((x,y)=>(y.st-x.st)||x.n.localeCompare(y.n));
+    body=`<div class='srl'><div class='srh'>${hits.length?`${hits.length} team${hits.length>1?'s':''} found`:'No team found'}</div>${hits.map(h=>`<button class='sri' data-k='${h.k}' data-n='${h.n}'>${bdg(h.n,30)}<span class='srn'>${h.n}</span><span class='srlg'>${ico(h.k,18)}${h.k}</span></button>`).join('')}</div>`}
+  const ban=q?'':trBanner();if(soft&&$('hc'))$('hc').innerHTML=ban+body+(q?'':note);else $('hv').innerHTML=`<div class='hvs'>${strip}</div><div id='hc'>${ban}${body}${q?'':note}</div>`;
+  document.querySelectorAll('#hv .sri').forEach(b=>b.onclick=()=>{lg=b.dataset.k;build();$('q').value='';openTeam(b.dataset.n)});
   const tb=document.querySelector('#hv .trb');if(tb)tb.onclick=()=>{lg=NAV[0][0];lt='rec';trs='all';$('q').value='';build();run();setV('league');mx()};
   document.querySelectorAll('#hv .dy').forEach(b=>b.onclick=()=>goDay(+b.dataset.o));
   document.querySelectorAll('#hv .lc').forEach(c=>c.onclick=()=>{hx[c.dataset.k]=!hx[c.dataset.k];navMark();renderHome()});
