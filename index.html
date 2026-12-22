@@ -558,6 +558,9 @@ h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
 .pickbox.big{margin-top:10px;border-color:#7a2a26;background:linear-gradient(160deg,#2a1514,#17151b)}
 .pickbox.big.fin{padding:6px 12px}
 .trk{margin:0 0 10px}
+.fxp.fxb b,.mr .fxp.fxb b,.hm .fxp.fxb b{color:#ff7b72}
+.pc .pc3.big{background:rgba(229,83,75,.10);margin-top:8px}
+.pc3.big .lab{color:#ff7b72}.pc3.big .lab i{font-style:normal;font-size:11px;font-weight:700;border:1px solid rgba(229,83,75,.5);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -1057,8 +1060,8 @@ function mxPred(){const q=($('q').value||'').toLowerCase(),F=(MF[lg]||[]).map(f=
   const nk=F.filter(x=>x.a.pick).length,dates=[...new Set(F.map(x=>x.f[0]))];if(dt!=='all'&&!dates.includes(dt))dt='all';
   const list=F.filter(x=>(dt==='all'||x.f[0]===dt)&&(!q||(x.f[1]+' '+x.f[2]).toLowerCase().includes(q))&&(pfl==='all'||(pfl==='pick'?x.a.pick:!x.a.pick)));
   const card=(k,n,l)=>`<div class='hc${pfl===k?' on':''}' data-k='${k}'><b>${n}</b><span>${l}</span></div>`;
-  const rows=list.map(({f,a})=>{const p=a.pick,t=p?tierOf(p):null;
-    return`<div class='pc${pkOf(a)}' data-h='${f[1]}' data-a='${f[2]}'><div class='pc1'><span>${f[0]}</span>${t?`<span class='trtg'>${a.locked?LKB:''}<span class='tier ${t[1]}'>${t[0]}</span></span>`:`<span class='tier t-n'>No pick</span>`}</div><div class='pc2'><span class='t' data-n='${f[1]}'>${f[1]}${bdg(f[1],18)}</span><b>vs</b><span class='t' data-n='${f[2]}'>${bdg(f[2],18)}${f[2]}</span></div>${oddsRow(lg,f[1],f[2])}${p?`<div class='pc3'><span class='lab'>${p.label}</span><span>${a.rule}</span><span>Chance ${pc(p.c)}%</span>${vchip(lg,f[1],f[2],p,a.minOdds)}</div>`:`<div class='pc3 np'>${a.why}</div>`}</div>`}).join('');
+  const rows=list.map(({f,a})=>{const p=a.pick,t=p?tierOf(p):null,bp=a.bpick;
+    return`<div class='pc${pkOf(a)}' data-h='${f[1]}' data-a='${f[2]}'><div class='pc1'><span>${f[0]}</span>${t?`<span class='trtg'>${a.locked?LKB:''}<span class='tier ${t[1]}'>${t[0]}</span></span>`:bp?`<span class='trtg'>${a.blocked?LKB:''}<span class='tier t-b'>Big odds</span></span>`:`<span class='tier t-n'>No pick</span>`}</div><div class='pc2'><span class='t' data-n='${f[1]}'>${f[1]}${bdg(f[1],18)}</span><b>vs</b><span class='t' data-n='${f[2]}'>${bdg(f[2],18)}${f[2]}</span></div>${oddsRow(lg,f[1],f[2])}${p?`<div class='pc3'><span class='lab'>${p.label}</span><span>${a.rule}</span><span>Chance ${pc(p.c)}%</span>${vchip(lg,f[1],f[2],p,a.minOdds)}</div>`:bp?'':`<div class='pc3 np'>${a.why}</div>`}${bp?`<div class='pc3 big'><span class='lab'><i>Big odds</i> ${bp.label}</span><span>Chance ${pc(bp.c)}%</span>${vchip(lg,f[1],f[2],bp,a.bmin)}</div>`:''}</div>`}).join('');
   $('pp').innerHTML=`${trMini(lg)}<div class='hcs'>${card('pick',nk,'Picks')}${card('none',F.length-nk,'No pick')}${card('all',F.length,'All matches')}</div><div class='chips'><button class='${dt==='all'?'on':''}' data-d='all'>All</button>${dates.map(d=>`<button class='${dt===d?'on':''}' data-d='${d}'>${d}</button>`).join('')}</div>${rows||`<div class='note' style='padding:14px'>${F.length?'No matches in this filter.':'No upcoming fixtures loaded for this competition.'}</div>`}<p class='note'>Odds are bookmaker prices (the average across bookmakers); est. marks an estimated price for bets with no bookmaker market in our data. A match gets no pick when nothing is clear enough. Once a pick is published it is locked until the match is over, and it goes into the track record.</p>`;
   document.querySelectorAll('#pp .hc').forEach(c=>c.onclick=()=>{pfl=c.dataset.k;mx()});
   const tm=document.querySelector('#pp .trm');if(tm)tm.onclick=()=>{lt='rec';trs='lg';mx()};
@@ -1141,9 +1144,10 @@ function trSum(list){let w=0,l=0,vd=0,pd=0,pl=0,st=0;
 const pkOf=an=>an.pick&&an.bpick?' pk pk2':an.pick?' pk':an.bpick?' pkb':'';
 const PKC=new Map();function pkCls(k,h,a){const ck=k+'|'+h+'|'+a;if(!PKC.has(ck))PKC.set(ck,!D[k]||!D[k].t.some(t=>t[0]===h)||!D[k].t.some(t=>t[0]===a)?'':pkOf(analyseL(k,h,a)));return PKC.get(ck)}
 const FXC=new Map();function fxLine(k,h,a){const ck=k+'|'+h+'|'+a;if(!FXC.has(ck))FXC.set(ck,fxLine0(k,h,a));return FXC.get(ck)}
-function fxLine0(k,h,a){if(!D[k]||!D[k].t.some(t=>t[0]===h)||!D[k].t.some(t=>t[0]===a))return'';const an=analyseL(k,h,a),p=an.pick;if(!p)return'';
-  const o=oddsOf(k,h,a),x=(o||{})[p.key];
-  return`<small class='fxp' data-pk='1'><span>Our pick <b>${p.label}</b></span>${x?vchip(k,h,a,p,an.minOdds):`<span class='vb na'>No odds yet</span>`}</small>`}
+function fxLine0(k,h,a){if(!D[k]||!D[k].t.some(t=>t[0]===h)||!D[k].t.some(t=>t[0]===a))return'';const an=analyseL(k,h,a),p=an.pick,b=an.bpick;if(!p&&!b)return'';
+  const o=oddsOf(k,h,a),x=p&&(o||{})[p.key];
+  return(p?`<small class='fxp' data-pk='1'><span>Our pick <b>${p.label}</b></span>${x?vchip(k,h,a,p,an.minOdds):`<span class='vb na'>No odds yet</span>`}</small>`:'')+
+    (b?`<small class='fxp fxb' data-pk='1'><span>Big odds <b>${b.label}</b></span>${vchip(k,h,a,b,an.bmin)}</small>`:'')}
 function pkLine(k,m){const p=trFind(k,m);if(!p)return'';
   return`<small class='pkl ${p.st}'>${rk(p.st,' s')}<span>Our pick <b>${pkName(p)}</b>${p.odds?` @ ${p.odds.toFixed(2)}`:''} · <em>${STL[p.st]}</em></span></small>`}
 function trBanner(){const s=trSum(TR);if(!s.n)return'';

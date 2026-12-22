@@ -393,8 +393,8 @@ def build_league(api, name, lid, today, cup=False):
     played = sorted((e for e in uniq if e["played"] and not e["live"]), key=lambda e: e["d"], reverse=True)
     results = sorted((e for e in uniq if e["played"]), key=lambda e: e["d"], reverse=True)[:10]
     fixtures = sorted((e for e in uniq if not e["played"] and e["d"] >= today), key=lambda e: e["d"])[:10]
-    # bookmakers price cup matches only shortly before; don't spend requests on far-away ones
-    odds, odds_info = fetch_odds(api, name, [e for e in fixtures if not cup or e["d"] <= today + timedelta(days=14)])
+    # ask every hour for every upcoming match (cups too), so odds reach the site as soon as they exist
+    odds, odds_info = fetch_odds(api, name, fixtures)
     return (
         standings,
         [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"]), e["id"]] for e in results],
