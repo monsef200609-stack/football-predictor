@@ -509,10 +509,11 @@
    "c": 0.61,
    "fair": 1.63,
    "min": 1.68,
-   "odds": null,
+   "odds": 1.33,
    "made": "2026-12-19",
    "upd": "2026-12-22",
-   "st": "pending"
+   "st": "pending",
+   "oddsSrc": "est"
   },
   {
    "k": "Premier League|2026-12-26|Fulham|Brighton",
@@ -566,7 +567,7 @@
    "c": 0.71,
    "fair": 1.41,
    "min": 1.45,
-   "odds": null,
+   "odds": 1.36,
    "made": "2026-12-19",
    "upd": "2026-12-20",
    "st": "won",
@@ -574,8 +575,8 @@
     3,
     2
    ],
-   "pl": null,
-   "otries": 3
+   "pl": 0.36,
+   "oddsSrc": "est-closing"
   },
   {
    "k": "Premier League|2026-12-20|Brighton|Ipswich Town",
@@ -615,7 +616,7 @@
    "c": 0.64,
    "fair": 1.55,
    "min": 1.6,
-   "odds": null,
+   "odds": 1.09,
    "made": "2026-12-19",
    "upd": "2026-12-20",
    "st": "won",
@@ -623,8 +624,8 @@
     0,
     3
    ],
-   "pl": null,
-   "otries": 3
+   "pl": 0.09,
+   "oddsSrc": "est-closing"
   },
   {
    "k": "La Liga|2026-12-20|Celta Vigo|Atlético Madrid",
