@@ -1187,8 +1187,9 @@ function h2hBox(k,A,B){const h=h2hOf(k,A,B);
 function ueStats(k,n){const M=anMatches().filter(m=>m.c===k&&(m.h===n||m.a===n)),x={n:M.length};if(!M.length)return x;
   let w=0,d=0,gf=0,ga=0,bt=0,o25=0,cs=0,fh=0,fhn=0;for(const m of M){const H=m.h===n,f=H?m.s[0]:m.s[1],a=H?m.s[1]:m.s[0];f>a?w++:f===a&&d++;gf+=f;ga+=a;if(f&&a)bt++;if(f+a>2)o25++;if(!a)cs++;if(m.ht){fh+=m.ht[0]+m.ht[1];fhn++}}
   Object.assign(x,{w,d,l:M.length-w-d,gf:gf/M.length,ga:ga/M.length,bt:bt/M.length,o25:o25/M.length,cs:cs/M.length,fh:fhn?fh/fhn:null});
-  const S=M.filter(m=>m.f),sum=(f)=>S.reduce((t,m)=>t+f(m,m.h===n),0)/S.length;x.sn=S.length;
-  if(S.length){x.cf=sum((m,H)=>m.f.cor[H?0:1]);x.ca=sum((m,H)=>m.f.cor[H?1:0]);x.sf=sum((m,H)=>m.f.sot[H?0:1]);x.sa=sum((m,H)=>m.f.sot[H?1:0]);x.cd=sum((m,H)=>m.f.yc[H?0:1]+(m.f.rc?m.f.rc[H?0:1]:0))}
+  /* some early qualifying matches only have cards: average each number over the matches that have it */
+  const avg=(k,f)=>{const S=M.filter(m=>m.f&&m.f[k]);return S.length?S.reduce((t,m)=>t+f(m.f,m.h===n),0)/S.length:null};x.sn=M.filter(m=>m.f).length;
+  if(x.sn){x.cf=avg('cor',(f,H)=>f.cor[H?0:1]);x.ca=avg('cor',(f,H)=>f.cor[H?1:0]);x.sf=avg('sot',(f,H)=>f.sot[H?0:1]);x.sa=avg('sot',(f,H)=>f.sot[H?1:0]);x.cd=avg('yc',(f,H)=>f.yc[H?0:1]+(f.rc?f.rc[H?0:1]:0))}
   return x}
 function ueStatsBox(k,A,B){const a=ueStats(k,A),b=ueStats(k,B);
   if(!a.n&&!b.n)return`<div class='card note'>No ${k} matches loaded for these teams yet.</div>`;
