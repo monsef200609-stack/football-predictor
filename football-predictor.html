@@ -1057,8 +1057,8 @@ function vstats(k,n,v){const r=D[k].t.find(t=>t[0]===n),sp=(HA[k]||{})[n];if(!r)
   const g=q[0]+q[1]+q[2];return{g,W:q[0],D:q[1],L:q[2],wr:q[0]/g,dr:q[1]/g,lr:q[2]/g,ppg:(3*q[0]+q[1])/g,gf:q[3]==null?null:q[3]/g,ga:q[4]==null?null:q[4]/g}}
 const tierOf=p=>p.cmin>=.62?['Strong','t-s']:p.cmin>=.57?['Good','t-g']:['Fair','t-f'];
 function mxPred(){const q=($('q').value||'').toLowerCase(),F=(MF[lg]||[]).map(f=>({f,a:analyseL(lg,f[1],f[2])}));
-  const nk=F.filter(x=>x.a.pick).length,dates=[...new Set(F.map(x=>x.f[0]))];if(dt!=='all'&&!dates.includes(dt))dt='all';
-  const list=F.filter(x=>(dt==='all'||x.f[0]===dt)&&(!q||(x.f[1]+' '+x.f[2]).toLowerCase().includes(q))&&(pfl==='all'||(pfl==='pick'?x.a.pick:!x.a.pick)));
+  const hasP=a=>!!(a.pick||a.bpick),nk=F.filter(x=>hasP(x.a)).length,dates=[...new Set(F.map(x=>x.f[0]))];if(dt!=='all'&&!dates.includes(dt))dt='all';
+  const list=F.filter(x=>(dt==='all'||x.f[0]===dt)&&(!q||(x.f[1]+' '+x.f[2]).toLowerCase().includes(q))&&(pfl==='all'||(pfl==='pick'?hasP(x.a):!hasP(x.a))));
   const card=(k,n,l)=>`<div class='hc${pfl===k?' on':''}' data-k='${k}'><b>${n}</b><span>${l}</span></div>`;
   const rows=list.map(({f,a})=>{const p=a.pick,t=p?tierOf(p):null,bp=a.bpick;
     return`<div class='pc${pkOf(a)}' data-h='${f[1]}' data-a='${f[2]}'><div class='pc1'><span>${f[0]}</span>${t?`<span class='trtg'>${a.locked?LKB:''}<span class='tier ${t[1]}'>${t[0]}</span></span>`:bp?`<span class='trtg'>${a.blocked?LKB:''}<span class='tier t-b'>Big odds</span></span>`:`<span class='tier t-n'>No pick</span>`}</div><div class='pc2'><span class='t' data-n='${f[1]}'>${f[1]}${bdg(f[1],18)}</span><b>vs</b><span class='t' data-n='${f[2]}'>${bdg(f[2],18)}${f[2]}</span></div>${oddsRow(lg,f[1],f[2])}${p?`<div class='pc3'><span class='lab'>${p.label}</span><span>${a.rule}</span><span>Chance ${pc(p.c)}%</span>${vchip(lg,f[1],f[2],p,a.minOdds)}</div>`:bp?'':`<div class='pc3 np'>${a.why}</div>`}${bp?`<div class='pc3 big'><span class='lab'><i>Big odds</i> ${bp.label}</span><span>Chance ${pc(bp.c)}%</span>${vchip(lg,f[1],f[2],bp,a.bmin)}</div>`:''}</div>`}).join('');
