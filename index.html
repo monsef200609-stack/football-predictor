@@ -479,6 +479,8 @@ h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
 /* computer screens: centre the page in the space next to the sidebar */
 @media(min-width:821px){.w{margin-left:calc(216px + max(0px,(100vw - 216px - 1060px)/2))}}
 .side{border-right-color:var(--line)}
+.est{font-style:normal;font-size:10px;font-weight:700;color:#b8acf6;background:rgba(155,135,245,.14);border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px;cursor:help}
+.mkt td.oe{color:#b8acf6}.mkt td.oe.val{color:#7de8ad}
 </style>
 </head>
 <body>
@@ -898,7 +900,7 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I)+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P)+br('Loss rate',sA.lr,sB.lr,P)+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
     const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N)+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P)+br('Over 2.5 goals',xA.o,xB.o,P)+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C);
     const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td>${m.label}</td><td>${P(m.c)}${m.u>0?'*':''}</td><td>${m.f>50?'\u2013':m.f.toFixed(2)}</td>${otd(lg,A,B,m)}<td>${P(m.cmin)}</td><td>${P(m.nb)}</td></tr>`).join('');
-    body=head+ctx+pbox+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
+    body=head+ctx+pbox+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Fair odds</th><th>Odds</th><th>Worst case</th><th>Avg match</th></tr>${mrows}</table></div><p class='note'>Odds are real bookmaker prices: the average (consensus) across bookmakers, from Bzzoiro. Green odds beat our fair odds by ${Math.round(PK.margin*100)}% or more. ~ marks an estimated price (no bookmaker market for that bet in our data). Gold names pass the price (fair odds ${PK.fMin.toFixed(2)}+, or 1.30+ for both teams to score), stability and edge checks. Your rules then choose which of them to pick. * Chance excludes refunded bets (draw no bet, Asian handicap). Worst case is the lowest chance across the 7 model checks. Fair odds are not bookmaker prices.</p></div>`}
   $('cv').innerHTML=chips+body;
   document.querySelectorAll('#cv .chips button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;build();run();compare();renderNav()});
   document.querySelectorAll('#cv .vsel').forEach(g=>{void g.offsetWidth;g.style.setProperty('--i',g.dataset.i);
@@ -913,16 +915,23 @@ if(LIVE){for(const k in LIVE.D){D[k].t=LIVE.D[k];if(!(LIVE.HA&&LIVE.HA[k]))delet
 const OD=(LIVE&&LIVE.OD)||{};
 const oddsOf=(k,h,a)=>(OD[k]||{})[h+'|'+a]||null;
 const bkN=o=>o&&o.n?` (average of ${o.n} bookmakers)`:'';
+/* estimated price: the API has no market for this bet (1UP, one team's goals), so it is worked out from the match's real 1X2 and goals odds */
+const isEst=(o,key)=>!!(o&&o.est&&o.est.includes(key));
+const ESTT='Estimated: no bookmaker market for this bet in our data, so the price is worked out from the real home/draw/away and goals odds of this match';
+const estM=`<em class='est' title='${ESTT}'>est.</em>`;
 function oddsRow(k,h,a){const o=oddsOf(k,h,a);if(!o||!o.H||!o.X||!o.A)return'';
   return`<small class='odl'>Odds <b>${o.H.toFixed(2)}</b> · <b>${o.X.toFixed(2)}</b> · <b>${o.A.toFixed(2)}</b>${o.n?`<i> · avg of ${o.n} bookmakers</i>`:''}</small>`}
-function vchip(k,h,a,p,min){const x=(oddsOf(k,h,a)||{})[p.key];if(!x)return'';
-  return x>=min?`<span class='vb ok'>Odds ${x.toFixed(2)} \u2713 Value</span>`:`<span class='vb no'>Odds ${x.toFixed(2)} \u00b7 no value</span>`}
-function oddsSpan(k,h,a,key){const x=(oddsOf(k,h,a)||{})[key];return x?`<span>Bookmaker odds <b>${x.toFixed(2)}</b></span>`:''}
+function vchip(k,h,a,p,min){const o=oddsOf(k,h,a),x=(o||{})[p.key];if(!x)return'';const e=isEst(o,p.key)?' est.':'';
+  return x>=min?`<span class='vb ok'>Odds ${x.toFixed(2)}${e} \u2713 Value</span>`:`<span class='vb no'>Odds ${x.toFixed(2)}${e} \u00b7 no value</span>`}
+function oddsSpan(k,h,a,key){const o=oddsOf(k,h,a),x=(o||{})[key];return x?`<span>${isEst(o,key)?'Estimated odds':'Bookmaker odds'} <b>${x.toFixed(2)}</b>${isEst(o,key)?estM:''}</span>`:''}
 function vbox(k,h,a,p,min){const o=oddsOf(k,h,a),x=(o||{})[p.key];
   if(!x)return`<div class='vbx na'>No bookmaker odds for this bet yet. Only play it at <b>${min.toFixed(2)}</b> or better.</div>`;
+  if(isEst(o,p.key))return x>=min?`<div class='vbx ok'>\u2713 <b>Value, estimated.</b> Bookmakers should pay about <b>${x.toFixed(2)}</b>, at or above the play-at price of ${min.toFixed(2)}. Our data has no bookmaker market for this bet, so this price is worked out from the real home/draw/away and goals odds of this match. Check your bookmaker's real price before playing.</div>`
+    :`<div class='vbx no'>\u2717 <b>No value, estimated at about ${x.toFixed(2)}.</b> That is below the play-at price of ${min.toFixed(2)}. Our data has no bookmaker market for this bet, so this price is worked out from the real home/draw/away and goals odds of this match. Only play it if your bookmaker pays ${min.toFixed(2)} or more.</div>`;
   return x>=min?`<div class='vbx ok'>\u2713 <b>Value bet.</b> Bookmakers pay <b>${x.toFixed(2)}</b>${bkN(o)}, at or above the play-at price of ${min.toFixed(2)}. Expected value about <b>+${Math.round((x/p.f-1)*100)}%</b> per bet.</div>`
     :`<div class='vbx no'>\u2717 <b>No value at ${x.toFixed(2)}.</b> Bookmakers${bkN(o)} pay less than the play-at price of ${min.toFixed(2)}. Skip it, or only take it where a bookmaker pays ${min.toFixed(2)} or more.</div>`}
-function otd(k,h,a,m){const x=(oddsOf(k,h,a)||{})[m.key];return x?`<td class='${x>=m.f*(1+PK.margin)?'val':''}'>${x.toFixed(2)}</td>`:'<td>\u2013</td>'}
+function otd(k,h,a,m){const o=oddsOf(k,h,a),x=(o||{})[m.key];return x?`<td class='${x>=m.f*(1+PK.margin)?'val':''}${isEst(o,m.key)?' oe':''}'${isEst(o,m.key)?` title='${ESTT}'`:''}>${isEst(o,m.key)?'~':''}${x.toFixed(2)}</td>`:'<td>\u2013</td>'}
+const oSrc=p=>p.oddsSrc==='closing'?' (closing)':p.oddsSrc==='est'?' (estimated)':p.oddsSrc==='est-closing'?' (estimated, closing)':'';
 /* ===== track record: picks saved before kick-off, graded after the final whistle (PICKS, written by track.js) ===== */
 let trs='lg',trv=false;
 const TR=(PICKS&&PICKS.picks)||[];
@@ -952,7 +961,7 @@ function finBox(k,m){const live=String(m[0]).includes('live'),lab=String(m[0]).r
   const head=`<div class='fb1'><span class='tier ${live?'t-g':'t-n'}'>${live?'Live':'Full time'}</span><span class='fbs'>${bdg(m[1],20)}<b>${m[3]} - ${m[4]}</b>${bdg(m[2],20)}</span><span class='fbd'>${lab}</span></div>`;
   let body;
   if(p){const done=p.st!=='pending';
-    body=`<div class='fb2 ${p.st}'>${rk(p.st)}<div class='fbp'><small>FootEdge pick before kick-off</small><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${p.oddsSrc==='closing'?' (closing)':''} · `:''}chance ${pc(p.c)}% · play at ${p.min.toFixed(2)}+</small></div><div class='trv'><em>${done?STL[p.st]:live?'In play':'Awaiting result'}</em>${done&&p.pl!=null?`<b>${plTxt(p.pl)}</b>`:''}</div></div>`}
+    body=`<div class='fb2 ${p.st}'>${rk(p.st)}<div class='fbp'><small>FootEdge pick before kick-off</small><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${oSrc(p)} · `:''}chance ${pc(p.c)}% · play at ${p.min.toFixed(2)}+</small></div><div class='trv'><em>${done?STL[p.st]:live?'In play':'Awaiting result'}</em>${done&&p.pl!=null?`<b>${plTxt(p.pl)}</b>`:''}</div></div>`}
   else body=`<div class='fb2 void'>${rk('void')}<div class='fbp'><b>No FootEdge pick for this match</b><small>${!since||iso<since?`Played before FootEdge started tracking picks${since?` (${trDay(since)})`:''}.`:iso===since?`Tracking started on ${trDay(since)}, so matches that kicked off earlier that day were not tracked.`:'Nothing was clear enough before kick-off, so no pick was made.'}</small></div></div>`;
   return`<div class='pickbox fin'>${head}${body}<div class='pb3'>${live?'This match is being played.':'This match has been played.'} The numbers below use the latest data, which already includes this match where it has finished, so they are <b>not</b> a pick for it.</div></div>`}
 /* a published pick is locked until the match is over: show the saved pick, not a recalculated one */
@@ -1131,7 +1140,7 @@ function mxRec(){const all=trs==='all',L=TR.filter(p=>(all||p.lg===lg)&&(!trv||i
   const row=p=>{const t=p.tier==='Strong'?'t-s':p.tier==='Good'?'t-g':'t-f',fin=p.sc&&p.st!=='void';
     return`<div class='trr ${p.st}'><div class='tr1'><span>${trDay(p.date)}${all?` · ${ico(p.lg,16)} ${p.lg}`:''}</span><span class='trtg'>${isVal(p)?`<span class='vb ok'>Value</span>`:p.odds?`<span class='vb no'>No value</span>`:''}<span class='tier ${t}'>${p.tier}</span></span></div>
     <div class='tr2'><span${all?'':` class='t' data-n='${p.h}'`}>${p.h}${bdg(p.h,18)}</span><b>${fin?p.sc[0]+' - '+p.sc[1]:p.sc?p.sc[0]+' - '+p.sc[1]:'vs'}</b><span${all?'':` class='t' data-n='${p.a}'`}>${bdg(p.a,18)}${p.a}</span></div>
-    <div class='tr3'>${rk(p.st)}<div class='trp'><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${p.oddsSrc==='closing'?' (closing)':''}`:'No bookmaker odds saved'} · chance ${pc(p.c)}% · play at ${p.min.toFixed(2)}+${p.note?` · ${p.note}`:''}</small></div><div class='trv'><em>${STL[p.st]}</em>${p.pl!=null&&p.st!=='pending'?`<b>${plTxt(p.pl)}</b>`:''}</div></div></div>`};
+    <div class='tr3'>${rk(p.st)}<div class='trp'><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${oSrc(p)}`:'No bookmaker odds saved'} · chance ${pc(p.c)}% · play at ${p.min.toFixed(2)}+${p.note?` · ${p.note}`:''}</small></div><div class='trv'><em>${STL[p.st]}</em>${p.pl!=null&&p.st!=='pending'?`<b>${plTxt(p.pl)}</b>`:''}</div></div></div>`};
   $('pp').innerHTML=scope+head+done.map(row).join('')+`<p class='note'>Every pick is saved before kick-off and can\u2019t be changed afterwards. Profit assumes a 1-unit stake per pick at the average bookmaker odds saved with the pick (picks without saved odds count in the hit rate only). <b>Value bets only</b> shows the picks where bookmakers paid at least the play-at price. Void means the stake is returned, for example a draw-no-bet pick that ends in a draw.${since?` Tracking started ${since}.`:''}</p>`;
   document.querySelectorAll('#pp .trsc button').forEach(b=>b.onclick=()=>{if(b.dataset.v)trv=b.dataset.v==='1';else trs=b.dataset.s;mx()})}
 build();run();mx();

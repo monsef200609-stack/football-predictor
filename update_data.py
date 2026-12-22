@@ -18,6 +18,7 @@ Never paste it into the HTML file or commit it to a public repository.
 import argparse
 import difflib
 import json
+import math
 import os
 import re
 import sys
@@ -213,6 +214,102 @@ def parse_odds(rows):
     return od
 
 
+# ---------- estimated odds for bets the API has no market for ----------
+# 1UP (leads at any time) and one team's goals. Worked out from the match's real odds:
+# 1) fit the bookmakers' expected goals for each team to their 1X2 and over/under 2.5 prices,
+# 2) the chance of each bet from those expected goals (Poisson),
+# 3) the same margin the bookmakers take on that match's 1X2.
+EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5")
+
+
+def _pois_row(lam, n=11):
+    r, t = [], math.exp(-lam)
+    for k in range(n):
+        r.append(t)
+        t *= lam / (k + 1)
+    return r
+
+
+def _match_probs(lh, la):
+    ph, pa = _pois_row(lh), _pois_row(la)
+    H = X = O25 = 0.0
+    for i, a in enumerate(ph):
+        for j, b in enumerate(pa):
+            v = a * b
+            if i > j:
+                H += v
+            elif i == j:
+                X += v
+            if i + j >= 3:
+                O25 += v
+    return H, X, 1 - H - X, O25
+
+
+def _fit_goals(pH, pX, pA, pO):
+    """Expected goals (home, away) that best reproduce the bookmakers' probabilities."""
+    def err(lh, la):
+        H, X, A, O = _match_probs(lh, la)
+        e = (H - pH) ** 2 + (X - pX) ** 2 + (A - pA) ** 2
+        return e + ((O - pO) ** 2 if pO is not None else 0)
+    best = min(((err(i / 10, j / 10), i / 10, j / 10) for i in range(1, 46) for j in range(1, 46)))
+    _, lh, la = best
+    for step in (0.02, 0.005):  # refine around the coarse answer
+        c = [(err(lh + a * step, la + b * step), lh + a * step, la + b * step)
+             for a in range(-5, 6) for b in range(-5, 6) if lh + a * step > 0.02 and la + b * step > 0.02]
+        _, lh, la = min(c)
+    return lh, la
+
+
+def _one_up(a, b, n=90):
+    """Chance the team with expected goals a leads by one at some point (same model as the page)."""
+    a, b = a / n, b / n
+    st = [0.0] * 16
+    st[8] = 1.0
+    hit = 0.0
+    for _ in range(n):
+        nx = [0.0] * 16
+        for d, v in enumerate(st):
+            if not v:
+                continue
+            nx[d] += v * ((1 - a) * (1 - b) + a * b)
+            up, dn = v * a * (1 - b), v * (1 - a) * b
+            if d == 8:
+                hit += up
+            else:
+                nx[d + 1] += up
+            if d > 0:
+                nx[d - 1] += dn
+        st = nx
+    return hit
+
+
+def estimate_odds(od):
+    """Add estimated prices for EST_KEYS the bookmakers' data lacks; their keys go in od['est']."""
+    if not all(od.get(k) for k in ("H", "X", "A")):
+        return od
+    ov = 1 / od["H"] + 1 / od["X"] + 1 / od["A"]
+    pH, pX, pA = (1 / od["H"]) / ov, (1 / od["X"]) / ov, (1 / od["A"]) / ov
+    pO = None
+    if od.get("O2.5") and od.get("U2.5"):
+        pO = (1 / od["O2.5"]) / (1 / od["O2.5"] + 1 / od["U2.5"])
+    lh, la = _fit_goals(pH, pX, pA, pO)
+    ph, pa = _pois_row(lh), _pois_row(la)
+    hge = lambda r, x: sum(r[x:])
+    probs = {"1UPH": _one_up(lh, la), "1UPA": _one_up(la, lh),
+             "HO1.5": hge(ph, 2), "AO1.5": hge(pa, 2), "HU1.5": 1 - hge(ph, 2), "AU1.5": 1 - hge(pa, 2),
+             "HO2.5": hge(ph, 3), "AO2.5": hge(pa, 3)}
+    est = []
+    for k in EST_KEYS:
+        if od.get(k) or probs[k] <= 0:
+            continue
+        od[k] = max(1.01, round(1 / (probs[k] * ov), 2))
+        est.append(k)
+    if est:
+        od["est"] = est
+        od["xg"] = [round(lh, 2), round(la, 2)]
+    return od
+
+
 def fetch_odds(api, name, events):
     """Consensus pre-match odds for each upcoming event. Never raises: problems go into info."""
     out, info = {}, {"asked": 0, "priced": 0, "markets": set(), "row_fields": None, "error": None}
@@ -236,6 +333,7 @@ def fetch_odds(api, name, events):
         info["markets"].update(str(first(r, "market", default="?")) for r in rows)
         od = parse_odds(rows)
         if od:
+            estimate_odds(od)
             out[(e["h"], e["a"])] = od
             info["priced"] += 1
     info["markets"] = sorted(info["markets"])

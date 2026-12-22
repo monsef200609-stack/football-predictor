@@ -146,19 +146,66 @@ function oddsKey(r) {
   }
   return null;
 }
+/* estimated prices for bets the API has no market for (1UP, one team's goals): the same method as
+   update_data.py's estimate_odds. Fit the bookmakers' expected goals to their 1X2 and over/under 2.5
+   prices, work out each bet's chance from them, and add the margin of that match's 1X2. */
+const EST_KEYS = ['1UPH', '1UPA', 'HO1.5', 'AO1.5', 'HU1.5', 'AU1.5', 'HO2.5', 'AO2.5'];
+function poisRow(l, n = 11) { const r = []; let t = Math.exp(-l); for (let k = 0; k < n; k++) { r.push(t); t *= l / (k + 1); } return r; }
+function matchProbs(lh, la) {
+  const ph = poisRow(lh), pa = poisRow(la); let H = 0, X = 0, O = 0;
+  ph.forEach((a, i) => pa.forEach((b, j) => { const v = a * b; if (i > j) H += v; else if (i === j) X += v; if (i + j >= 3) O += v; }));
+  return [H, X, 1 - H - X, O];
+}
+function fitGoals(pH, pX, pA, pO) {
+  const err = (lh, la) => { const [H, X, A, O] = matchProbs(lh, la); return (H - pH) ** 2 + (X - pX) ** 2 + (A - pA) ** 2 + (pO == null ? 0 : (O - pO) ** 2); };
+  let best = [Infinity, 0, 0];
+  for (let i = 1; i <= 45; i++) for (let j = 1; j <= 45; j++) { const e = err(i / 10, j / 10); if (e < best[0]) best = [e, i / 10, j / 10]; }
+  for (const st of [0.02, 0.005]) {
+    const [, lh, la] = best;
+    for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) {
+      const x = lh + a * st, y = la + b * st; if (x <= 0.02 || y <= 0.02) continue;
+      const e = err(x, y); if (e < best[0]) best = [e, x, y];
+    }
+  }
+  return [best[1], best[2]];
+}
+function oneUp(a, b, n = 90) { // chance the side with expected goals a leads by one at some point
+  a /= n; b /= n; let st = new Array(16).fill(0); st[8] = 1; let hit = 0;
+  for (let m = 0; m < n; m++) {
+    const nx = new Array(16).fill(0);
+    for (let d = 0; d < 16; d++) { const v = st[d]; if (!v) continue; nx[d] += v * ((1 - a) * (1 - b) + a * b); const up = v * a * (1 - b), dn = v * (1 - a) * b; if (d === 8) hit += up; else nx[d + 1] += up; if (d > 0) nx[d - 1] += dn; }
+    st = nx;
+  }
+  return hit;
+}
+function estimateOdds(od) {
+  if (!(od.H && od.X && od.A)) return od;
+  const ov = 1 / od.H + 1 / od.X + 1 / od.A, pO = od['O2.5'] && od['U2.5'] ? (1 / od['O2.5']) / (1 / od['O2.5'] + 1 / od['U2.5']) : null;
+  const [lh, la] = fitGoals(1 / od.H / ov, 1 / od.X / ov, 1 / od.A / ov, pO), ph = poisRow(lh), pa = poisRow(la);
+  const ge = (r, x) => r.slice(x).reduce((s, v) => s + v, 0);
+  const pr = { '1UPH': oneUp(lh, la), '1UPA': oneUp(la, lh), 'HO1.5': ge(ph, 2), 'AO1.5': ge(pa, 2), 'HU1.5': 1 - ge(ph, 2), 'AU1.5': 1 - ge(pa, 2), 'HO2.5': ge(ph, 3), 'AO2.5': ge(pa, 3) };
+  const est = [];
+  for (const k of EST_KEYS) if (!od[k] && pr[k] > 0) { od[k] = Math.max(1.01, r2(1 / (pr[k] * ov))); est.push(k); }
+  if (est.length) od.est = est;
+  return od;
+}
+
+/* closing price of one bet: {v, est} (est = worked out from the closing 1X2 and goals odds), or null */
 async function closingOdds(id, key) {
   const tok = process.env.BSD_TOKEN;
   if (!tok || !id || typeof fetch !== 'function') return null;
   try {
     const r = await fetch(`${BASE}/odds/?event_id=${id}&bookmaker_slug=consensus&is_live=false&limit=200`, { headers: { Authorization: 'Token ' + tok } });
     if (!r.ok) return null;
-    const j = await r.json(), rows = Array.isArray(j) ? j : j.results || [];
+    const j = await r.json(), rows = Array.isArray(j) ? j : j.results || [], od = {};
     for (const x of rows) {
-      if (oddsKey(x) !== key) continue;
-      const v = +(x.closing_decimal_odds ?? x.decimal_odds);
-      if (v > 1) return r2(v);
+      const k = oddsKey(x), v = +(x.closing_decimal_odds ?? x.decimal_odds);
+      if (k && v > 1 && !od[k]) od[k] = r2(v);
     }
-    return null;
+    if (od[key]) return { v: od[key], est: false };
+    if (!EST_KEYS.includes(key)) return null;
+    estimateOdds(od);
+    return od[key] ? { v: od[key], est: true } : null;
   } catch (e) { return null; }
 }
 
@@ -193,7 +240,7 @@ async function closingOdds(id, key) {
       if (old && old.st !== 'pending') continue;
       const o = (T.OD[lg] || {})[f[1] + '|' + f[2]] || {};
       if (old) { // locked: the pick never changes once published; keep its odds current until kick-off
-        if (o[old.key]) old.odds = r2(o[old.key]);
+        if (o[old.key]) { old.odds = r2(o[old.key]); if ((o.est || []).includes(old.key)) old.oddsSrc = 'est'; else delete old.oddsSrc; }
         if (f[6] != null) old.id = f[6];
         old.upd = TODAY; updated++; continue;
       }
@@ -204,6 +251,7 @@ async function closingOdds(id, key) {
         rule: an.rule, tier: T.tierOf(p)[0], c: r2(p.c), fair: r2(p.f), min: r2(an.minOdds),
         odds: o[p.key] ? r2(o[p.key]) : null, made: TODAY, upd: TODAY, st: 'pending',
       };
+      if (rec.odds && (o.est || []).includes(p.key)) rec.oddsSrc = 'est';
       P.push(rec); byKey.set(k, rec); added++;
     }
   }
@@ -232,11 +280,13 @@ async function closingOdds(id, key) {
   // finished picks saved without odds: use the match's closing pre-match odds (3 tries)
   let filled = 0;
   for (const p of P) {
-    if ((p.st !== 'won' && p.st !== 'lost') || p.odds || (p.otries || 0) >= 3) continue;
+    // bets the API has no market for get 6 tries (their price is estimated from the closing odds)
+    const lim = EST_KEYS.includes(p.key) ? 6 : 3;
+    if ((p.st !== 'won' && p.st !== 'lost') || p.odds || (p.otries || 0) >= lim) continue;
     const o = await closingOdds(p.id, p.key);
     if (!o) { p.otries = (p.otries || 0) + 1; continue; }
-    p.odds = o; p.oddsSrc = 'closing'; delete p.otries;
-    p.pl = p.st === 'won' ? r2(o - 1) : -1; filled++;
+    p.odds = o.v; p.oddsSrc = o.est ? 'est-closing' : 'closing'; delete p.otries;
+    p.pl = p.st === 'won' ? r2(o.v - 1) : -1; filled++;
   }
 
   P.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
