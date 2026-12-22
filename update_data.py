@@ -105,23 +105,38 @@ def parse_standing(r):
     return [t, int(w), int(d), int(l), int(gf), int(ga)]
 
 
-def fetch_splits(api, name, lid, overall):
-    """Try common query-string names for the home/away tables.
-    Keeps the first one whose table differs from the overall table."""
-    total = {r[0]: r[1] + r[2] + r[3] for r in overall}
-    out = {}
-    for side, key in (("home", "h"), ("away", "a")):
-        for param in ("type", "venue", "side", "view", "table"):
-            try:
-                rows = [parse_standing(r) for r in
-                        api.get_all(f"/leagues/{lid}/standings/", f"{name}_{side}", **{param: side})]
-            except Exception:
-                continue
-            if rows and any(r[1] + r[2] + r[3] != total.get(r[0]) for r in rows):
-                for r in rows:
-                    out.setdefault(r[0], {})[key] = r[1:]  # [W, D, L, GF, GA]
-                break
-    return out if out and all(len(v) == 2 for v in out.values()) else {}
+def season_start(today):
+    """European seasons start in July or August."""
+    return date(today.year if today.month >= 7 else today.year - 1, 7, 1)
+
+
+def splits_from_results(api, name, lid, today, standings):
+    """Real home and away records, counted from this season's league results
+    (the standings endpoint has no home/away option). Used only when every team's
+    count matches its games played in the table, so nothing is half-counted."""
+    rows = api.get_all("/events/", f"{name}_season", league_id=lid, limit=200,
+                       date_from=str(season_start(today)), date_to=str(today))
+    out, seen = {}, set()
+    for r in rows:
+        try:
+            e = parse_event(r)
+        except ValueError:
+            continue
+        if not e["played"] or e["live"] or (e["d"], e["h"], e["a"]) in seen:
+            continue
+        seen.add((e["d"], e["h"], e["a"]))
+        hs, as_ = int(e["hs"]), int(e["as"])
+        for team, key, gf, ga in ((e["h"], "h", hs, as_), (e["a"], "a", as_, hs)):
+            rec = out.setdefault(team, {"h": [0, 0, 0, 0, 0], "a": [0, 0, 0, 0, 0]})[key]
+            rec[0 if gf > ga else 1 if gf == ga else 2] += 1
+            rec[3] += gf
+            rec[4] += ga
+    played = {r[0]: r[1] + r[2] + r[3] for r in standings}
+    bad = [t for t, n in played.items() if t not in out or sum(out[t]["h"][:3]) + sum(out[t]["a"][:3]) != n]
+    if bad:
+        print(f"      {name}: home/away not used, counts differ for {len(bad)} teams (e.g. {bad[0]})")
+        return {}
+    return {t: out[t] for t in played}
 
 
 def forecast(e):
@@ -373,7 +388,7 @@ def build_league(api, name, lid, today, cup=False):
         standings,
         [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"]), e["id"]] for e in results],
         [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None]), e["id"]] for e in fixtures],
-        {} if cup else fetch_splits(api, name, lid, standings),
+        {} if cup else splits_from_results(api, name, lid, today, standings),
         odds,
         odds_info,
         [[label(e["d"]), e["h"], e["a"], int(e["hs"]), int(e["as"])] for e in played[:200]],
