@@ -481,6 +481,9 @@ h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
 .side{border-right-color:var(--line)}
 .est{font-style:normal;font-size:10px;font-weight:700;color:#b8acf6;background:rgba(155,135,245,.14);border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px;cursor:help}
 .mkt td.oe{color:#b8acf6}.mkt td.oe.val{color:#7de8ad}
+.mr small.fxp,.hm small.fxp{grid-column:1/-1;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin-top:4px;font-size:12px;color:var(--mut)}.fxp b{color:#e8e6ee;font-weight:600}
+.vb.na{background:#26242c;color:#9a97a5}
+.hm .fxp b{background:none;padding:0;border-radius:0;font-size:12px}
 </style>
 </head>
 <body>
@@ -688,7 +691,7 @@ function renderHome(soft){
   const chev="<svg class='chev' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
   const cards=NAV.map(([k])=>{
     const ms=dayMatches(k,key).filter(m=>!q||(m.h+' '+m.a).toLowerCase().includes(q)),op=hx[k]||(q&&ms.length>0);
-    const rows=ms.map(m=>`<div class='hm' data-k='${k}' data-h='${m.h}' data-a='${m.a}'><span class='hh t' data-k='${k}' data-n='${m.h}'>${m.h}${bdg(m.h,20)}</span><b>${m.sc?m.sc[0]+' - '+m.sc[1]:'vs'}</b><span class='t' data-k='${k}' data-n='${m.a}'>${bdg(m.a,20)}${m.a}</span>${m.fp?`<small>Provider forecast ${m.fp[0]}% · ${m.fp[1]}% · ${m.fp[2]}%</small>`:m.live?'<small>Live</small>':''}${m.sc?(m.live?'':pkLine(k,m.r)):oddsRow(k,m.h,m.a)}</div>`).join('');
+    const rows=ms.map(m=>`<div class='hm' data-k='${k}' data-h='${m.h}' data-a='${m.a}'><span class='hh t' data-k='${k}' data-n='${m.h}'>${m.h}${bdg(m.h,20)}</span><b>${m.sc?m.sc[0]+' - '+m.sc[1]:'vs'}</b><span class='t' data-k='${k}' data-n='${m.a}'>${bdg(m.a,20)}${m.a}</span>${m.fp?`<small>Provider forecast ${m.fp[0]}% · ${m.fp[1]}% · ${m.fp[2]}%</small>`:m.live?'<small>Live</small>':''}${m.sc?(m.live?'':pkLine(k,m.r)):oddsRow(k,m.h,m.a)+fxLine(k,m.h,m.a)}</div>`).join('');
     return`<div class='lc${op?' open':''}' data-k='${k}'>${ico(k,42)}<b class='ln'>${k}</b>${flag(k)}<span class='lcn'>${FL[k][0]}</span><span class='cnt'>${ms.length}</span>${chev}</div>`+(op?`<div class='lb'>${rows||"<div class='note' style='padding:12px'>No matches on this day.</div>"}<button class='ol' data-k='${k}'>Open ${k} →</button></div>`:'')}).join('');
   const note=`<p class='hvn'>Tap a league to see its matches, a match to compare the teams, or a team for its stats.<br>Standings and goals as of ${(typeof LIVE!=='undefined'&&LIVE&&LIVE.updated)||'18 Dec 2026'} · Poisson model · probabilities, not guarantees.</p>`;
   const ban=trBanner();if(soft&&$('hc'))$('hc').innerHTML=ban+cards+note;else $('hv').innerHTML=`<div class='hvs'>${strip}</div><div id='hc'>${ban}${cards}${note}</div>`;
@@ -719,7 +722,7 @@ function openTeam(n){cur=n;tvm='all';setV('team');mx()}
 function openCmp(h,a){const nm=D[lg].t.map(t=>t[0]);$('H').value=nm.indexOf(h);$('A').value=nm.indexOf(a);run();setV('compare');mx()}
 function mxStand(){const o=order(),n=o.length,f=x=>x===undefined?'–':x;
   $('pp').innerHTML=`<div class='stt'><div class='sr h'><span>#</span><span class='tn'>Team</span><span>P</span><span>W</span><span>D</span><span>L</span><span>GF</span><span>GA</span><span>GD</span><span>Pts</span></div>`+o.map((r,i)=>`<div class='sr ${UE.includes(lg)?(i<8?'z1':i<24?'z3':'z2'):(i<4?'z1':i>=n-3?'z2':'')}' data-t='${r.n}'><span>${i+1}</span><span class='tn'>${bdg(r.n)}${r.n}</span><span>${r.p}</span><span>${r.w}</span><span>${r.d}</span><span>${r.l}</span><span>${f(r.gf)}</span><span>${f(r.ga)}</span><span>${r.gf===undefined?'–':(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)}</span><b>${r.pt}</b></div>`).join('')+`</div><p class='note'>${UE.includes(lg)?'Green: top 8 (round of 16) · Gold: 9–24 (play-offs) · Red: eliminated.':'Green: top 4 · Red: bottom 3.'} Tap a team for its stats.${D[lg].t[0].length<5?' Goals are not available for this league yet.':''}</p>`}
-function mxList(a,res){$('pp').innerHTML=`<div class='card'>${a.map(m=>`<div class='mr' data-h='${m[1]}' data-a='${m[2]}'><span class='md'>${m[0]}</span><span class='mh t' data-n='${m[1]}'>${m[1]}${bdg(m[1],18)}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma t' data-n='${m[2]}'>${bdg(m[2],18)}${m[2]}</span>${!res&&m[3]!=null?`<small>Provider forecast ${m[3]}% · ${m[4]}% · ${m[5]}%</small>`:''}${res?pkLine(lg,m):oddsRow(lg,m[1],m[2])}</div>`).join('')}</div><p class='note'>${res?'Latest results. Where FootEdge made a pick before kick-off, it is marked won or lost.':'Next fixtures.'} Tap a team for its stats, or a match to compare the two sides.</p>`;
+function mxList(a,res){$('pp').innerHTML=`<div class='card'>${a.map(m=>`<div class='mr' data-h='${m[1]}' data-a='${m[2]}'><span class='md'>${m[0]}</span><span class='mh t' data-n='${m[1]}'>${m[1]}${bdg(m[1],18)}</span><b class='mm'>${res?m[3]+' - '+m[4]:'vs'}</b><span class='ma t' data-n='${m[2]}'>${bdg(m[2],18)}${m[2]}</span>${!res&&m[3]!=null?`<small>Provider forecast ${m[3]}% · ${m[4]}% · ${m[5]}%</small>`:''}${res?pkLine(lg,m):oddsRow(lg,m[1],m[2])+fxLine(lg,m[1],m[2])}</div>`).join('')}</div><p class='note'>${res?'Latest results. Where FootEdge made a pick before kick-off, it is marked won or lost.':'Next fixtures.'} Tap a team for its stats, or a match to compare the two sides.</p>`;
   document.querySelectorAll('#pp .mr').forEach(r=>r.onclick=()=>openCmp(r.dataset.h,r.dataset.a))}
 function mx(){
   renderNav();navMark();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();if(v==='analyzer')return renderAn();
@@ -949,6 +952,10 @@ function trSum(list){let w=0,l=0,vd=0,pd=0,pl=0,st=0;
   for(const p of list){if(p.st==='won')w++;else if(p.st==='lost')l++;else if(p.st==='void')vd++;else pd++;
     if((p.st==='won'||p.st==='lost')&&p.pl!=null){pl+=p.pl;st++}}
   return{w,l,vd,pd,n:w+l+vd,hit:w+l?w/(w+l):null,pl,st,roi:st?pl/st:null}}
+/* FootEdge's pick for an upcoming match in a fixtures list, with the bookmaker (or estimated) price check */
+function fxLine(k,h,a){if(!D[k]||!D[k].t.some(t=>t[0]===h)||!D[k].t.some(t=>t[0]===a))return'';const an=analyseL(k,h,a),p=an.pick;if(!p)return'';
+  const o=oddsOf(k,h,a),x=(o||{})[p.key];
+  return`<small class='fxp'><span>Our pick <b>${p.label}</b> · play at ${an.minOdds.toFixed(2)}+</span>${x?vchip(k,h,a,p,an.minOdds):`<span class='vb na'>No odds yet</span>`}</small>`}
 function pkLine(k,m){const p=trFind(k,m);if(!p)return'';
   return`<small class='pkl ${p.st}'>${rk(p.st,' s')}<span>Our pick <b>${pkName(p)}</b>${p.odds?` @ ${p.odds.toFixed(2)}`:''} · <em>${STL[p.st]}</em></span></small>`}
 function trBanner(){const s=trSum(TR);if(!s.n)return'';
