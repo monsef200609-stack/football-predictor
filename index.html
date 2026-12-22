@@ -861,7 +861,7 @@ function playersTab(T){const ps=((T&&T.ps)||[]).filter(r=>r[2]>0);if(!ps.length)
   const th=Object.entries(PCOL).map(([kk,[,n]])=>`<th class='${kk===k?'on':''}' data-s='${kk}'>${n}</th>`).join('');
   const order=['m','min','g','a','r','xg'];
   return`<div class='tpcs'>${card('Top scorer',top(4),4)}${card('Most assists',top(5),5)}${card('Best rating',top(6,Math.min(5,Math.max(...ps.map(r=>r[2])))),6,x=>x.toFixed(2))}</div>
-  <h2 class='sh'>All players \u00b7 this season, all competitions</h2><div class='card mktw'><table class='pst'><tr><th>Player</th>${order.map(kk=>`<th class='${kk===k?'on':''}' data-s='${kk}'>${PCOL[kk][1]}</th>`).join('')}</tr>
+  <h2 class='sh'>All players \u00b7 ${esc((T&&T.lg)||lg)} this season</h2><div class='card mktw'><table class='pst'><tr><th>Player</th>${order.map(kk=>`<th class='${kk===k?'on':''}' data-s='${kk}'>${PCOL[kk][1]}</th>`).join('')}</tr>
   ${rows.map(r=>`<tr><td><span class='psn'>${pPic(r[0],r[1],28)}<span>${esc(r[1])}</span></span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]?r[6].toFixed(2):'\u2013'}</td><td>${r[7].toFixed(1)}</td></tr>`).join('')}</table></div><p class='note'>Tap a column to sort.</p>`}
 /* league "Top players": the API's leaderboards, plus best ratings worked out from the squads' season stats */
 const TPS=[['scorers','Goals'],['assists','Assists'],['rating','Rating'],['yellowcards','Yellow cards'],['redcards','Red cards']];
@@ -869,7 +869,7 @@ function mxTop(){tmLoad();const tp=TEAMS&&TEAMS.top&&TEAMS.top[lg],teams=new Set
   let rows=[],unit='';
   if(tps==='rating'){const all=[];for(const [n,T] of Object.entries((TEAMS&&TEAMS.t)||{}))if(T.lg===lg)for(const r of T.ps||[])if(r[6]>0)all.push(r.concat([n]));
     const mx=Math.max(0,...all.map(r=>r[2])),min=Math.max(3,Math.round(mx*.4));
-    rows=all.filter(r=>r[2]>=min).sort((a,b)=>b[6]-a[6]).slice(0,20).map(r=>[r[0],r[1],'',r[16],r[6].toFixed(2),r[2]]);unit=`players with ${min}+ games, all competitions`}
+    rows=all.filter(r=>r[2]>=min).sort((a,b)=>b[6]-a[6]).slice(0,20).map(r=>[r[0],r[1],'',r[16],r[6].toFixed(2),r[2]]);unit=`players with ${min}+ games`}
   else rows=((tp&&tp.s&&tp.s[tps])||[]).slice(0,20);
   const chips=`<div class='chips tpsc'>${TPS.filter(([k])=>k!=='rating'||!UE.includes(lg)).map(([k,n])=>`<button class='${tps===k?'on':''}' data-p='${k}'>${n}</button>`).join('')}</div>`;
   const lab=(TPS.find(x=>x[0]===tps)||TPS[0])[1];

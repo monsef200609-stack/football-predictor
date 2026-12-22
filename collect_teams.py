@@ -5,7 +5,7 @@ Collects team details for the FootEdge team pages.
 For every team in the top 5 leagues it stores, once a day:
   - the coach (team profile)
   - the squad: shirt number, position, nationality, birth date, injuries
-  - each player's season stats (all competitions): games, minutes,
+  - each player's league stats this season: games, minutes,
     goals, assists, rating, xG, xA, shots, cards, saves
   - the formation and starting XI of the team's last match
 and, for every league and European cup, the top scorers, assists,
