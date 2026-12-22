@@ -493,5 +493,229 @@
    ]
   },
   "updated_at": "2026-12-22T01:01:07Z"
+ },
+ "top_scorers": {
+  "league_id": 1,
+  "team_id": null,
+  "season": {
+   "id": 1058,
+   "name": "Premier League 26/27",
+   "year": 2026,
+   "start_date": "2026-07-01",
+   "end_date": "2027-06-30",
+   "is_current": true,
+   "stages": [
+    {
+     "stage": "regular-season",
+     "stage_name": "Regular season",
+     "matches": 381,
+     "rounds": 38,
+     "start_date": "2026-08-21",
+     "end_date": "2027-05-30"
+    }
+   ]
+  },
+  "stat": "scorers",
+  "label": "Goals",
+  "leaders": [
+   {
+    "rank": 1,
+    "player_id": 852,
+    "player_name": "Erling Haaland",
+    "position": "F",
+    "team_id": 12,
+    "team_name": "Manchester City",
+    "value": 15,
+    "matches": 16
+   },
+   {
+    "rank": 2,
+    "player_id": 371,
+    "player_name": "Dominic Calvert-Lewin",
+    "position": "F",
+    "team_id": 19,
+    "team_name": "Leeds United",
+    "value": 9,
+    "matches": 16
+   },
+   {
+    "rank": 3,
+    "player_id": 2471,
+    "player_name": "Nicolas Jackson",
+    "position": "F",
+    "team_id": 3,
+    "team_name": "Aston Villa",
+    "value": 9,
+    "matches": 15
+   }
+  ]
+ },
+ "top_assists": {
+  "league_id": 1,
+  "team_id": null,
+  "season": {
+   "id": 1058,
+   "name": "Premier League 26/27",
+   "year": 2026,
+   "start_date": "2026-07-01",
+   "end_date": "2027-06-30",
+   "is_current": true,
+   "stages": [
+    {
+     "stage": "regular-season",
+     "stage_name": "Regular season",
+     "matches": 381,
+     "rounds": 38,
+     "start_date": "2026-08-21",
+     "end_date": "2027-05-30"
+    }
+   ]
+  },
+  "stat": "assists",
+  "label": "Assists",
+  "leaders": [
+   {
+    "rank": 1,
+    "player_id": 1178,
+    "player_name": "Johan Manzambi",
+    "position": "M",
+    "team_id": 3,
+    "team_name": "Aston Villa",
+    "value": 7,
+    "matches": 13
+   },
+   {
+    "rank": 2,
+    "player_id": 449,
+    "player_name": "Declan Rice",
+    "position": "M",
+    "team_id": 18,
+    "team_name": "Arsenal",
+    "value": 6,
+    "matches": 15
+   },
+   {
+    "rank": 3,
+    "player_id": 330,
+    "player_name": "Florian Wirtz",
+    "position": "M",
+    "team_id": 1,
+    "team_name": "Liverpool FC",
+    "value": 6,
+    "matches": 16
+   }
+  ]
+ },
+ "top_yellowcards": {
+  "league_id": 1,
+  "team_id": null,
+  "season": {
+   "id": 1058,
+   "name": "Premier League 26/27",
+   "year": 2026,
+   "start_date": "2026-07-01",
+   "end_date": "2027-06-30",
+   "is_current": true,
+   "stages": [
+    {
+     "stage": "regular-season",
+     "stage_name": "Regular season",
+     "matches": 381,
+     "rounds": 38,
+     "start_date": "2026-08-21",
+     "end_date": "2027-05-30"
+    }
+   ]
+  },
+  "stat": "yellowcards",
+  "label": "Yellow cards",
+  "leaders": [
+   {
+    "rank": 1,
+    "player_id": 6189,
+    "player_name": "Matt Crooks",
+    "position": "M",
+    "team_id": 204,
+    "team_name": "Hull City",
+    "value": 8,
+    "matches": 13
+   },
+   {
+    "rank": 2,
+    "player_id": 431,
+    "player_name": "Yéremy Pino",
+    "position": "F",
+    "team_id": 14,
+    "team_name": "Crystal Palace",
+    "value": 7,
+    "matches": 15
+   },
+   {
+    "rank": 3,
+    "player_id": 2261,
+    "player_name": "Bradley Barcola",
+    "position": "F",
+    "team_id": 1,
+    "team_name": "Liverpool FC",
+    "value": 6,
+    "matches": 13
+   }
+  ]
+ },
+ "top_redcards": {
+  "league_id": 1,
+  "team_id": null,
+  "season": {
+   "id": 1058,
+   "name": "Premier League 26/27",
+   "year": 2026,
+   "start_date": "2026-07-01",
+   "end_date": "2027-06-30",
+   "is_current": true,
+   "stages": [
+    {
+     "stage": "regular-season",
+     "stage_name": "Regular season",
+     "matches": 381,
+     "rounds": 38,
+     "start_date": "2026-08-21",
+     "end_date": "2027-05-30"
+    }
+   ]
+  },
+  "stat": "redcards",
+  "label": "Red cards",
+  "leaders": [
+   {
+    "rank": 1,
+    "player_id": 528,
+    "player_name": "João Gomes",
+    "position": "M",
+    "team_id": 3,
+    "team_name": "Aston Villa",
+    "value": 2,
+    "matches": 13
+   },
+   {
+    "rank": 2,
+    "player_id": 6131,
+    "player_name": "Abdul Fatawu Issahaku",
+    "position": "M",
+    "team_id": 200,
+    "team_name": "Ipswich Town",
+    "value": 1,
+    "matches": 15
+   },
+   {
+    "rank": 3,
+    "player_id": 2052,
+    "player_name": "Amar Dedić",
+    "position": "D",
+    "team_id": 4,
+    "team_name": "Newcastle United",
+    "value": 1,
+    "matches": 13
+   }
+  ]
  }
 }
