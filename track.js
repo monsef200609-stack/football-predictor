@@ -272,8 +272,36 @@ async function closingOdds(id, key) {
     }
   }
 
+  // Big odds picks (the two-part bets): their own list and track record, saved and locked the same way
+  const B = store.big || (store.big = []);
+  const byKeyB = new Map(B.map(p => [p.k, p]));
+  let addedB = 0;
+  for (const lg of leagues) {
+    for (const f of T.MF[lg] || []) {
+      const iso = isoOf(f[0]); if (!iso) continue;
+      const k = keyOf(lg, iso, f[1], f[2]);
+      const old = byKeyB.get(k);
+      if (old && old.st !== 'pending') continue;
+      const o = (T.OD[lg] || {})[f[1] + '|' + f[2]] || {};
+      if (old) {
+        if (o[old.key]) { old.odds = r2(o[old.key]); if ((o.est || []).includes(old.key)) old.oddsSrc = 'est'; else delete old.oddsSrc; }
+        if (f[6] != null) old.id = f[6];
+        old.upd = TODAY; continue;
+      }
+      const an = T.analyse(lg, f[1], f[2]), p = an.bpick;
+      if (!p) continue;
+      const rec = {
+        k, id: f[6] ?? null, lg, date: iso, h: f[1], a: f[2], key: p.key, label: p.label,
+        rule: an.brule, tier: 'Big odds', c: r2(p.c), fair: r2(p.f), min: r2(an.bmin),
+        odds: o[p.key] ? r2(o[p.key]) : null, made: TODAY, upd: TODAY, st: 'pending',
+      };
+      if (rec.odds && (o.est || []).includes(p.key)) rec.oddsSrc = 'est';
+      B.push(rec); byKeyB.set(k, rec); addedB++;
+    }
+  }
+
   // grade picks whose match is over
-  for (const p of P) {
+  for (const p of [...P, ...B]) {
     if (p.st !== 'pending' || upcoming.has(p.k)) continue;
     const res = (T.MR[p.lg] || []).find(m => !String(m[0]).includes('live') && m[1] === p.h && m[2] === p.a && isoOf(m[0]) === p.date);
     if (!res) {
@@ -295,7 +323,7 @@ async function closingOdds(id, key) {
 
   // finished picks saved without odds: use the match's closing pre-match odds (3 tries)
   let filled = 0;
-  for (const p of P) {
+  for (const p of [...P, ...B]) {
     // bets the API has no market for get 6 tries (their price is estimated from the closing odds)
     const lim = EST_KEYS.includes(p.key) ? 6 : 3;
     if ((p.st !== 'won' && p.st !== 'lost') || p.odds || (p.otries || 0) >= lim) continue;
@@ -306,6 +334,7 @@ async function closingOdds(id, key) {
   }
 
   P.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
+  B.sort((x, y) => (y.date > x.date ? 1 : y.date < x.date ? -1 : 0));
   store.updated = TODAY;
   fs.writeFileSync(STORE, JSON.stringify(store, null, 1) + '\n');
 
@@ -318,4 +347,6 @@ async function closingOdds(id, key) {
   const s = P.reduce((a, p) => (a[p.st] = (a[p.st] || 0) + 1, a), {});
   console.log(`Picks: +${added} new, ${updated} locked (odds refreshed), ${graded} graded, ${filled} closing odds added. ` +
     `Record: ${s.won || 0} won, ${s.lost || 0} lost, ${s.void || 0} void, ${s.pending || 0} pending.`);
+  const sb = B.reduce((a, p) => (a[p.st] = (a[p.st] || 0) + 1, a), {});
+  console.log(`Big odds picks: +${addedB} new. Record: ${sb.won || 0} won, ${sb.lost || 0} lost, ${sb.void || 0} void, ${sb.pending || 0} pending.`);
 })().catch(e => { console.error('track.js failed:', e.message); process.exit(1); });
