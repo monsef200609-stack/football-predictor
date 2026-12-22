@@ -242,6 +242,7 @@ SB_TESTS = {
     "H&O1.5": lambda i, j: i > j and i + j >= 2, "H&O2.5": lambda i, j: i > j and i + j >= 3, "H&U3.5": lambda i, j: i > j and i + j <= 3,
     "A&O1.5": lambda i, j: j > i and i + j >= 2, "A&O2.5": lambda i, j: j > i and i + j >= 3, "A&U3.5": lambda i, j: j > i and i + j <= 3,
     "BTTS&O2.5": lambda i, j: i > 0 and j > 0 and i + j >= 3, "BTTS&U3.5": lambda i, j: i > 0 and j > 0 and i + j <= 3,
+    "BTTS2": lambda i, j: i >= 2 and j >= 2,
 }
 EST_KEYS = ("1UPH", "1UPA", "HO1.5", "AO1.5", "HU1.5", "AU1.5", "HO2.5", "AO2.5", "DNBH", "DNBA") + tuple(SB_TESTS)
 

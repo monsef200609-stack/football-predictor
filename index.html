@@ -970,8 +970,9 @@ const SB={'H&BTTS':['Home team to win & both teams score',(i,j)=>i>j&&j>0],'A&BT
   '12&BTTS':['Either team to win & both teams score',(i,j)=>i!==j&&i>0&&j>0],
   'H&O1.5':['Home team to win & over 1.5 goals',(i,j)=>i>j&&i+j>=2],'H&O2.5':['Home team to win & over 2.5 goals',(i,j)=>i>j&&i+j>=3],'H&U3.5':['Home team to win & under 3.5 goals',(i,j)=>i>j&&i+j<=3],
   'A&O1.5':['Away team to win & over 1.5 goals',(i,j)=>j>i&&i+j>=2],'A&O2.5':['Away team to win & over 2.5 goals',(i,j)=>j>i&&i+j>=3],'A&U3.5':['Away team to win & under 3.5 goals',(i,j)=>j>i&&i+j<=3],
-  'BTTS&O2.5':['Both teams score & over 2.5 goals',(i,j)=>i>0&&j>0&&i+j>=3],'BTTS&U3.5':['Both teams score & under 3.5 goals',(i,j)=>i>0&&j>0&&i+j<=3]};
-const sbMin=k=>k==='BTTS&O2.5'?2:1.7,sbFloor=k=>sbMin(k)>=2?.4:.45;
+  'BTTS&O2.5':['Both teams score & over 2.5 goals',(i,j)=>i>0&&j>0&&i+j>=3],'BTTS&U3.5':['Both teams score & under 3.5 goals',(i,j)=>i>0&&j>0&&i+j<=3],
+'BTTS2':['Both teams to score 2 or more goals',(i,j)=>i>=2&&j>=2]};
+const sbMin=k=>k==='BTTS2'?2:1.7,sbFloor=k=>k==='BTTS2'?.25:.45;
 const fMinOf=k=>SB[k]?sbMin(k):LOW13.test(k)?1.3:PK.fMin;
 function oneUp(lh,la){const n=90;const run=(a,b)=>{a/=n;b/=n;let st=new Array(16).fill(0);st[8]=1;let hit=0;
   for(let m=0;m<n;m++){const nx=new Array(16).fill(0);for(let d=0;d<16;d++){const s=st[d];if(!s)continue;

@@ -90,6 +90,7 @@ function settle(key, hs, as) {
     case 'DNBA': return ah(-d);
     case 'BTTS': return yes(hs > 0 && as > 0);
     case 'NBTS': return yes(!(hs > 0 && as > 0));
+    case 'BTTS2': return yes(hs >= 2 && as >= 2);
     case '1UPH': return d > 0 ? 'won' : hs === 0 ? 'lost' : null;
     case '1UPA': return d < 0 ? 'won' : as === 0 ? 'lost' : null;
   }
@@ -161,6 +162,7 @@ const SB_TESTS = {
   'H&O1.5': (i, j) => i > j && i + j >= 2, 'H&O2.5': (i, j) => i > j && i + j >= 3, 'H&U3.5': (i, j) => i > j && i + j <= 3,
   'A&O1.5': (i, j) => j > i && i + j >= 2, 'A&O2.5': (i, j) => j > i && i + j >= 3, 'A&U3.5': (i, j) => j > i && i + j <= 3,
   'BTTS&O2.5': (i, j) => i > 0 && j > 0 && i + j >= 3, 'BTTS&U3.5': (i, j) => i > 0 && j > 0 && i + j <= 3,
+  'BTTS2': (i, j) => i >= 2 && j >= 2,
 };
 const EST_KEYS = ['1UPH', '1UPA', 'HO1.5', 'AO1.5', 'HU1.5', 'AU1.5', 'HO2.5', 'AO2.5', 'DNBH', 'DNBA', ...Object.keys(SB_TESTS)];
 function poisRow(l, n = 11) { const r = []; let t = Math.exp(-l); for (let k = 0; k < n; k++) { r.push(t); t *= l / (k + 1); } return r; }
