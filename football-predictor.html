@@ -769,6 +769,18 @@ body[data-v=compare] .sec{margin-top:4px}
 .ancx .hi{color:#3ddc84}.ancx .lo{color:#ff6b6b}
 .ancx-go{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--gold,#e8b84a);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .ancx-go:hover{background:var(--s2)}
+.ancq{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 10px;padding:0 2px;scrollbar-width:none}
+.ancq::-webkit-scrollbar{display:none}
+.ancq button{flex:none;border:1px solid var(--ln2);background:var(--s2);color:#cfcdd6;font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer}
+.ancq button.on{background:var(--goldg,#e8b84a);color:#16130b;border-color:transparent}
+.ancm{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--ln2);background:var(--s2);color:inherit;font:inherit;padding:10px 12px;border-radius:12px;cursor:pointer}
+.ancm span{display:flex;flex-direction:column;min-width:0}
+.ancm small{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.ancm b{font-size:13.5px;line-height:1.3}
+.ancm i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--gold,#e8b84a);flex:none}
+.ancst{margin:10px 0 0;padding:12px}
+.ancr{margin-top:12px}
+.ancx .anfc{margin-top:0}
 </style>
 </head>
 <body>
@@ -1572,7 +1584,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     navMark();renderAn()});
   document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;a.fx=null;navMark();renderAn()});
   document.querySelectorAll('#av .anmd button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='cmp'){anToCmp();return}if(a.mode===b.dataset.m&&!a.fx)return;a.mode=b.dataset.m;a.fx=null;if(a.mode!=='fx'&&a.ven==='split')a.ven='all';navMark();renderAn()});
-  document.querySelectorAll('#av .anfr').forEach(b=>b.onclick=()=>{a.fx=b.dataset.fx;setV('analyzer');mx()});
+  document.querySelectorAll('#av .anfr').forEach(b=>b.onclick=()=>{const [h,aw]=b.dataset.fx.split('|');a.fx=null;if(lg!==a.lg){lg=a.lg;build()}openCmp(h,aw)});
   document.querySelectorAll('#av .anfo2').forEach(b=>b.onclick=()=>{lg=a.lg;build();openCmp(b.dataset.h,b.dataset.a)});
   document.querySelectorAll('#av .t').forEach(e=>e.onclick=()=>{lg=a.lg;build();run();openTeam(e.dataset.n)});
   navMark()}
@@ -1697,20 +1709,55 @@ function anToCmp(){const a=AN;if(a.fx){const [h,aw]=a.fx.split('|');if(lg!==a.lg
 function anCmpHd(){const el=$('cmphd');if(!el)return;
   el.innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick any two teams: the model, their form and how often your Analyzer market happened for each.</div></div></div><div class='anmd'>${[['rank','Team ranking'],['fx','Next matches'],['cmp','Compare teams']].map(([k,l])=>`<button type='button' class='${k==='cmp'?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='cmp')return;AN.mode=m;AN.fx=null;if(anLgOk(lg))AN.lg=lg;if(m!=='fx'&&AN.ven==='split')AN.ven='all';setV('analyzer');mx()})}
-function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let el=$('ancx');if(!el){el=document.createElement('div');el.id='ancx'}const ref=cv.querySelector(':scope>h2.sech');if(ref)cv.insertBefore(el,ref);else cv.appendChild(el);
+/* the market choices, shared by every Analyzer tab (same code as in renderAn) */
+function anCtl(a){const mk=AMK[a.mk],fmt=x=>String(x).replace('.',','),lines=mk.out?[]:anLines(a.mk,a.side,a.half);
+  const sel=(k,lab,opts,cur,dis,on)=>`<label class='anq${on?' on':''}${dis?' dis':''}'><span>${lab}</span><select data-k='${k}'${dis?' disabled':''}>${opts.map(([x,l])=>`<option value='${x}'${String(x)===String(cur)?' selected':''}>${l}</option>`).join('')}</select></label>`;
+  return sel('mk','1 \u00b7 Market',Object.entries(AMK).map(([k,m])=>[k,m.n]),a.mk)
+    +(mk.out?sel('side','Counted for',[['x','The match']],'x',true):sel('side','Counted for',Object.entries(ASIDE),a.side))
+    +(mk.out?sel('out','2 \u00b7 Outcome',[['','Choose\u2026'],...mk.out.map(o=>[o,o])],a.out||'',false,!!a.out)
+            :sel('ov','2 \u00b7 Over',[['','\u2014'],...lines.map(x=>[x,'Over '+fmt(x)])],a.ov??'',false,a.ov!=null))
+    +(mk.out?sel('un','3 \u00b7 Under',[['','Not used']],'',true)
+            :sel('un','3 \u00b7 Under',[['','\u2014'],...lines.map(x=>[x,'Under '+fmt(x)])],a.un??'',false,a.un!=null))
+    +sel('half','4 \u00b7 Half',Object.entries(AHALF),a.half)
+    +sel('comp','5 \u00b7 Competitions',[['league','League only'],['all','All competitions']],a.comp)
+    +sel('n','Matches',[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']],a.n)
+    +sel('ven','Venue',[['all','All matches'],['split','Home side at home, away side away']],a.ven==='split'?'split':'all')}
+function anSet(a,k,x){const mk=AMK[a.mk];
+  if(k==='mk'){a.mk=x;a.out=null;const L=anLines(x,a.side,a.half);if(!AMK[x].out&&!L.includes(a.ov)&&!L.includes(a.un)){a.ov=L[Math.min(2,L.length-1)];a.un=null}}
+  else if(k==='ov'){a.ov=x===''?null:+x;if(x!=='')a.un=null}else if(k==='un'){a.un=x===''?null:+x;if(x!=='')a.ov=null}
+  else if(k==='out')a.out=x||null;else if(k==='n')a.n=+x;else a[k]=x;
+  if((k==='side'||k==='half')&&!mk.out){const L=anLines(a.mk,a.side,a.half);if(a.ov!=null&&!L.includes(a.ov))a.ov=L[Math.min(2,L.length-1)];if(a.un!=null&&!L.includes(a.un))a.un=L[Math.min(2,L.length-1)]}}
+/* one-tap markets he uses most */
+const ANQ=[['Over 2.5 goals',{mk:'goals',side:'total',half:'f',ov:2.5,un:null,out:null}],['Both teams score',{mk:'btts',half:'f',out:'Yes',ov:null,un:null}],
+  ['Over 9.5 corners',{mk:'cor',side:'total',half:'f',ov:9.5,un:null,out:null}],['Double chance',{mk:'win',half:'f',out:'Win or draw',ov:null,un:null}]];
+const anQOn=q=>Object.entries(q).every(([k,x])=>AN[k]===x||(k==='side'&&AMK[AN.mk].out));
+let anCmpOpen=null;
+function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let el=$('ancx');if(!el){el=document.createElement('div');el.id='ancx'}
+  const ref=cv.querySelector(':scope>.vctx');if(ref&&ref.nextSibling)cv.insertBefore(el,ref.nextSibling);else{const r2=cv.querySelector(':scope>h2.sech');if(r2)cv.insertBefore(el,r2);else cv.appendChild(el)}
   const nm=D[lg].t.map(t=>t[0]),h=nm[+$('H').value],aw=nm[+$('A').value];
   if(!h||!aw||h===aw||!anLgOk(lg)){el.className='';el.innerHTML='';return}
-  anLoad();const a={...AN,lg,mode:'fx',fx:null},mk=AMK[a.mk],ready=mk.out?!!a.out:(a.ov!=null||a.un!=null),basic=['goals','btts','win'].includes(a.mk)&&a.half==='f'&&a.comp!=='all';
+  anLoad();AN.lg=lg;const a=AN,mk=AMK[a.mk],ready=mk.out?!!a.out:(a.ov!=null||a.un!=null),basic=['goals','btts','win'].includes(a.mk)&&a.half==='f'&&a.comp!=='all';
+  if(anCmpOpen===null)anCmpOpen=innerWidth>=700;
   let body;
   if(!STATS)body=`<p class='note'>Loading match statistics\u2026</p>`;
-  else if(!ready)body=`<p class='note'>Pick a market in the Analyzer to see it here for these two teams.</p>`;
+  else if(!ready)body=`<p class='note'>${mk.out?'Choose an outcome in step 2.':'Choose an Over line (step 2) or an Under line (step 3).'}</p>`;
   else if(!basic&&!anHas())body=`<p class='note'>Match statistics are still being collected for this market.</p>`;
   else{let P=null;try{P=anPairOf(a,h,aw)}catch(e){}
-    const t=(x,lab)=>`<div class='ancx-t'>${bdg(x.n,26)}<div><b>${esc(x.n)}</b><small>${lab} \u00b7 ${x.cnt?x.hits+'/'+x.cnt+' matches':'no data'}</small></div><b class='ancx-p ${anCls(x.pct)}'>${x.cnt?pc(x.pct)+'%':'\u2013'}</b></div>`;
-    body=P?t(P.H,'Home')+t(P.A,'Away')+`<div class='ancx-b'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b></div>`:`<p class='note'>No data for these teams yet.</p>`}
-  el.className='card ancx';
-  el.innerHTML=`<div class='ancx-h'><span>Analyzer check</span><small>${anDesc(a)}</small></div>${body}<button type='button' class='ancx-go'>Change market \u00b7 see every match \u203a</button>`;
-  el.querySelector('.ancx-go').onclick=()=>{AN.lg=lg;AN.mode='fx';AN.fx=h+'|'+aw;setV('analyzer');mx()}}
+    const side=(t,lab)=>`<div class='anfs'><div class='anft t' data-n='${t.n}'>${bdg(t.n,30)}<div><b>${t.n}</b><small>${lab}</small></div></div>
+      <div class='anfb'><b class='${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}</b><span>${t.cnt?`${t.hits}/${t.cnt} matches`:'no data'}${t.avg!=null?` \u00b7 avg ${t.avg.toFixed(1)}`:''}</span></div>
+      <div class='anfl'>${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='anfm'><i class='${x.r.hit?'y':'n'}'></i><span class='anfd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anfo'>${hm?'vs':'at'} ${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span><span class='anfs2'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='anfx'>${x.r.x!=null?x.r.x:x.r.r||''}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div></div>`;
+    body=P?`<div class='anfc'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>average of the two rates</small></div><div class='anfg'>${side(P.H,'Home')}${side(P.A,'Away')}</div>
+      <p class='note' style='margin:8px 2px 0'>Newest match first. Green: it happened; red: it didn\u2019t.</p>`:`<p class='note'>No data for these teams yet.</p>`}
+  el.className='card ancx anfx2';
+  el.innerHTML=`<div class='ancx-h'><span>Analyzer check</span></div>
+    <div class='ancq'>${ANQ.map(([l,q],i)=>`<button type='button' class='${anQOn(q)?'on':''}' data-q='${i}'>${l}</button>`).join('')}</div>
+    <button type='button' class='ancm${anCmpOpen?' open':''}'><span><small>Market</small><b>${anDesc(a)}</b></span><i>${anCmpOpen?'Close':'Change'}</i></button>
+    ${anCmpOpen?`<div class='anst ancst'><div class='anqg'>${anCtl(a)}</div>${mk.hint?`<small class='anhint'>${mk.hint}</small>`:''}</div>`:''}
+    <div class='ancr'>${body}</div>`;
+  el.querySelectorAll('.ancq button').forEach(b=>b.onclick=()=>{Object.assign(AN,ANQ[+b.dataset.q][1]);anCmpCard()});
+  el.querySelector('.ancm').onclick=()=>{anCmpOpen=!anCmpOpen;anCmpCard()};
+  el.querySelectorAll('.ancst select[data-k]').forEach(s=>s.onchange=()=>{anSet(AN,s.dataset.k,s.value);anCmpCard()});
+  el.querySelectorAll('.anft.t').forEach(e=>e.onclick=()=>openTeam(e.dataset.n))}
 const anCmpBase=compare;
 compare=function(){const r=anCmpBase.apply(this,arguments);anCmpHd();anCmpCard();return r};
 $('sw').addEventListener('click',()=>{if(v==='compare')anCmpCard()});
