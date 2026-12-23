@@ -32,6 +32,11 @@ STATS = {"sot": ("shots_on_target", "shotsOnTarget", "shots_on_goal"),
          "cor": ("corner_kicks", "corners", "cornerKicks"),
          "yc": ("yellow_cards", "yellowCards", "yellow"),
          "rc": ("red_cards", "redCards", "red")}
+# full match only (keeps stats.json small): possession %, all shots, big chances, and xG (a decimal)
+EXTRA = {"pos": ("ball_possession", "possession", "ballPossession"),
+         "sh": ("total_shots", "totalShots", "shots"),
+         "bc": ("big_chances", "bigChances")}
+XG = ("xg", "expected_goals", "expectedGoals")
 HALVES = {"f": (None, "full", "all", "match", "full_time", "total"),
           "h1": ("first_half", "1st_half", "firstHalf", "1st", "half_1", "ht"),
           "h2": ("second_half", "2nd_half", "secondHalf", "2nd", "half_2")}
@@ -90,6 +95,16 @@ def num(v):
         return None
 
 
+def numf(v):
+    """xG: a decimal, sometimes wrapped as {"actual": 1.13}."""
+    if isinstance(v, dict):
+        v = ud.first(v, "actual", "value", "total")
+    try:
+        return None if v is None or v == "" else round(float(v), 2)
+    except (TypeError, ValueError):
+        return None
+
+
 def side_block(block, side):
     """block['home'] / block['away'], tolerating a few other layouts."""
     if not isinstance(block, dict):
@@ -121,6 +136,14 @@ def parse_stats(raw):
             hv, av = num(ud.first(h, *names)), num(ud.first(a, *names))
             if hv is not None and av is not None:
                 vals[key] = [hv, av]
+        if half == "f":
+            for key, names in EXTRA.items():
+                hv, av = num(ud.first(h, *names)), num(ud.first(a, *names))
+                if hv is not None and av is not None:
+                    vals[key] = [hv, av]
+            hv, av = numf(ud.first(h, *XG)), numf(ud.first(a, *XG))
+            if hv is not None and av is not None:
+                vals["xg"] = [hv, av]
         if vals:
             out[half] = vals
     return out
@@ -267,7 +290,7 @@ def main():
             del M[k]
         store.pop("cups_day", None)
         store["v"] = 2
-    found, added, errors = {}, 0, []
+    found, added, refilled, errors = {}, 0, 0, []
 
     try:
         # 1. this season's finished league matches (every run: about 5-10 requests)
@@ -315,6 +338,19 @@ def main():
             M[k] = {"c": comp, "d": ev["d"].isoformat(), "h": canon(ev["h"]), "a": canon(ev["a"]),
                     "s": [int(ev["hs"]), int(ev["as"])], "ht": ht, **st}
             added += 1
+        # 4. matches stored before possession, shots, big chances and xG were kept: fetch their stats
+        #    again, newest first, with what this run has left (each match is tried once: "x2")
+        refill = sorted((k for k, m in M.items() if "f" in m and "pos" not in m["f"] and not m.get("x2")),
+                        key=lambda k: M[k].get("d", ""), reverse=True)
+        for k in refill:
+            if api.run_used >= api.max_run - 5:
+                break
+            raw = api.get(f"/events/{k}/stats/")
+            st = parse_stats(raw) if raw else {}
+            if st.get("f"):
+                M[k]["f"] = {**M[k]["f"], **st["f"]}
+            M[k]["x2"] = 1
+            refilled += 1
     except Budget:
         errors.append("request cap reached, the rest comes next run")
     except requests.HTTPError as ex:
@@ -330,6 +366,8 @@ def main():
         PROBE.write_text(json.dumps(trim(probe), indent=1, ensure_ascii=False), encoding="utf-8")
     left = len([k for k in found if k not in M])
     have = sum(1 for m in M.values() if "f" in m)
+    old = sum(1 for m in M.values() if "f" in m and "pos" not in m["f"] and not m.get("x2"))
+    print(f"Extra stats (possession, shots, big chances, xG): +{refilled} older matches filled in, {old} still to do.")
     print(f"Stats: +{added} matches ({len(M)} stored, {have} with shots/corners/cards, {left} still to fetch). "
           f"Requests today: {store['used']}/{DAILY_CAP}." + (" " + "; ".join(errors) if errors else ""))
 

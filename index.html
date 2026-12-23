@@ -1043,32 +1043,30 @@ function ruleFor(k,hn,an,pH,pA,xh,xa,bt){const g=(n,v)=>{const s=vstats(k,n,v);r
 /* Champions League knockout rounds are played February to June (the league phase ends in January) */
 function uclKO(k,hn,an){if(k!=='Champions League'||!MF[k])return false;const f=MF[k].find(x=>x[1]===hn&&x[2]===an);if(!f)return false;
   const mo=String(f[0]||'').slice(-3);return['Feb','Mar','Apr','May','Jun'].includes(mo)}
-/* ---- corners (his rule): both teams create a lot (shots on target AND bookmakers' xG above the league average) -> over;
-   both are defensive (both below) -> under; anything else -> no corner bet. Real bookmaker corner odds of 1.45+ needed. */
+/* ---- corners (his rule): ONLY two strong teams -> total corners over, at most the 9.5 line (never over 10.5+),
+   real bookmaker odds of 1.45+. No under, no single-team corners. Strong = top 30% of the table on points per game. */
 const CRN={},CMIN=1.45;
 function crnData(k){if(!STATS||!STATS.m||STATS.fail)return null;if(CRN[k]&&CRN[k].src===STATS)return CRN[k];
-  const T={},L={c:[0,0],g:[0,0],sot:0,ns:0,n:0},add=(n,v,cf,ca,so)=>{const t=T[n]||(T[n]={h:[0,0,0],a:[0,0,0],sot:0,ns:0}),x=t[v];x[0]+=cf;x[1]+=ca;x[2]++;if(so!=null){t.sot+=so;t.ns++}};
-  for(const m of Object.values(STATS.m)){if(m.c!==k||!m.f||!m.f.cor)continue;const[c1,c2]=m.f.cor,so=m.f.sot;add(m.h,'h',c1,c2,so?so[0]:null);add(m.a,'a',c2,c1,so?so[1]:null);
-    L.c[0]+=c1;L.c[1]+=c2;L.n++;if(so){L.sot+=so[0]+so[1];L.ns+=2}if(m.s){L.g[0]+=+m.s[0]||0;L.g[1]+=+m.s[1]||0}}
-  return CRN[k]=L.n>=30&&L.ns?{src:STATS,T,lh:L.c[0]/L.n,la:L.c[1]/L.n,sot:L.sot/L.ns,gh:L.g[0]/L.n,ga:L.g[1]/L.n}:null}
+  const T={},L={c:[0,0],n:0},add=(n,v,cf,ca)=>{const t=T[n]||(T[n]={h:[0,0,0],a:[0,0,0]}),x=t[v];x[0]+=cf;x[1]+=ca;x[2]++};
+  for(const m of Object.values(STATS.m)){if(m.c!==k||!m.f||!m.f.cor)continue;const[c1,c2]=m.f.cor;add(m.h,'h',c1,c2);add(m.a,'a',c2,c1);L.c[0]+=c1;L.c[1]+=c2;L.n++}
+  return CRN[k]=L.n>=30?{src:STATS,T,lh:L.c[0]/L.n,la:L.c[1]/L.n}:null}
 function crnLam(d,hn,an){const H=d.T[hn],A=d.T[an];if(!H||!A)return null;
-  const all=(t,x)=>(t.h[x]+t.a[x])/((t.h[2]+t.a[2])||1);if(H.h[2]+H.a[2]<6||A.h[2]+A.a[2]<6||H.ns<6||A.ns<6)return null;
+  const all=(t,x)=>(t.h[x]+t.a[x])/((t.h[2]+t.a[2])||1);if(H.h[2]+H.a[2]<6||A.h[2]+A.a[2]<6)return null;
   const avg=(d.lh+d.la)/2,sc=[];
   if(H.h[2]>=4&&A.a[2]>=4)sc.push([(H.h[0]/H.h[2]+A.a[1]/A.a[2])/2,(A.a[0]/A.a[2]+H.h[1]/H.h[2])/2]);
   sc.push([(all(H,0)+all(A,1))/2*d.lh/avg,(all(A,0)+all(H,1))/2*d.la/avg]);
-  const b=sc[0];sc.push([b[0]*.92,b[1]*.92],[b[0]*1.08,b[1]*1.08]);return{sc,sH:H.sot/H.ns,sA:A.sot/A.ns}}
+  const b=sc[0];sc.push([b[0]*.92,b[1]*.92],[b[0]*1.08,b[1]*1.08]);return{sc,H,A}}
 function crnMkts(lh,la,lines){const P=[];for(let i=0;i<=25;i++){P[i]=[];for(let j=0;j<=25;j++)P[i][j]=pm(lh,i)*pm(la,j)}
   const out=[];for(const L of lines){let o=0;for(let i=0;i<=25;i++)for(let j=0;j<=25;j++)if(i+j>L)o+=P[i][j];
     out.push({key:'CO'+L,label:'Over '+L+' corners',w:o,l:1-o,u:0,c:o,f:o>1e-9?1/o:99},{key:'CU'+L,label:'Under '+L+' corners',w:1-o,l:o,u:0,c:1-o,f:1-o>1e-9?1/(1-o):99})}return out}
 function crnCands(k,hn,an,cMin){const d=crnData(k),o=oddsOf(k,hn,an);if(!d||!o)return[];
   const lines=[...new Set(Object.keys(o).map(x=>/^C[OU](\d+\.5)$/.exec(x)).filter(Boolean).map(r=>+r[1]))].sort((a,b)=>a-b);if(!lines.length)return[];
-  const C=crnLam(d,hn,an);if(!C)return[];const xg=o.xg;
-  const dir=!xg?null:C.sH>d.sot&&C.sA>d.sot&&xg[0]>d.gh&&xg[1]>d.ga?'O':C.sH<d.sot&&C.sA<d.sot&&xg[0]<d.gh&&xg[1]<d.ga?'U':null;
-  const why=dir==='O'?'Corners: both teams create a lot (shots on target and xG above the league average)':'Corners: both teams are defensive (few shots on target, low xG)';
+  const C=crnLam(d,hn,an);if(!C)return[];const tH=tierOf2(k,hn),tA=tierOf2(k,an);
+  const dir=tH==='S'&&tA==='S'?'O':null,why='Corners: two strong teams';
   const all=C.sc.map(s=>crnMkts(s[0],s[1],lines)),nb=crnMkts(d.lh,d.la,lines),xc=C.sc[0][0]+C.sc[0][1];
   return all[0].map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),edge=m.c-nb[i].c,edgeMin=cmin-nb[i].c;
     return{...m,cmin,nb:nb[i].c,edge,edgeMin,crn:xc,crnWhy:why,bok:false,
-      ok:!!dir&&m.key[1]===dir&&bkOk(k,hn,an,m.key,CMIN)&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin}})}
+      ok:!!dir&&m.key[1]===dir&&parseFloat(m.key.slice(2))<=9.5&&bkOk(k,hn,an,m.key,CMIN)&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin}})}
 /* no pick until the match has bookmaker odds (real, or estimated from the real ones) at the minimum or better */
 function bkOk(k,hn,an,key,mn){const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[key];return!!x&&x>=mn}
 function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;return bkOk(k,hn,an,m.key,mn)}
