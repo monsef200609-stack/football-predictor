@@ -520,7 +520,7 @@ h1,h2,.lh h2,.tp h2,.anhd h1{letter-spacing:-.02em}
 .pph i{font-style:normal;font-size:11px;font-weight:700;color:var(--mut)}.pph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .coach{display:flex;align-items:center;gap:12px;padding:12px 14px}.coach small{display:block;color:var(--mut);font-size:11px}.coach b{display:block}
 .luw{padding:14px}.luh{display:flex;align-items:center;gap:14px;margin-bottom:12px}.luh small{display:block;color:var(--mut);font-size:12px}
-.fm{font-size:22px;color:#e8b84a;background:rgba(232,184,74,.1);border:1px solid rgba(232,184,74,.4);border-radius:10px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.fm{font-size:22px;color:#e8b84a;background:rgba(232,184,74,.1);border:1px solid rgba(232,184,74,.4);border-radius:10px;padding:6px 12px;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .lusc{color:var(--mut);font-weight:500;margin-left:4px}
 .pitch{position:relative;height:440px;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(0deg,#1d3b2a 0 44px,#1a3526 44px 88px);border:2px solid rgba(255,255,255,.12)}
 .pitch i{position:absolute;border:2px solid rgba(255,255,255,.13)}.pitch .pl1{left:0;right:0;top:50%;height:0;border-width:2px 0 0}
@@ -848,14 +848,15 @@ const POSN={G:'Goalkeepers',D:'Defenders',M:'Midfielders',F:'Forwards'};
 const posK=p=>{p=String(p||'').toUpperCase();return p[0]==='G'?'G':p[0]==='D'?'D':p[0]==='M'?'M':p[0]==='F'||p[0]==='A'||p==='ST'?'F':''};
 const avB=(a,inj,ret)=>a==='injured'?`<span class='avb inj'>Injured${inj?' \u00b7 '+esc(inj):''}${ret?' \u00b7 back ~'+fDay(ret):''}</span>`:a==='doubtful'?`<span class='avb dbt'>Doubtful${inj?' \u00b7 '+esc(inj):''}</span>`:a==='suspended'?`<span class='avb sus'>Suspended</span>`:'';
 function noTeamData(what){return`<div class='card note'>${TEAMS?`${what} for this team ${TEAMS.fail?'could not be loaded':'are not loaded yet'}. The robot collects them once a day, so they appear after its next runs.`:'Loading\u2026'}</div>`}
-/* formation pitch: goalkeeper at the bottom, forwards at the top */
+/* formation pitch: goalkeeper at the bottom, forwards at the top. The API lists each line from the RIGHT side to the
+   left (right back first, left back last), so the first player of a line goes on the right */
 function lineupTab(T){const lu=T&&T.lu;let h='';
   if(T&&T.coach)h+=`<div class='card coach'>${pPic(null,T.coach[1],40)}<div><small>Coach</small><b>${esc(T.coach[1])}</b>${T.coach[2]?`<small>since ${fDay(T.coach[2])} ${new Date(T.coach[2]).getFullYear()}</small>`:''}</div></div>`;
   if(!lu)return h+noTeamData('Lineups');
   const xi=lu.xi,f=String(lu.f||'').split('-').map(Number).filter(x=>x>0);let lines=[];
   if(f.length&&f.reduce((a,b)=>a+b,0)===xi.length-1){lines.push([xi[0]]);let i=1;for(const c of f){lines.push(xi.slice(i,i+c));i+=c}}
   else{const g={G:[],D:[],M:[],F:[],'':[]};xi.forEach(p=>g[posK(p[2])].push(p));lines=['G','D','M','F'].map(k=>g[k]).filter(l=>l.length);if(g[''].length)lines.push(g[''])}
-  const n=lines.length,pl=lines.map((l,i)=>l.map((p,j)=>`<div class='pp' style='bottom:${n>1?6+i*(82/(n-1)):45}%;left:${(j+1)*100/(l.length+1)}%'>${pPic(p[0],p[1],38)}<b>${p[3]!=null?p[3]:''}</b><span>${esc(String(p[1]).split(' ').slice(-1)[0])}</span></div>`).join('')).join('');
+  const n=lines.length,pl=lines.map((l,i)=>l.map((p,j)=>`<div class='pp' style='bottom:${n>1?6+i*(82/(n-1)):45}%;left:${(l.length-j)*100/(l.length+1)}%'>${pPic(p[0],p[1],38)}<b>${p[3]!=null?p[3]:''}</b><span>${esc(String(p[1]).split(' ').slice(-1)[0])}</span></div>`).join('')).join('');
   const sc=lu.s?(lu.v==='H'?lu.s[0]+' - '+lu.s[1]:lu.s[1]+' - '+lu.s[0]):'';
   return h+`<h2 class='sh'>Last lineup</h2><div class='card luw'><div class='luh'><b class='fm'>${esc(lu.f||'?')}</b><div><b>${lu.v==='H'?'vs':'at'} ${esc(lu.o)}${sc?` <span class='lusc'>${sc}</span>`:''}</b><small>${esc(lu.c)} \u00b7 ${fDay(lu.d)}${lu.st==='predicted'?' \u00b7 predicted':''}</small></div></div><div class='pitch'><i class='pl1'></i><i class='pl2'></i><i class='pl3'></i>${pl}</div></div>`}
 function squadTab(T){if(!T||!(T.sq||[]).length)return noTeamData('Squad details');
