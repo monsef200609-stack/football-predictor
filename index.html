@@ -964,7 +964,7 @@ function blend(H,Dr,A,pf){return pf?[(1-ENG.wP)*H+ENG.wP*pf[0]/100,(1-ENG.wP)*Dr
 let cvA='home',cvB='away',pfl='all';
 const PK={fMin:1.40,cMin:.55,margin:.03,edge:.05,edgeMin:.02};
 /* lowest odds ever played: 1.30 for both teams to score, double chance and 1UP, 1.70 / 2.00 for the two-part bets (SB), 1.40 for everything else */
-const LOW13=/^(BTTS|1UP[HA])/;
+const LOW13=/^(BTTS|1UP[HA]|1X|X2)/;
 /* bookmakers' two-part single markets (result & both teams score, result & goals, BTTS & goals):
    minimum odds 1.70 (2.00 for BTTS & over 2.5); FootEdge must give at least 45% (40% for 2.00+) */
 const SB={'H&BTTS':['Home team to win & both teams score',(i,j)=>i>j&&j>0],'A&BTTS':['Away team to win & both teams score',(i,j)=>j>i&&i>0],
