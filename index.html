@@ -750,6 +750,25 @@ body[data-v=admin] .w>*:not(#dv):not(.nbar){display:none!important}
 .ad-k b.sm{font-size:18px;line-height:1.25;margin-top:8px}
 .ad-legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12.5px;color:var(--mut);margin:-2px 2px 12px}
 .ad-legend .cv{margin-right:5px}
+/* Analyzer + Compare together */
+#cmphd{display:none}
+body[data-v=compare] #cmphd{display:block}
+body[data-v=compare] .sec{margin-top:4px}
+.ancx{margin-top:12px;padding:14px}
+.ancx-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ancx-h span{font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--gold,#e8b84a)}
+.ancx-h small{font-size:13px;font-weight:700;color:var(--tx,#fff)}
+.ancx-t{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}
+.ancx-t>div{flex:1;min-width:0}
+.ancx-t b{display:block;font-size:14px}
+.ancx-t small{color:var(--mut);font-size:12px}
+.ancx-p{font-size:20px!important;font-weight:800}
+.ancx-b{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-top:6px;border-radius:12px;background:var(--s2)}
+.ancx-b span{font-size:13px;color:var(--mut);font-weight:600}
+.ancx-b b{font-size:20px;font-weight:800}
+.ancx .hi{color:#3ddc84}.ancx .lo{color:#ff6b6b}
+.ancx-go{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--gold,#e8b84a);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.ancx-go:hover{background:var(--s2)}
 </style>
 </head>
 <body>
@@ -760,7 +779,7 @@ body[data-v=admin] .w>*:not(#dv):not(.nbar){display:none!important}
 <div class="sub">Poisson model · standings and goals as of 18 December 2026</div>
 <div class="tabs" id="tabs"></div>
 <section id="hv"></section><section id="mx"></section><section id="tv"></section><section id="av"></section><section id="dv"></section>
-<h2 class='sec'>Match analysis</h2>
+<div id="cmphd"></div><h2 class='sec'>Match analysis</h2>
 <div class="pick">
 <div><label>Home team</label><select id="H"></select></div>
 <button class="sw" id="sw" title="Swap teams" aria-label="Swap teams">⇄</button>
@@ -935,9 +954,9 @@ function ts(n,m){const L=D[lg],S=strengths(L),s=S.find(z=>z.n===n),H=m==='home',
   return{lf,la,w:w/T,d:dr/T,l:lo/T,o:ov(lf+la,2.5),bt:(1-Math.exp(-lf))*(1-Math.exp(-la)),cs:Math.exp(-la),cf:L.c/2*vf*Math.sqrt(s.a),ca:L.c/2*(2-vf)*Math.sqrt(s.d)}}
 const IC={a:"<svg viewBox='0 0 24 24'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/><circle cx='16' cy='9' r='2.2'/></svg>",m:"<svg viewBox='0 0 24 24'><rect x='2.5' y='5.5' width='19' height='13' rx='2.5'/><path d='M12 5.5v13'/><circle cx='12' cy='12' r='2.6'/><path d='M2.5 9.5h2.8v5H2.5M21.5 9.5h-2.8v5h2.8'/></svg>",s:"<svg viewBox='0 0 24 24'><path d='M3 20h18M3 20v-6h5v6M8 20V11h8v9M16 20v-4h5v4'/><path d='M12 3.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z'/></svg>",p:"<svg viewBox='0 0 24 24'><path d='M3 17l5-6 4 3 8-9'/><path d='M15 5h5v5'/><path d='M3 21h18'/></svg>",c:"<svg viewBox='0 0 24 24'><path d='M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4'/></svg>"};
 function renderNav(){
-  const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['cmp','Compare','c',v==='compare'],['an','Analyzer','a',v==='analyzer']];
-  // Compare button only on the Analyzer screen and the Compare screen itself (his request)
-  $('nav').innerHTML=T.filter(([g])=>g!=='cmp'||v==='compare'||v==='analyzer').map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
+  const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['an','Analyzer','a',v==='analyzer'||v==='compare']];
+  // Compare lives inside the Analyzer now (his request): no separate Compare button
+  $('nav').innerHTML=T.map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
   document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;
     if(g==='home'){setV('home',true)}else if(g==='cmp'){setV('compare',true)}else if(g==='an'){setV('analyzer',true)}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league',true)}
     mx()})}
@@ -1458,7 +1477,7 @@ function anLines(mk,side,half){const H=half!=='f',T=side==='total';
     cor:T?(H?[2.5,3.5,4.5,5.5,6.5]:[6.5,7.5,8.5,9.5,10.5,11.5,12.5]):(H?[.5,1.5,2.5,3.5,4.5]:[2.5,3.5,4.5,5.5,6.5,7.5]),
     cards:T?(H?[.5,1.5,2.5,3.5]:[1.5,2.5,3.5,4.5,5.5,6.5]):(H?[.5,1.5,2.5]:[.5,1.5,2.5,3.5])};return L[mk]||[]}
 function anLoad(){if(STATS||stLoad)return;stLoad=true;
-  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{FXC.clear();PKC.clear();if(v==='admin')renderAdmin();else if(v==='analyzer')renderAn();else if(v==='home')renderHome();else if(v==='league')mx();else if(v==='compare'&&UE.includes(lg))compare();else if(v==='team')renderTeam()})}
+  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{FXC.clear();PKC.clear();if(v==='admin')renderAdmin();else if(v==='analyzer')renderAn();else if(v==='compare')anCmpCard();else if(v==='home')renderHome();else if(v==='league')mx();else if(v==='compare'&&UE.includes(lg))compare();else if(v==='team')renderTeam()})}
 /* every match as {c,d,h,a,s,ht,f,h1,h2}; without stats.json, the 70-day results (scores only) */
 /* every match as {c,d,h,a,s,ht,f,h1,h2}: the collected statistics plus the 70-day league results
    (scores only) for matches not collected yet, so goals/BTTS/results always have enough matches */
@@ -1509,7 +1528,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     +sel('n','Matches',[[5,'Last 5'],[10,'Last 10'],[0,'Whole season']],a.n)
     +(a.mode==='fx'?sel('ven','Venue',[['all','All matches'],['split','Home side at home, away side away']],a.ven==='split'?'split':'all')
                    :sel('ven','Venue',[['all','All'],['home','Home only'],['away','Away only']],a.ven==='split'?'all':a.ven));
-  const modes=`<div class='anmd'>${[['rank','Team ranking'],['fx','Next matches']].map(([k,l])=>`<button type='button' class='${a.mode===k?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
+  const modes=`<div class='anmd'>${[['rank','Team ranking'],['fx','Next matches'],['cmp','Compare teams']].map(([k,l])=>`<button type='button' class='${a.mode===k?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
   const leagues=`<div class='chips anl'>${NAV.filter(([k])=>LIVE&&LIVE.D&&LIVE.D[k]).map(([k])=>`<button type='button' class='${a.lg===k?'on':''}' data-lg='${k}'>${ico(k,20)} ${k}</button>`).join('')}</div>`;
   const ready=mk.out?!!a.out:(a.ov!=null||a.un!=null);
   const stOnly=!['goals','btts','win'].includes(a.mk)||a.half!=='f',oldest=has&&STATS.todo!==0?Object.values(STATS.m).reduce((x,m)=>m.d&&m.d<x?m.d:x,'9'):null;
@@ -1543,7 +1562,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
     <div class='card anlst'><div class='anr hd'><span>#</span><span>Team</span><span>Latest, newest first</span><span>Hits</span><span>Rate</span><span></span></div>${R.map(row).join('')}</div>
     <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'?' at '+a.ven:''} that have this statistic. Green squares: it happened; red: it didn\u2019t. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
-  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>How often did it happen? Pick a market, then rank the teams or check the next matches.</div></div></div>${leagues}${modes}
+  $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>How often did it happen? Pick a market, then rank the teams, check the next matches or compare two teams.</div></div></div>${leagues}${modes}
    <div class='card anst'><div class='anqg'>${ctl}</div>${mk.hint?`<small class='anhint'>${mk.hint}</small>`:''}</div>${res}`;
   document.querySelectorAll('#av .anst select[data-k]').forEach(b=>b.onchange=()=>{const k=b.dataset.k,x=b.value;
     if(k==='mk'){a.mk=x;a.out=null;const L=anLines(x,a.side,a.half);if(!AMK[x].out&&!L.includes(a.ov)&&!L.includes(a.un)){a.ov=L[Math.min(2,L.length-1)];a.un=null}}
@@ -1552,7 +1571,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     if((k==='side'||k==='half')&&!mk.out){const L=anLines(a.mk,a.side,a.half);if(a.ov!=null&&!L.includes(a.ov))a.ov=L[Math.min(2,L.length-1)];if(a.un!=null&&!L.includes(a.un))a.un=L[Math.min(2,L.length-1)]}
     navMark();renderAn()});
   document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;a.fx=null;navMark();renderAn()});
-  document.querySelectorAll('#av .anmd button').forEach(b=>b.onclick=()=>{if(a.mode===b.dataset.m&&!a.fx)return;a.mode=b.dataset.m;a.fx=null;if(a.mode!=='fx'&&a.ven==='split')a.ven='all';navMark();renderAn()});
+  document.querySelectorAll('#av .anmd button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='cmp'){anToCmp();return}if(a.mode===b.dataset.m&&!a.fx)return;a.mode=b.dataset.m;a.fx=null;if(a.mode!=='fx'&&a.ven==='split')a.ven='all';navMark();renderAn()});
   document.querySelectorAll('#av .anfr').forEach(b=>b.onclick=()=>{a.fx=b.dataset.fx;setV('analyzer');mx()});
   document.querySelectorAll('#av .anfo2').forEach(b=>b.onclick=()=>{lg=a.lg;build();openCmp(b.dataset.h,b.dataset.a)});
   document.querySelectorAll('#av .t').forEach(e=>e.onclick=()=>{lg=a.lg;build();run();openTeam(e.dataset.n)});
@@ -1671,6 +1690,30 @@ function adRoute(){if(location.hash==='#admin'&&v!=='admin'){setV('admin');mx()}
 window.addEventListener('hashchange',adRoute);
 /* secret way in: tap the FootEdge logo 5 times quickly */
 let adN=0,adT=0;document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.logo,.brandm'))return;const now=Date.now();adN=now-adT<700?adN+1:1;adT=now;if(adN>=5){adN=0;if(v!=='admin')openAdmin(true)}});
+/* ---------- Analyzer + Compare together (his request): Compare is the 3rd Analyzer tab ---------- */
+const anLgOk=k=>!!(LIVE&&LIVE.D&&LIVE.D[k]);
+function anToCmp(){const a=AN;if(a.fx){const [h,aw]=a.fx.split('|');if(lg!==a.lg){lg=a.lg;build()}openCmp(h,aw);return}
+  if(lg!==a.lg&&D[a.lg]){lg=a.lg;build();run()}setV('compare');mx()}
+function anCmpHd(){const el=$('cmphd');if(!el)return;
+  el.innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>Pick any two teams: the model, their form and how often your Analyzer market happened for each.</div></div></div><div class='anmd'>${[['rank','Team ranking'],['fx','Next matches'],['cmp','Compare teams']].map(([k,l])=>`<button type='button' class='${k==='cmp'?'on':''}' data-m='${k}'>${l}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='cmp')return;AN.mode=m;AN.fx=null;if(anLgOk(lg))AN.lg=lg;if(m!=='fx'&&AN.ven==='split')AN.ven='all';setV('analyzer');mx()})}
+function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let el=$('ancx');if(!el){el=document.createElement('div');el.id='ancx'}const ref=cv.querySelector(':scope>h2.sech');if(ref)cv.insertBefore(el,ref);else cv.appendChild(el);
+  const nm=D[lg].t.map(t=>t[0]),h=nm[+$('H').value],aw=nm[+$('A').value];
+  if(!h||!aw||h===aw||!anLgOk(lg)){el.className='';el.innerHTML='';return}
+  anLoad();const a={...AN,lg,mode:'fx',fx:null},mk=AMK[a.mk],ready=mk.out?!!a.out:(a.ov!=null||a.un!=null),basic=['goals','btts','win'].includes(a.mk)&&a.half==='f'&&a.comp!=='all';
+  let body;
+  if(!STATS)body=`<p class='note'>Loading match statistics\u2026</p>`;
+  else if(!ready)body=`<p class='note'>Pick a market in the Analyzer to see it here for these two teams.</p>`;
+  else if(!basic&&!anHas())body=`<p class='note'>Match statistics are still being collected for this market.</p>`;
+  else{let P=null;try{P=anPairOf(a,h,aw)}catch(e){}
+    const t=(x,lab)=>`<div class='ancx-t'>${bdg(x.n,26)}<div><b>${esc(x.n)}</b><small>${lab} \u00b7 ${x.cnt?x.hits+'/'+x.cnt+' matches':'no data'}</small></div><b class='ancx-p ${anCls(x.pct)}'>${x.cnt?pc(x.pct)+'%':'\u2013'}</b></div>`;
+    body=P?t(P.H,'Home')+t(P.A,'Away')+`<div class='ancx-b'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b></div>`:`<p class='note'>No data for these teams yet.</p>`}
+  el.className='card ancx';
+  el.innerHTML=`<div class='ancx-h'><span>Analyzer check</span><small>${anDesc(a)}</small></div>${body}<button type='button' class='ancx-go'>Change market \u00b7 see every match \u203a</button>`;
+  el.querySelector('.ancx-go').onclick=()=>{AN.lg=lg;AN.mode='fx';AN.fx=h+'|'+aw;setV('analyzer');mx()}}
+const anCmpBase=compare;
+compare=function(){const r=anCmpBase.apply(this,arguments);anCmpHd();anCmpCard();return r};
+$('sw').addEventListener('click',()=>{if(v==='compare')anCmpCard()});
 build();run();mx();
 setTimeout(anLoad,50);
 history.scrollRestoration='manual';navD=0;navCur=snap();history.replaceState(navCur,'');updBar();
