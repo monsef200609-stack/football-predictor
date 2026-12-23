@@ -781,6 +781,110 @@ body[data-v=compare] .sec{margin-top:4px}
 .ancst{margin:10px 0 0;padding:12px}
 .ancr{margin-top:12px}
 .ancx .anfc{margin-top:0}
+/* ---------- Analyzer pro look ---------- */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.tx-hi{color:#3ddc84!important}.tx-mid{color:#e8b84a!important}.tx-lo{color:#ff6b6b!important}
+.ankpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.ank{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:14px;padding:11px 13px;min-width:0;position:relative;overflow:hidden}
+.ank::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ln2)}
+.ank.hi::before{background:#3ddc84}.ank.mid::before{background:#e8b84a}.ank.lo::before{background:#ff6b6b}
+.ank span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.ank b{display:block;font-size:22px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ank b small{font-size:13px;color:var(--mut);font-weight:700}
+.ank.hi b{color:#3ddc84}.ank.mid b{color:#e8b84a}.ank.lo b{color:#ff6b6b}
+.ank>small{display:block;font-size:12px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:699px){.ankpi{grid-template-columns:1fr 1fr;gap:8px}.ank b{font-size:19px}}
+/* ranking table */
+.anlst2{padding:4px 0;overflow:hidden}
+.anr2{display:grid;grid-template-columns:34px minmax(150px,1.3fr) minmax(150px,1fr) 58px minmax(150px,1.2fr) 54px 50px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.anlst2.noav .anr2{grid-template-columns:34px minmax(150px,1.3fr) minmax(150px,1fr) 58px minmax(150px,1.2fr) 54px}
+.anr2.hd{border-top:0;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);padding-top:10px;padding-bottom:8px}
+.anr2.hd em{font-style:normal;color:#8d8a99;font-weight:700;letter-spacing:.3px;text-transform:none}
+.anr2:not(.hd):hover{background:rgba(255,255,255,.025)}
+.anr2.na{opacity:.45}
+.anrk2{font-size:13px;font-weight:800;color:var(--mut);text-align:center}
+.anr2.an3 .anrk2{color:#16130b;background:var(--goldg,#e8b84a);border-radius:8px;height:24px;line-height:24px}
+.anr2 .anrt{display:flex;align-items:center;gap:9px;min-width:0;font-weight:700;font-size:14px;cursor:pointer}
+.anr2 .anrt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anrh2 b{font-size:14px}.anrh2 small{color:var(--mut);font-size:12px}
+.anbar{display:flex;align-items:center;gap:10px}
+.anbar b{font-size:15px;font-weight:800;min-width:40px;text-align:right}
+.anbar small{color:var(--mut);font-size:12px}
+.anbt{position:relative;flex:1;height:8px;border-radius:99px;background:var(--s3)}
+.anbt i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#8d8a99;animation:barIn .7s var(--out,ease) both}
+.anbt u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:rgba(255,255,255,.55);border-radius:2px}
+.anbar.hi .anbt i{background:linear-gradient(90deg,#1f9d5c,#3ddc84)}.anbar.hi b{color:#3ddc84}
+.anbar.mid .anbt i{background:linear-gradient(90deg,#b8862b,#e8b84a)}.anbar.mid b{color:#e8b84a}
+.anbar.lo .anbt i{background:linear-gradient(90deg,#b23b3b,#ff6b6b)}.anbar.lo b{color:#ff6b6b}
+.andl{font-size:12.5px;font-weight:800;color:var(--mut);text-align:right}
+.andl.up{color:#3ddc84}.andl.dn{color:#ff6b6b}
+.anra2{font-size:13px;color:#cfcdd6;text-align:right}
+.anr2.hd>span:nth-child(n+4){text-align:right}.anr2.hd>span:nth-child(5){text-align:left}
+.anleg{display:flex;flex-wrap:wrap;gap:16px;margin:10px 4px 4px;font-size:12px;color:var(--mut)}
+.anleg span{display:inline-flex;align-items:center;gap:6px}
+.anleg i{width:10px;height:10px;border-radius:3px;display:inline-block}.anleg i.y{background:#3ddc84}.anleg i.n{background:#ff6b6b}
+.anleg u{width:2px;height:12px;background:rgba(255,255,255,.55);display:inline-block}
+.anleg b.up{color:#3ddc84;font-size:12px}
+@media(max-width:699px){
+  .anr2,.anlst2.noav .anr2{grid-template-columns:22px minmax(0,1fr) 34px 78px 28px;gap:7px;padding:8px 10px}
+  .anbt{height:6px}.andl{font-size:11.5px}.anrh2 b{font-size:13px}.anrh2 small{font-size:11px}
+  .anr2 .anrd,.anr2 .anra2,.anr2.hd>span:nth-child(3),.anr2.hd>span:nth-child(7){display:none}
+  .anr2.hd em{display:none}
+  .anr2 .anrt{font-size:13px;gap:7px}.anbar{gap:6px}.anbar b{font-size:13.5px;min-width:34px}
+}
+/* rings */
+.anring{--p:0;--c:#8d8a99;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--s3) 0);display:grid;place-items:center;position:relative;flex:none;animation:ringIn 1s var(--out,ease) both}
+.anring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--s1)}
+.anring b{position:relative;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.anring.sm{width:52px;height:52px}.anring.sm b{font-size:13.5px}
+.anring.big{width:96px;height:96px}.anring.big::before{inset:8px}.anring.big b{font-size:24px}
+.anring.hi{--c:#3ddc84}.anring.hi b{color:#3ddc84}.anring.mid{--c:#e8b84a}.anring.mid b{color:#e8b84a}.anring.lo{--c:#ff6b6b}.anring.lo b{color:#ff6b6b}
+@keyframes ringIn{from{--p:0}}
+@media(prefers-reduced-motion:reduce){.anring,.anbt i{animation:none}}
+/* next matches */
+.anfs3{display:flex;align-items:center;gap:6px;margin:0 2px 10px;font-size:12px;color:var(--mut);font-weight:700}
+.anfs3 span{margin-right:4px;text-transform:uppercase;letter-spacing:.7px;font-size:10.5px}
+.anfs3 button{border:1px solid var(--ln2);background:var(--s2);color:#cfcdd6;font:inherit;font-size:12.5px;padding:6px 12px;border-radius:99px;cursor:pointer}
+.anfs3 button.on{background:var(--goldg,#e8b84a);color:#16130b;border-color:transparent}
+.anfxl2{padding:2px 0;overflow:hidden}
+.anfr2{display:grid!important;grid-template-columns:92px 1fr auto 1fr;gap:12px;align-items:center;width:100%;padding:12px 14px!important;border:0;border-top:1px solid var(--ln);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.anfr2:first-child{border-top:0}
+.anfr2:hover{background:rgba(255,255,255,.03)}
+.anfd2{font-size:12px;color:var(--mut);font-weight:700}
+.anft2{display:flex;align-items:center;gap:9px;min-width:0}
+.anft2>span{display:flex;flex-direction:column;min-width:0}
+.anft2 b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anft2 small{font-size:12px;color:var(--mut)}.anft2 small em{font-style:normal;font-weight:800;color:#cfcdd6}
+.anft2.r{flex-direction:row-reverse;text-align:right}.anft2.r>span{align-items:flex-end}
+@media(max-width:699px){.anfr2{grid-template-columns:1fr auto 1fr;gap:8px;padding:11px 11px!important}.anfd2{grid-column:1/-1;margin-bottom:-4px}.anft2 b{font-size:13px}.anft2{gap:7px}}
+/* compare */
+.ancmp3{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:6px 0 14px}
+.ancol{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;cursor:pointer}
+.ancol.mid{cursor:default;padding:0 6px}
+.ancol b{font-size:14px;max-width:100%;line-height:1.2;overflow-wrap:anywhere}
+.ancol small{font-size:11.5px;color:var(--mut)}.ancol small em{font-style:normal;font-weight:800}
+.anbfs{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:10px 0;margin-bottom:12px;display:flex;flex-direction:column;gap:9px}
+.anbf{display:grid;grid-template-columns:52px 1fr 92px 1fr 52px;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.anbfl{text-align:center;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.anbfv{font-size:14px;font-weight:700;color:#cfcdd6}.anbfv:first-child{text-align:right}
+.anbfv.win{color:#e8b84a;font-weight:800}
+.anbfb{height:8px;border-radius:99px;background:var(--s3);position:relative;overflow:hidden}
+.anbfb i{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:linear-gradient(90deg,#8a6a26,#e8b84a);animation:barIn .7s var(--out,ease) both}
+.anbfb.l i{left:auto;right:0;background:linear-gradient(270deg,#8a6a26,#e8b84a)}
+.anfg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:699px){.anfg2{grid-template-columns:1fr}.anbf{grid-template-columns:40px 1fr 74px 1fr 40px;gap:6px}.anring.big{width:82px;height:82px}.anring.big b{font-size:20px}.ancol b{font-size:13px}}
+.antb{background:var(--s2);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.antbh{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--ln);cursor:pointer}
+.antbh b{font-size:14px}.antbh small{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.antr{display:grid;grid-template-columns:50px minmax(0,1fr) 44px 44px 24px;gap:8px;align-items:center;padding:7px 12px;border-top:1px solid var(--ln);font-size:13px;font-variant-numeric:tabular-nums}
+.antr.hd{border-top:0;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);padding:8px 12px 6px}
+.antr.hd>span:nth-child(n+3){text-align:center}
+.antd{color:var(--mut);font-size:12px}
+.anto{display:flex;align-items:center;gap:6px;min-width:0}.anto>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anto em{font-style:normal;font-size:10.5px;color:var(--mut)}
+.anto .ha{font-style:normal;font-size:9.5px;font-weight:800;width:16px;height:16px;line-height:16px;text-align:center;border-radius:4px;background:var(--s3);color:#cfcdd6;flex:none}
+.ants,.antx{text-align:center;font-weight:700}.antx{color:#cfcdd6}
+.antk{width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;font-size:12px;font-weight:900}
+.antk.y{background:rgba(61,220,132,.14);color:#3ddc84}.antk.n{background:rgba(255,107,107,.12);color:#ff6b6b}
 </style>
 </head>
 <body>
@@ -1481,6 +1585,9 @@ function ueBlock(k,A,B){return`<h2 class='sech'>Head-to-head</h2>${h2hBox(k,A,B)
 /* ===== Analyzer: how often did it happen? Team rankings from per-match stats (stats.json, written by collect_stats.py) ===== */
 const AN={lg:'Premier League',mk:'goals',side:'total',ov:2.5,un:null,out:null,half:'f',comp:'league',n:10,ven:'all',mode:'rank',fx:null};
 let STATS=null,stLoad=false;
+/* ---------- Analyzer pro look: tiers, KPI tiles ---------- */
+const anTier=p=>p==null?'':p>=.7?'hi':p>=.5?'mid':p<=.3?'lo':'';
+const anKpi=L=>`<div class='ankpi'>${L.map(([l,v0,s,c])=>`<div class='ank ${c||''}'><span>${l}</span><b>${v0}</b><small>${s||''}</small></div>`).join('')}</div>`;
 const AMK={goals:{n:'Goals',k:'g'},sot:{n:'Shots on target',k:'sot'},cor:{n:'Corners',k:'cor'},cards:{n:'Cards',k:'cards',hint:'Yellow and red cards (each card counts 1)'},btts:{n:'Both teams to score',out:['Yes','No']},win:{n:'Match result',out:['Win','Draw','Loss','Win or draw','Draw or loss']}};
 const AHALF={f:'Full match',h1:'1st half',h2:'2nd half'},ASIDE={team:'Team',against:'Conceded',total:'Match total'};
 function anLines(mk,side,half){const H=half!=='f',T=side==='total';
@@ -1558,22 +1665,28 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     <div class='anfg'>${side(P.H,'Home')}${side(P.A,'Away')}</div>
     <button type='button' class='anfo2' data-h='${h}' data-a='${aw}'>Open full match analysis \u203a</button></div>
     <p class='note'>Newest match first. Green: it happened; red: it didn\u2019t. The number on the right is the value in that match (or the result).</p>`}
-  else if(a.mode==='fx'){const F=(MF[a.lg]||[]).filter(f=>!String(f[0]).includes('live')),all=anMatches();
-    const pill=(t)=>`<span class='anpl ${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}<small>${t.cnt?t.hits+'/'+t.cnt:''}</small></span>`;
-    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 next matches \u00b7 tap a match to compare both teams</small></div></div>
-    <div class='card anfxl'>${F.map(f=>{const P=anPairOf(a,f[1],f[2]);return`<button type='button' class='anfr' data-fx='${f[1]}|${f[2]}'>
-      <span class='anfrd'>${f[0]}</span><span class='anfrt'>${bdg(f[1],20)}<span>${f[1]}</span></span>${pill(P.H)}
-      <span class='anfrc'><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>both</small></span>${pill(P.A)}<span class='anfrt r'><span>${f[2]}</span>${bdg(f[2],20)}</span></button>`}).join('')||`<p class='note' style='padding:14px'>No upcoming ${a.lg} matches in the data.</p>`}</div>
-    <p class='note'>The percentage next to each team is how often it happened in that team\u2019s matches; \u201cboth\u201d is the average of the two.</p>`}
-  else{const R=anRank(a),tot=R.reduce((s,r)=>s+r.cnt,0),th=R.reduce((s,r)=>s+r.hits,0);
-    const row=(r,i)=>`<div class='anr${r.cnt?'':' na'}'><span class='anrk'>${r.cnt?i+1:'\u2013'}</span><span class='anrt t' data-n='${r.n}'>${bdg(r.n,22)}<span>${r.n}</span></span>
+  else if(a.mode==='fx'){const F0=(MF[a.lg]||[]).filter(f=>!String(f[0]).includes('live')),all=anMatches(),PP=F0.map(f=>({f,P:anPairOf(a,f[1],f[2])})),F=a.fxs==='best'?[...PP].sort((x,y)=>(y.P.avg??-1)-(x.P.avg??-1)):PP;
+    const tm=(t,r)=>`<span class='anft2${r?' r':''}'>${bdg(t.n,26)}<span><b>${t.n}</b><small><em class='tx-${anTier(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}</em> ${t.cnt?t.hits+'/'+t.cnt:'no data'}</small></span></span>`;
+    const best=PP.filter(x=>x.P.avg!=null).sort((x,y)=>y.P.avg-x.P.avg)[0];
+    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 next matches \u00b7 tap a match to open it in Compare teams</small></div></div>
+    ${anKpi([['Matches',String(PP.length),'upcoming',''],['Best match',best?pc(best.P.avg)+'%':'\u2013',best?best.f[1]+' \u2013 '+best.f[2]:'',anTier(best&&best.P.avg)],['70% or more',String(PP.filter(x=>x.P.avg>=.7).length),'matches','hi'],['30% or less',String(PP.filter(x=>x.P.avg!=null&&x.P.avg<=.3).length),'matches','lo']])}
+    <div class='anfs3'><span>Sort</span>${[['date','By date'],['best','Highest first']].map(([k,l])=>`<button type='button' class='${(a.fxs||'date')===k?'on':''}' data-s='${k}'>${l}</button>`).join('')}</div>
+    <div class='card anfxl2'>${F.map(({f,P})=>`<button type='button' class='anfr anfr2' data-fx='${f[1]}|${f[2]}'><span class='anfd2'>${f[0]}</span>${tm(P.H,0)}<span class='anring sm ${anTier(P.avg)}' style='--p:${P.avg!=null?Math.round(P.avg*100):0}'><b>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b></span>${tm(P.A,1)}</button>`).join('')||`<p class='note' style='padding:14px'>No upcoming ${a.lg} matches in the data.</p>`}</div>
+    <p class='note'>Each team\u2019s rate is how often it happened in its own matches; the ring is the two together.</p>`}
+  else{const R=anRank(a),tot=R.reduce((s,r)=>s+r.cnt,0),th=R.reduce((s,r)=>s+r.hits,0),lav=tot?th/tot:null,W=R.filter(r=>r.cnt),top=W[0],hiN=W.filter(r=>r.pct>=.7).length,noav=!!mk.out;
+    const row=(r,i)=>{const d=r.cnt&&lav!=null?Math.round((r.pct-lav)*100):null;return`<div class='anr2${r.cnt?'':' na'}${i<3&&r.cnt?' an3':''}'>
+      <span class='anrk2'>${r.cnt?i+1:'\u2013'}</span>
+      <span class='anrt t' data-n='${r.n}'>${bdg(r.n,24)}<span>${r.n}</span></span>
       <span class='anrd'>${r.R.slice(0,10).map(x=>`<i class='${x.r.hit?'y':'n'}' title='${x.m.h} ${x.m.s[0]}-${x.m.s[1]} ${x.m.a}${x.r.x!=null?' \u00b7 '+x.r.x:''}${x.m.c!==a.lg?' \u00b7 '+x.m.c:''}'></i>`).join('')}</span>
-      <span class='anrh'>${r.cnt?`<b>${r.hits}</b>/${r.cnt}`:'no data'}</span>
-      <span class='anrp'>${r.cnt?`<b class='${r.pct>=.7?'hi':r.pct<=.3?'lo':''}'>${pc(r.pct)}%</b><i style='width:${r.pct*100}%'></i>`:''}</span>
-      <span class='anra'>${r.avg!=null?'avg '+r.avg.toFixed(1):''}</span></div>`;
-    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 league-wide: ${tot?pc(th/tot)+'% ('+th+'/'+tot+')':'no matches'}</small></div></div>
-    <div class='card anlst'><div class='anr hd'><span>#</span><span>Team</span><span>Latest, newest first</span><span>Hits</span><span>Rate</span><span></span></div>${R.map(row).join('')}</div>
-    <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'?' at '+a.ven:''} that have this statistic. Green squares: it happened; red: it didn\u2019t. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
+      <span class='anrh2'>${r.cnt?`<b>${r.hits}</b><small>/${r.cnt}</small>`:'\u2013'}</span>
+      <span class='anbar ${anTier(r.pct)}'>${r.cnt?`<span class='anbt'><i style='width:${r.pct*100}%'></i>${lav!=null?`<u style='left:${lav*100}%'></u>`:''}</span><b>${pc(r.pct)}%</b>`:'<small>no data</small>'}</span>
+      <span class='andl ${d>0?'up':d<0?'dn':''}'>${d!=null?(d>0?'+':d<0?'\u2212':'')+Math.abs(d):''}</span>
+      ${noav?'':`<span class='anra2'>${r.avg!=null?r.avg.toFixed(1):'\u2013'}</span>`}</div>`};
+    res=cov+`<div class='anh'><div><b>${anDesc(a)}</b><small>${a.lg} \u00b7 ${a.n?'last '+a.n:'whole season'} \u00b7 ${a.comp==='league'?'league matches':'all competitions'}</small></div></div>
+    ${anKpi([['League average',lav!=null?pc(lav)+'%':'\u2013',tot?th+' of '+tot+' matches':'no matches',anTier(lav)],['Top team',top?pc(top.pct)+'%':'\u2013',top?top.n:'',anTier(top&&top.pct)],['70% or more',hiN+'<small>/'+W.length+'</small>','teams','hi'],['Sample',a.n?'Last '+a.n:'Season',a.ven==='all'||a.ven==='split'?'home and away':a.ven+' only','']])}
+    <div class='card anlst2${noav?' noav':''}'><div class='anr2 hd'><span>#</span><span>Team</span><span>Last ${a.n||10} \u00b7 newest first</span><span>Hits</span><span>Rate${lav!=null?` <em>\u2502 league ${pc(lav)}%</em>`:''}</span><span>vs avg</span>${noav?'':'<span>Avg</span>'}</div>${R.map(row).join('')}</div>
+    <div class='anleg'><span><i class='y'></i>happened</span><span><i class='n'></i>didn\u2019t</span><span><u></u>league average</span><span><b class='up'>+12</b>points above average</span></div>
+    <p class='note'>Each team\u2019s ${a.n?'last '+a.n:'season\u2019s'} ${a.comp==='league'?'league ':''}matches${a.ven!=='all'&&a.ven!=='split'?' at '+a.ven:''} that have this statistic. Tap a team for its page.${has&&STATS.updated?` Statistics updated ${STATS.updated}.`:''}</p>`}
   $('av').innerHTML=`<div class='anhd'><div><h1>Analyzer</h1><div class='subl'>How often did it happen? Pick a market, then rank the teams, check the next matches or compare two teams.</div></div></div>${leagues}${modes}
    <div class='card anst'><div class='anqg'>${ctl}</div>${mk.hint?`<small class='anhint'>${mk.hint}</small>`:''}</div>${res}`;
   document.querySelectorAll('#av .anst select[data-k]').forEach(b=>b.onchange=()=>{const k=b.dataset.k,x=b.value;
@@ -1584,6 +1697,7 @@ function renderAn(){anLoad();const a=AN,mk=AMK[a.mk],has=anHas(),loading=!STATS;
     navMark();renderAn()});
   document.querySelectorAll('#av .anl button').forEach(b=>b.onclick=()=>{a.lg=b.dataset.lg;a.fx=null;navMark();renderAn()});
   document.querySelectorAll('#av .anmd button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='cmp'){anToCmp();return}if(a.mode===b.dataset.m&&!a.fx)return;a.mode=b.dataset.m;a.fx=null;if(a.mode!=='fx'&&a.ven==='split')a.ven='all';navMark();renderAn()});
+  document.querySelectorAll('#av .anfs3 button').forEach(x=>x.onclick=()=>{a.fxs=x.dataset.s;renderAn()});
   document.querySelectorAll('#av .anfr').forEach(b=>b.onclick=()=>{const [h,aw]=b.dataset.fx.split('|');a.fx=null;if(lg!==a.lg){lg=a.lg;build()}openCmp(h,aw)});
   document.querySelectorAll('#av .anfo2').forEach(b=>b.onclick=()=>{lg=a.lg;build();openCmp(b.dataset.h,b.dataset.a)});
   document.querySelectorAll('#av .t').forEach(e=>e.onclick=()=>{lg=a.lg;build();run();openTeam(e.dataset.n)});
@@ -1743,12 +1857,20 @@ function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let 
   else if(!ready)body=`<p class='note'>${mk.out?'Choose an outcome in step 2.':'Choose an Over line (step 2) or an Under line (step 3).'}</p>`;
   else if(!basic&&!anHas())body=`<p class='note'>Match statistics are still being collected for this market.</p>`;
   else{let P=null;try{P=anPairOf(a,h,aw)}catch(e){}
-    const side=(t,lab)=>`<div class='anfs'><div class='anft t' data-n='${t.n}'>${bdg(t.n,30)}<div><b>${t.n}</b><small>${lab}</small></div></div>
-      <div class='anfb'><b class='${anCls(t.pct)}'>${t.cnt?pc(t.pct)+'%':'\u2013'}</b><span>${t.cnt?`${t.hits}/${t.cnt} matches`:'no data'}${t.avg!=null?` \u00b7 avg ${t.avg.toFixed(1)}`:''}</span></div>
-      <div class='anfl'>${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='anfm'><i class='${x.r.hit?'y':'n'}'></i><span class='anfd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anfo'>${hm?'vs':'at'} ${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span><span class='anfs2'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='anfx'>${x.r.x!=null?x.r.x:x.r.r||''}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div></div>`;
-    body=P?`<div class='anfc'><span>Both teams together</span><b class='${anCls(P.avg)}'>${P.avg!=null?pc(P.avg)+'%':'\u2013'}</b><small>average of the two rates</small></div><div class='anfg'>${side(P.H,'Home')}${side(P.A,'Away')}</div>
-      <p class='note' style='margin:8px 2px 0'>Newest match first. Green: it happened; red: it didn\u2019t.</p>`:`<p class='note'>No data for these teams yet.</p>`}
-  el.className='card ancx anfx2';
+    if(!P)body=`<p class='note'>No data for these teams yet.</p>`;
+    else{const R=anRank(a),tot=R.reduce((s,r)=>s+r.cnt,0),th=R.reduce((s,r)=>s+r.hits,0),lav=tot?th/tot:null;
+      const ring=(p,big)=>`<span class='anring${big?' big':''} ${anTier(p)}' style='--p:${p!=null?Math.round(p*100):0}'><b>${p!=null?pc(p)+'%':'\u2013'}</b></span>`;
+      const col=(t,lab)=>`<div class='ancol t' data-n='${t.n}'>${ring(t.pct)}<b>${t.n}</b><small>${lab} \u00b7 ${t.cnt?t.hits+'/'+t.cnt+' matches':'no data'}</small></div>`;
+      const l5=t=>{const r=t.R.slice(0,5);return r.length?r.filter(x=>x.r.hit).length/r.length:null};
+      const bf=(lab,x,y,fmt,mx)=>{const w=v=>v==null||!mx?0:Math.min(100,v/mx*100);return`<div class='anbf'><span class='anbfv ${x!=null&&y!=null&&x>y?'win':''}'>${x==null?'\u2013':fmt(x)}</span><span class='anbfb l'><i style='width:${w(x)}%'></i></span><span class='anbfl'>${lab}</span><span class='anbfb'><i style='width:${w(y)}%'></i></span><span class='anbfv ${x!=null&&y!=null&&y>x?'win':''}'>${y==null?'\u2013':fmt(y)}</span></div>`};
+      const H=P.H,A=P.A,pf=v=>pc(v)+'%',mxv=Math.max(H.avg||0,A.avg||0)*1.15;
+      const tb=(t,lab)=>`<div class='antb'><div class='antbh t' data-n='${t.n}'>${bdg(t.n,24)}<b>${t.n}</b><small>${lab} \u00b7 ${a.n?'last '+a.n:'season'}</small></div>
+        <div class='antr hd'><span>Date</span><span>Opponent</span><span>Score</span><span>${mk.out?'Result':'Value'}</span><span></span></div>
+        ${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='antr'><span class='antd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anto'><i class='ha'>${hm?'H':'A'}</i>${bdg(op,16)}<span>${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span></span><span class='ants'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='antx'>${x.r.x!=null?x.r.x:x.r.r||''}</span><span class='antk ${x.r.hit?'y':'n'}'>${x.r.hit?'\u2713':'\u2715'}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div>`;
+      body=`<div class='ancmp3'>${col(H,'Home')}<div class='ancol mid'>${ring(P.avg,1)}<b>Both together</b><small>${lav!=null?'league average '+pc(lav)+'%':''}${P.avg!=null&&lav!=null?` \u00b7 <em class='tx-${P.avg>=lav?'hi':'lo'}'>${P.avg>=lav?'+':'\u2212'}${Math.abs(Math.round((P.avg-lav)*100))}</em>`:''}</small></div>${col(A,'Away')}</div>
+      <div class='anbfs'>${bf('Hit rate',H.pct,A.pct,pf,1)}${bf('Last 5',l5(H),l5(A),pf,1)}${mk.out?'':bf('Average',H.avg,A.avg,v=>v.toFixed(1),mxv)}${bf('Matches',H.cnt,A.cnt,v=>String(v),Math.max(H.cnt,A.cnt))}</div>
+      <div class='anfg2'>${tb(H,'Home')}${tb(A,'Away')}</div>`}}
+  el.className='card ancx';
   el.innerHTML=`<div class='ancx-h'><span>Analyzer check</span></div>
     <div class='ancq'>${ANQ.map(([l,q],i)=>`<button type='button' class='${anQOn(q)?'on':''}' data-q='${i}'>${l}</button>`).join('')}</div>
     <button type='button' class='ancm${anCmpOpen?' open':''}'><span><small>Market</small><b>${anDesc(a)}</b></span><i>${anCmpOpen?'Close':'Change'}</i></button>
