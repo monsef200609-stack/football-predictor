@@ -206,6 +206,12 @@ def odds_key(r):
         return side + str(line) if side and line in (0.5, 1.5, 2.5, 3.5) else None
     if m == "btts":
         return {"yes": "BTTS", "no": "NBTS"}.get(o)
+    if m == "double_chance":
+        return {"1x": "1X", "x2": "X2", "12": "12"}.get(o)
+    if m == "total_corners":
+        side = {"over": "CO", "under": "CU"}.get(o)
+        line = _num(first(r, "line", "total"))
+        return side + str(line) if side and line is not None and 5 <= line <= 15 and line % 1 == 0.5 else None
     if m == "asian_handicap":
         side = {"home": "H", "away": "A", "1": "H", "2": "A"}.get(o)
         line = _num(first(r, "line", "handicap"))

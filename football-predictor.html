@@ -962,7 +962,7 @@ function blend(H,Dr,A,pf){return pf?[(1-ENG.wP)*H+ENG.wP*pf[0]/100,(1-ENG.wP)*Dr
 let cvA='home',cvB='away',pfl='all';
 const PK={fMin:1.40,cMin:.55,margin:.03,edge:.05,edgeMin:.02};
 /* lowest odds ever played: 1.30 for both teams to score, double chance and 1UP, 1.70 / 2.00 for the two-part bets (SB), 1.40 for everything else */
-const LOW13=/^(BTTS|1UP[HA]|1X|X2|12|DC)/;
+const LOW13=/^(BTTS|1UP[HA])/;
 /* bookmakers' two-part single markets (result & both teams score, result & goals, BTTS & goals):
    minimum odds 1.70 (2.00 for BTTS & over 2.5); FootEdge must give at least 45% (40% for 2.00+) */
 const SB={'H&BTTS':['Home team to win & both teams score',(i,j)=>i>j&&j>0],'A&BTTS':['Away team to win & both teams score',(i,j)=>j>i&&i>0],
@@ -997,7 +997,8 @@ function mkts(lh,la){const G=grid(lh,la),md={},hm=new Array(10).fill(0),am=new A
    mk('A+1','Away +1 handicap',sd(d=>d<=0),sd(d=>d>=2),pd(1)),mk('A+1.5','Away +1.5 handicap',sd(d=>d<=1),sd(d=>d>=2)),
    mk('HO1.5','Home team over 1.5 goals',ge(hm,2),1-ge(hm,2)),mk('HO2.5','Home team over 2.5 goals',ge(hm,3),1-ge(hm,3)),mk('HU1.5','Home team under 1.5 goals',1-ge(hm,2),ge(hm,2)),mk('AO1.5','Away team over 1.5 goals',ge(am,2),1-ge(am,2)),mk('AO2.5','Away team over 2.5 goals',ge(am,3),1-ge(am,3)),mk('AU1.5','Away team under 1.5 goals',1-ge(am,2),ge(am,2)),
    mk('1UPH','Home 1UP (leads at any time)',u1h,1-u1h),mk('1UPA','Away 1UP (leads at any time)',u1a,1-u1a),
-   ...Object.entries(SB).map(([k,[lab,f]])=>{let w=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++)if(f(i,j))w+=G[i][j];return mk(k,lab,w,1-w)})]}
+   ...Object.entries(SB).map(([k,[lab,f]])=>{let w=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++)if(f(i,j))w+=G[i][j];return mk(k,lab,w,1-w)}),
+   mk('1X','Home team or draw',H+D0,A),mk('X2','Away team or draw',A+D0,H)]}
 let _gn=null;function gneutral(){if(_gn)return _gn;let a=0,b=0,n=0;for(const k in HA){const s=lsplit(k);if(s){a+=s.mh;b+=s.ma;n++}}_gn=mkts(n?a/n:1.5,n?b/n:1.2);return _gn}
 function bttsFriendly(k){const s=lsplit(k);if(!s)return false;return mkts(s.mh,s.ma).find(x=>x.key==='BTTS').c-gneutral().find(x=>x.key==='BTTS').c>=.015}
 function lprof(k){const ls=lsplit(k),ha=HA[k];if(!ls)return'';let hw=0,dr=0,aw=0,n=0;for(const t in ha){const s=ha[t];hw+=s.h[0];dr+=s.h[1];aw+=s.h[2];n+=s.h[0]+s.h[1]+s.h[2]}
@@ -1019,10 +1020,10 @@ function ruleFor(k,hn,an,pH,pA,xh,xa,bt){const g=(n,v)=>{const s=vstats(k,n,v);r
   const tH=tierOf2(k,hn),tA=tierOf2(k,an);
   if((tH==='S'&&tA==='W')||(tA==='S'&&tH==='W')){const sd=tH==='S'?'H':'A',fw=1/(sd==='H'?pH:pA);
     const wk=sd==='H'?'A':'H';
-    if(fw<1.4)add('Strong team against a weak team',[sd+'&O2.5',sd+'O1.5','O2.5',sd+'-1.5',sd+'-1',wk+'U1.5']);
+    if(fw<1.4)add('Strong team against a weak team',[sd+'&O2.5',sd+'O1.5','O2.5',sd+'-1.5',sd+'-1',wk+'U1.5',...(sd==='A'?['X2']:[])]);
     else if(sd==='H'&&fw<=1.45)add('Strong team against a weak team',['H',wk+'U1.5']);
-    else add('Strong team against a weak team',sd==='H'?['DNBH','1UPH','H','AU1.5']:['DNBA','1UPA','A','HU1.5'])}
-  if(tH==='S'&&tA==='S'&&xh>=.95*ls.mh&&xa>=.95*ls.ma)add('Two strong teams of similar level',['BTTS&O2.5',fav+'&BTTS',(fav==='H'?'1X':'X2')+'&BTTS','BTTS','O2.5',(fav==='H'?'A':'H')+'+1.5']);
+    else add('Strong team against a weak team',sd==='H'?['DNBH','1UPH','H','AU1.5']:['DNBA','1UPA','A','HU1.5','X2'])}
+  if(tH==='S'&&tA==='S'&&xh>=.95*ls.mh&&xa>=.95*ls.ma)add('Two strong teams of similar level',['BTTS&O2.5',fav+'&BTTS',(fav==='H'?'1X':'X2')+'&BTTS','BTTS','O2.5',(fav==='H'?'A':'H')+'+1.5',...(fav==='H'?['1X']:[])]);
   if(fr&&open)add('Both teams likely to score',['BTTS','O2.5','BTTS&U3.5']);
   if(hT||aT)add('Strong attack against a leaky defence',[s+'&O2.5',s+'O1.5','O2.5',s+'-1.5',s+'-1']);
   if(th&&ta&&th.open>=1.1&&ta.open>=1.1)add('Both teams play open games',['BTTS','BTTS&O2.5','O2.5']);
@@ -1033,10 +1034,41 @@ function ruleFor(k,hn,an,pH,pA,xh,xa,bt){const g=(n,v)=>{const s=vstats(k,n,v);r
   if(gfH<.75*ls.mh&&gfA<.75*ls.ma)add('Both attacks are weak',['U3.5',fav+'&U3.5','U2.5','DNB'+fav,'HU1.5','AU1.5']);
   if(!fr&&open)add('Both teams likely to score',['BTTS','O2.5','BTTS&U3.5']);
   if(pH>=.65)add('Strong home team against a weak team',['H&O2.5','O2.5','H-1.5','H-1','AU1.5']);
-  if(pA-pH>=.15&&pA>=.4)add('Away team clearly better',['1UPA','A','DNBA','HU1.5','A-1']);
+  if(pA-pH>=.15&&pA>=.4)add('Away team clearly better',['1UPA','A','DNBA','HU1.5','A-1','X2']);
   if(pH>=.45&&pH-pA>=.2)add('Good home team against a mid-table team',['DNBH','H','AU1.5','A+1']);
+  const ko=uclKO(k,hn,an);if(ko&&!R.length)add('Champions League knockout',[]);
   if(!R.length)return null;const by={},keys=[];for(const r of R)for(const x of r.keys)if(!(x in by)){by[x]=r.n;keys.push(x)}
+  if(ko){const dc=fav==='H'?'1X':'X2';if(!(dc in by)){by[dc]='Champions League knockout';keys.push(dc)}}
   return{n:R[0].n,keys,by}}
+/* Champions League knockout rounds are played February to June (the league phase ends in January) */
+function uclKO(k,hn,an){if(k!=='Champions League'||!MF[k])return false;const f=MF[k].find(x=>x[1]===hn&&x[2]===an);if(!f)return false;
+  const mo=String(f[0]||'').slice(-3);return['Feb','Mar','Apr','May','Jun'].includes(mo)}
+/* ---- corners (his rule): both teams create a lot (shots on target AND bookmakers' xG above the league average) -> over;
+   both are defensive (both below) -> under; anything else -> no corner bet. Real bookmaker corner odds of 1.45+ needed. */
+const CRN={},CMIN=1.45;
+function crnData(k){if(!STATS||!STATS.m||STATS.fail)return null;if(CRN[k]&&CRN[k].src===STATS)return CRN[k];
+  const T={},L={c:[0,0],g:[0,0],sot:0,ns:0,n:0},add=(n,v,cf,ca,so)=>{const t=T[n]||(T[n]={h:[0,0,0],a:[0,0,0],sot:0,ns:0}),x=t[v];x[0]+=cf;x[1]+=ca;x[2]++;if(so!=null){t.sot+=so;t.ns++}};
+  for(const m of Object.values(STATS.m)){if(m.c!==k||!m.f||!m.f.cor)continue;const[c1,c2]=m.f.cor,so=m.f.sot;add(m.h,'h',c1,c2,so?so[0]:null);add(m.a,'a',c2,c1,so?so[1]:null);
+    L.c[0]+=c1;L.c[1]+=c2;L.n++;if(so){L.sot+=so[0]+so[1];L.ns+=2}if(m.s){L.g[0]+=+m.s[0]||0;L.g[1]+=+m.s[1]||0}}
+  return CRN[k]=L.n>=30&&L.ns?{src:STATS,T,lh:L.c[0]/L.n,la:L.c[1]/L.n,sot:L.sot/L.ns,gh:L.g[0]/L.n,ga:L.g[1]/L.n}:null}
+function crnLam(d,hn,an){const H=d.T[hn],A=d.T[an];if(!H||!A)return null;
+  const all=(t,x)=>(t.h[x]+t.a[x])/((t.h[2]+t.a[2])||1);if(H.h[2]+H.a[2]<6||A.h[2]+A.a[2]<6||H.ns<6||A.ns<6)return null;
+  const avg=(d.lh+d.la)/2,sc=[];
+  if(H.h[2]>=4&&A.a[2]>=4)sc.push([(H.h[0]/H.h[2]+A.a[1]/A.a[2])/2,(A.a[0]/A.a[2]+H.h[1]/H.h[2])/2]);
+  sc.push([(all(H,0)+all(A,1))/2*d.lh/avg,(all(A,0)+all(H,1))/2*d.la/avg]);
+  const b=sc[0];sc.push([b[0]*.92,b[1]*.92],[b[0]*1.08,b[1]*1.08]);return{sc,sH:H.sot/H.ns,sA:A.sot/A.ns}}
+function crnMkts(lh,la,lines){const P=[];for(let i=0;i<=25;i++){P[i]=[];for(let j=0;j<=25;j++)P[i][j]=pm(lh,i)*pm(la,j)}
+  const out=[];for(const L of lines){let o=0;for(let i=0;i<=25;i++)for(let j=0;j<=25;j++)if(i+j>L)o+=P[i][j];
+    out.push({key:'CO'+L,label:'Over '+L+' corners',w:o,l:1-o,u:0,c:o,f:o>1e-9?1/o:99},{key:'CU'+L,label:'Under '+L+' corners',w:1-o,l:o,u:0,c:1-o,f:1-o>1e-9?1/(1-o):99})}return out}
+function crnCands(k,hn,an,cMin){const d=crnData(k),o=oddsOf(k,hn,an);if(!d||!o)return[];
+  const lines=[...new Set(Object.keys(o).map(x=>/^C[OU](\d+\.5)$/.exec(x)).filter(Boolean).map(r=>+r[1]))].sort((a,b)=>a-b);if(!lines.length)return[];
+  const C=crnLam(d,hn,an);if(!C)return[];const xg=o.xg;
+  const dir=!xg?null:C.sH>d.sot&&C.sA>d.sot&&xg[0]>d.gh&&xg[1]>d.ga?'O':C.sH<d.sot&&C.sA<d.sot&&xg[0]<d.gh&&xg[1]<d.ga?'U':null;
+  const why=dir==='O'?'Corners: both teams create a lot (shots on target and xG above the league average)':'Corners: both teams are defensive (few shots on target, low xG)';
+  const all=C.sc.map(s=>crnMkts(s[0],s[1],lines)),nb=crnMkts(d.lh,d.la,lines),xc=C.sc[0][0]+C.sc[0][1];
+  return all[0].map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),edge=m.c-nb[i].c,edgeMin=cmin-nb[i].c;
+    return{...m,cmin,nb:nb[i].c,edge,edgeMin,crn:xc,crnWhy:why,bok:false,
+      ok:!!dir&&m.key[1]===dir&&bkOk(k,hn,an,m.key,CMIN)&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin}})}
 /* no pick until the match has bookmaker odds (real, or estimated from the real ones) at the minimum or better */
 function bkOk(k,hn,an,key,mn){const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[key];return!!x&&x>=mn}
 function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;return bkOk(k,hn,an,m.key,mn)}
@@ -1045,15 +1077,19 @@ function analyse(k,hn,an){const ms=ENG.mix,base=lamb(k,hn,an);ENG.mix=0;const l0
   const all=sc.map(s=>mkts(cl(s[0],.2,4.8),cl(s[1],.2,4.8))),m0=all[0],pf=provFc(k,hn,an),strict=D[k].t[0].length<=4,cMin=strict?.58:PK.cMin;
   const dis=!!pf&&(Math.abs(m0[0].c-pf[0]/100)>.15||Math.abs(m0[1].c-pf[2]/100)>.15),mn=gneutral();
   const cand=m0.map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),side=/^(H|A|X|DNB|1UP)/.test(m.key);const nb=m.key==='BTTS'?.55:mn[i].c,edge=m.c-nb,edgeMin=cmin-nb;return{...m,label:m.label.replace('Home team',hn).replace('Away team',an),cmin,nb,edge,edgeMin,bok:BS[m.key]!=null&&sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side),ok:SB[m.key]?sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side):m.f>=fMinOf(m.key)&&bkOk(k,hn,an,m.key,fMinOf(m.key))&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side)}});
+  cand.push(...crnCands(k,hn,an,cMin));
   const pick=cand.filter(m=>m.ok).sort((x,y)=>y.edgeMin-x.edgeMin||y.cmin-x.cmin)[0]||null;
   const rule=ruleFor(k,hn,an,m0[0].c,m0[1].c,base[0],base[1],m0.find(x=>x.key==='BTTS').c);let pickR=null;if(rule&&!dis)for(const key of rule.keys){const m=cand.find(x=>x.key===key);if(m&&m.ok&&!SB[key]){pickR=m;break}}
+  /* no goal bet passed: a corner bet when his corner rule fits (the safest line that passes) */
+  let crnRule=null;if(!pickR){const c=cand.filter(m=>/^C[OU]/.test(m.key)&&m.ok).sort((p,q)=>q.c-p.c)[0];if(c){pickR=c;crnRule=c.crnWhy}}
+  const rby=key=>crnRule&&/^C[OU]/.test(key)?crnRule:rule.by[key];
   /* Big odds: every match is checked on its own (not tied to the normal pick); the safest two-part bet that passes wins */
   const bySafe=(p,q)=>q.c-p.c,pickB=dis?null:cand.filter(m=>SB[m.key]&&m.ok).sort(bySafe)[0]||cand.filter(m=>m.bok).sort(bySafe)[0]||null;
   const tp1=tprof(k,hn),tp2=tprof(k,an),xg=`Expected goals ${base[0].toFixed(1)} \u2013 ${base[1].toFixed(1)}.${tp1&&tp2?` ${hn}: ${tp1.tags.join(', ').toLowerCase()}. ${an}: ${tp2.tags.join(', ').toLowerCase()}.`:''}`;
   const nm=rule?rule.keys.filter(x=>!SB[x]).map(x=>(cand.find(c=>c.key===x)||{}).label).filter(Boolean).slice(0,2).join(' or '):'';
   const noOdds=!(typeof oddsOf==='function'&&oddsOf(k,hn,an));
-  const why=noOdds&&!pickR?`No bookmaker odds for this match yet. FootEdge only picks once the odds are out, so it can check they reach the minimum (1.30 / 1.40, Big odds 1.70 / 2.00).`:pickR?`Rule: ${rule.by[pickR.key]}. ${xg} The model gives ${pc(pickR.c)}% against ${pc(pickR.nb)}% for an average match, and it stays at ${pc(pickR.cmin)}% or better in all 7 model checks.${pf?' It agrees with the provider forecast.':''}`:(dis?`${xg} Our model and the provider forecast disagree, so the match is not clear.`:rule?`${xg} Rule: ${rule.n}. It points to ${nm}, but nothing is priced at ${PK.fMin.toFixed(2)} or better with a stable edge, so no pick. The app never plays below 1.40 (1.30 for both teams to score, double chance and 1UP).`:`${xg} No clear situation (for example evenly matched teams), so no pick.`);
-  return{lh:base[0],la:base[1],cand,pick:pickR,rule:pickR?rule.by[pickR.key]:(rule?rule.n:null),why,minOdds:pickR?Math.max(fMinOf(pickR.key),pickR.f*(1+PK.margin)):null,pf,dis,
+  const why=noOdds&&!pickR?`No bookmaker odds for this match yet. FootEdge only picks once the odds are out, so it can check they reach the minimum (1.30 / 1.40, Big odds 1.70 / 2.00).`:pickR?`Rule: ${rby(pickR.key)}. ${xg} The model gives ${pc(pickR.c)}% against ${pc(pickR.nb)}% for an average match, and it stays at ${pc(pickR.cmin)}% or better in all 7 model checks.${pf?' It agrees with the provider forecast.':''}`:(dis?`${xg} Our model and the provider forecast disagree, so the match is not clear.`:rule?`${xg} Rule: ${rule.n}. It points to ${nm}, but nothing is priced at ${PK.fMin.toFixed(2)} or better with a stable edge, so no pick. The app never plays below 1.40 (1.30 for both teams to score, double chance and 1UP).`:`${xg} No clear situation (for example evenly matched teams), so no pick.`);
+  return{lh:base[0],la:base[1],cand,pick:pickR,rule:pickR?rby(pickR.key):(rule?rule.n:null),why,minOdds:pickR?Math.max(fMinOf(pickR.key),pickR.f*(1+PK.margin)):null,pf,dis,
     bpick:pickB,brule:pickB?(rule&&rule.by[pickB.key])||'Best Big odds bet for this match':null,bmin:pickB?Math.max(sbMin(pickB.key),pickB.f*(1+PK.margin)):null}}
 function vstats(k,n,v){const r=D[k].t.find(t=>t[0]===n),sp=(HA[k]||{})[n];if(!r)return{na:true};let q;
   if(v==='all')q=[r[1],r[2],r[3],r[4]===undefined?null:r[4],r[5]===undefined?null:r[5]];else if(sp)q=v==='home'?sp.h:sp.a;else return{na:true};
@@ -1233,7 +1269,7 @@ function anLines(mk,side,half){const H=half!=='f',T=side==='total';
     cor:T?(H?[2.5,3.5,4.5,5.5,6.5]:[6.5,7.5,8.5,9.5,10.5,11.5,12.5]):(H?[.5,1.5,2.5,3.5,4.5]:[2.5,3.5,4.5,5.5,6.5,7.5]),
     cards:T?(H?[.5,1.5,2.5,3.5]:[1.5,2.5,3.5,4.5,5.5,6.5]):(H?[.5,1.5,2.5]:[.5,1.5,2.5,3.5])};return L[mk]||[]}
 function anLoad(){if(STATS||stLoad)return;stLoad=true;
-  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{if(v==='analyzer')renderAn();else if(v==='compare'&&UE.includes(lg))compare();else if(v==='team')renderTeam()})}
+  fetch('stats.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{STATS=j}).catch(()=>{STATS={m:{},fail:true}}).finally(()=>{FXC.clear();PKC.clear();if(v==='analyzer')renderAn();else if(v==='home')renderHome();else if(v==='league')mx();else if(v==='compare'&&UE.includes(lg))compare();else if(v==='team')renderTeam()})}
 /* every match as {c,d,h,a,s,ht,f,h1,h2}; without stats.json, the 70-day results (scores only) */
 /* every match as {c,d,h,a,s,ht,f,h1,h2}: the collected statistics plus the 70-day league results
    (scores only) for matches not collected yet, so goals/BTTS/results always have enough matches */
@@ -1353,6 +1389,7 @@ function mxRec(){const SRC=trk==='b'?TB:TR,all=trs==='all',L=SRC.filter(p=>(all|
   $('pp').innerHTML=scope+head+done.map(row).join('')+`<p class='note'>Every pick is saved before kick-off and can\u2019t be changed afterwards. Profit assumes a 1-unit stake per pick at the average bookmaker odds saved with the pick (picks without saved odds count in the hit rate only). <b>Value bets only</b> shows the picks where bookmakers paid at least the play-at price. Void means the stake is returned, for example a draw-no-bet pick that ends in a draw.${since?` Tracking started ${since}.`:''}</p>`;
   bindTrk();document.querySelectorAll('#pp .trsc button').forEach(b=>b.onclick=()=>{if(b.dataset.v)trv=b.dataset.v==='1';else trs=b.dataset.s;mx()})}
 build();run();mx();
+setTimeout(anLoad,50);
 history.scrollRestoration='manual';navD=0;navCur=snap();history.replaceState(navCur,'');updBar();
 $('nback').onclick=navBack;window.addEventListener('popstate',e=>{if(e.state&&e.state.v)navGo(e.state)});
 </script>

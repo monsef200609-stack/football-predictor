@@ -49,7 +49,7 @@ function loadEngine(html) {
   const init = code.lastIndexOf('\nbuild();run();mx();');
   if (init < 0) throw new Error('page init line not found');
   code = code.slice(0, init) +
-    '\n;globalThis.__T={D,MR,MF,OD,LIVE,analyse,tierOf,PK};';
+    '\n;globalThis.__T={D,MR,MF,OD,LIVE,analyse,tierOf,PK,setStats:s=>{STATS=s}};';
   const S = stub();
   const ctx = { document: S, window: S, history: S, navigator: S, localStorage: S, location: S,
     setTimeout: () => 0, clearTimeout: () => 0, requestAnimationFrame: () => 0, console,
@@ -77,6 +77,12 @@ const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const r2 = x => Math.round(x * 100) / 100;
 
 /* settle a market from the final score: 'won' | 'lost' | 'void' | null (needs goal times) */
+/* corner bets need the corner count from stats.json (sm = this match there): null = not collected yet */
+function settleCorners(key, sm) {
+  const m = /^C([OU])(\d+\.5)$/.exec(key); if (!m) return undefined;
+  const c = sm && sm.f && sm.f.cor; if (!c) return null;
+  const t = c[0] + c[1]; return (m[1] === 'O' ? t > +m[2] : t < +m[2]) ? 'won' : 'lost';
+}
 function settle(key, hs, as) {
   const d = hs - as, t = hs + as;
   const ah = (x) => (x > 0 ? 'won' : x < 0 ? 'lost' : 'void'); // integer Asian handicap
@@ -139,6 +145,11 @@ function oddsKey(r) {
   if (['1x2', 'match_winner', 'full_time_result'].includes(m)) return { home: 'H', draw: 'X', away: 'A', 1: 'H', x: 'X', 2: 'A' }[o] || null;
   if (m === 'draw_no_bet') return { home: 'DNBH', away: 'DNBA', 1: 'DNBH', 2: 'DNBA' }[o] || null;
   if (m === 'btts') return { yes: 'BTTS', no: 'NBTS' }[o] || null;
+  if (m === 'double_chance') return { '1x': '1X', x2: 'X2', 12: '12' }[o] || null;
+  if (m === 'total_corners') {
+    const side = { over: 'CO', under: 'CU' }[o], l = +r.line;
+    return side && l >= 5 && l <= 15 && l % 1 === 0.5 ? side + l : null;
+  }
   if (m.startsWith('over_under')) {
     const side = { over: 'O', under: 'U' }[o], t = m.slice(11), line = /^\d+$/.test(t) ? +t / 10 : +r.line;
     return side && [0.5, 1.5, 2.5, 3.5].includes(line) ? side + line : null;
@@ -241,6 +252,9 @@ async function closingOdds(id, key) {
     throw e;
   }
   if (!T.LIVE) { console.log('No live data in ' + HTML + ', nothing to track.'); return; }
+  // corner stats for the engine (corner picks) and corner counts for grading
+  let SM = {};
+  try { const st = JSON.parse(fs.readFileSync('stats.json', 'utf8')); SM = st.m || {}; if (T.setStats) T.setStats(st); } catch (e) { /* no stats yet */ }
   const leagues = Object.keys(T.LIVE.D || {});
   const store = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : { since: TODAY, picks: [] };
   const P = store.picks;
@@ -311,7 +325,12 @@ async function closingOdds(id, key) {
       continue;
     }
     const hs = +res[3], as = +res[4];
-    let st = settle(p.key, hs, as);
+    const cr = settleCorners(p.key, SM[String(res[5] ?? p.id)]);
+    if (cr === null) { // corners not collected yet: wait, about 3 days at most, then void (stake back)
+      p.tries = (p.tries || 0) + 1; if (p.tries < 72) continue;
+      p.st = 'void'; p.note = 'Corner count not available'; p.pl = 0; p.sc = [hs, as]; graded++; continue;
+    }
+    let st = cr !== undefined ? cr : settle(p.key, hs, as);
     if (st === null) { // 1UP: the side drew or lost after scoring; did it lead at some point?
       const led = await ledAtSomePoint(res[5] ?? p.id, p.key === '1UPH' ? 'H' : 'A');
       if (led === null) { p.tries = (p.tries || 0) + 1; if (p.tries < 3) continue; st = 'void'; p.note = 'Could not check goal times'; }
