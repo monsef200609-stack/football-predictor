@@ -747,7 +747,8 @@ function ts(n,m){const L=D[lg],S=strengths(L),s=S.find(z=>z.n===n),H=m==='home',
 const IC={a:"<svg viewBox='0 0 24 24'><path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/><circle cx='16' cy='9' r='2.2'/></svg>",m:"<svg viewBox='0 0 24 24'><rect x='2.5' y='5.5' width='19' height='13' rx='2.5'/><path d='M12 5.5v13'/><circle cx='12' cy='12' r='2.6'/><path d='M2.5 9.5h2.8v5H2.5M21.5 9.5h-2.8v5h2.8'/></svg>",s:"<svg viewBox='0 0 24 24'><path d='M3 20h18M3 20v-6h5v6M8 20V11h8v9M16 20v-4h5v4'/><path d='M12 3.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z'/></svg>",p:"<svg viewBox='0 0 24 24'><path d='M3 17l5-6 4 3 8-9'/><path d='M15 5h5v5'/><path d='M3 21h18'/></svg>",c:"<svg viewBox='0 0 24 24'><path d='M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4'/></svg>"};
 function renderNav(){
   const T=[['home','Matches','m',v==='home'],['stand','Standings','s',v==='team'||(v==='league'&&lt==='stand')],['pred','Predictions','p',v==='league'&&lt==='pred'],['cmp','Compare','c',v==='compare'],['an','Analyzer','a',v==='analyzer']];
-  $('nav').innerHTML=T.map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
+  // no Compare button while a league's track record is open (his request)
+  $('nav').innerHTML=T.filter(([g])=>!(g==='cmp'&&v==='league'&&lt==='rec')).map(([g,n,i,on])=>`<button class='${on?'on':''}' data-g='${g}'><span class='ip'>${IC[i]}</span><span class='nl2'>${n}</span></button>`).join('');
   document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;
     if(g==='home'){setV('home',true)}else if(g==='cmp'){setV('compare',true)}else if(g==='an'){setV('analyzer',true)}else{lt=g;mt='f';fl='all';dt='all';$('q').value='';setV('league',true)}
     mx()})}
