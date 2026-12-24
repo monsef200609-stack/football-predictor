@@ -1905,13 +1905,13 @@ function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let 
       const col=(t,lab)=>`<div class='ancol t' data-n='${t.n}'>${ring(t.pct)}<b>${t.n}</b><small>${lab} \u00b7 ${t.cnt?t.hits+'/'+t.cnt+' matches':'no data'}</small></div>`;
       const l5=t=>{const r=t.R.slice(0,5);return r.length?r.filter(x=>x.r.hit).length/r.length:null};
       const bf=(lab,x,y,fmt,mx)=>{const w=v=>v==null||!mx?0:Math.min(100,v/mx*100);return`<div class='anbf'><span class='anbfv ${x!=null&&y!=null&&x>y?'win':''}'>${x==null?'\u2013':fmt(x)}</span><span class='anbfb l'><i style='width:${w(x)}%'></i></span><span class='anbfl'>${lab}</span><span class='anbfb'><i style='width:${w(y)}%'></i></span><span class='anbfv ${x!=null&&y!=null&&y>x?'win':''}'>${y==null?'\u2013':fmt(y)}</span></div>`};
-      const H=P.H,A=P.A,pf=v=>pc(v)+'%',mxv=Math.max(H.avg||0,A.avg||0)*1.15;
-      const tb=(t,lab)=>`<div class='antb'><div class='antbh t' data-n='${t.n}'>${bdg(t.n,24)}<b>${t.n}</b><small>${lab} \u00b7 ${a.n?'last '+a.n:'season'}</small></div>
+      const vl=x=>a.ven==='split'?(x==='H'?'Home matches only':'Away matches only'):'All matches',H=P.H,A=P.A,pf=v=>pc(v)+'%',mxv=Math.max(H.avg||0,A.avg||0)*1.15;
+      const tb=(t,lab)=>`<div class='antb'><div class='antbh t' data-n='${t.n}'>${bdg(t.n,24)}<b>${t.n}</b><small>${lab} \u00b7 ${a.n&&t.cnt>=a.n?'last '+a.n:t.cnt+' match'+(t.cnt===1?'':'es')}</small></div>
         <div class='antr hd'><span>Date</span><span>Opponent</span><span>Score</span><span>${mk.out?'Result':'Value'}</span><span></span></div>
         ${t.R.map(x=>{const m=x.m,hm=m.h===t.n,op=hm?m.a:m.h;return`<div class='antr'><span class='antd'>${m.d?(d=>d.getUTCDate()+' '+MON[d.getUTCMonth()])(trD(m.d)):''}</span><span class='anto'><i class='ha'>${hm?'H':'A'}</i>${bdg(op,16)}<span>${op}${m.c!==a.lg?` <em>${m.c}</em>`:''}</span></span><span class='ants'>${hm?m.s[0]+'\u2013'+m.s[1]:m.s[1]+'\u2013'+m.s[0]}</span><span class='antx'>${x.r.x!=null?x.r.x:x.r.r||''}</span><span class='antk ${x.r.hit?'y':'n'}'>${x.r.hit?'\u2713':'\u2715'}</span></div>`}).join('')||`<p class='note'>No matches with this statistic yet.</p>`}</div>`;
-      body=`<div class='ancmp3'>${col(H,'Home')}<div class='ancol mid'>${ring(P.avg,1)}<b>Both together</b><small>${lav!=null?'league average '+pc(lav)+'%':''}${P.avg!=null&&lav!=null?` \u00b7 <em class='tx-${P.avg>=lav?'hi':'lo'}'>${P.avg>=lav?'+':'\u2212'}${Math.abs(Math.round((P.avg-lav)*100))}</em>`:''}</small></div>${col(A,'Away')}</div>
+      body=`<div class='ancmp3'>${col(H,vl('H'))}<div class='ancol mid'>${ring(P.avg,1)}<b>Both together</b><small>${lav!=null?'league average '+pc(lav)+'%':''}${P.avg!=null&&lav!=null?` \u00b7 <em class='tx-${P.avg>=lav?'hi':'lo'}'>${P.avg>=lav?'+':'\u2212'}${Math.abs(Math.round((P.avg-lav)*100))}</em>`:''}</small></div>${col(A,vl('A'))}</div>
       <div class='anbfs'>${bf('Hit rate',H.pct,A.pct,pf,1)}${bf('Last 5',l5(H),l5(A),pf,1)}${mk.out?'':bf('Average',H.avg,A.avg,v=>v.toFixed(1),mxv)}${bf('Matches',H.cnt,A.cnt,v=>String(v),Math.max(H.cnt,A.cnt))}</div>
-      <div class='anfg2'>${tb(H,'Home')}${tb(A,'Away')}</div>`}}
+      <div class='anfg2'>${tb(H,vl('H'))}${tb(A,vl('A'))}</div>`}}
   el.className='card ancx';
   el.innerHTML=`<div class='ancx-h'><span>Analyzer check</span></div>
     <div class='ancq'>${ANQ.map(([l,q],i)=>`<button type='button' class='${anQOn(q)?'on':''}' data-q='${i}'>${l}</button>`).join('')}</div>
