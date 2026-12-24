@@ -717,5 +717,225 @@
     "matches": 13
    }
   ]
+ },
+ "match_lineups": {
+  "event_id": 209695,
+  "lineup_status": "predicted",
+  "beta": true,
+  "lineups": {
+   "home": {
+    "team_id": 3,
+    "team_name": "Aston Villa",
+    "formation": "4-2-3-1",
+    "confidence": 0.859,
+    "players": [
+     {
+      "id": 4055,
+      "name": "Zion Suzuki",
+      "short_name": "Z. Suzuki",
+      "position": "G",
+      "jersey_number": 1,
+      "ai_score": 0.86
+     },
+     {
+      "id": 506,
+      "name": "Ian Maatsen",
+      "short_name": "I. Maatsen",
+      "position": "D",
+      "jersey_number": 22,
+      "ai_score": 0.859
+     },
+     {
+      "id": 6402,
+      "name": "Taylor Harwood-Bellis",
+      "short_name": "T. Harwood-Bellis",
+      "position": "D",
+      "jersey_number": 4,
+      "ai_score": 0.762
+     }
+    ],
+    "substitutes": [
+     {
+      "id": 2255,
+      "name": "Ibrahim Mbaye",
+      "short_name": "I. Mbaye",
+      "position": "F",
+      "jersey_number": 19,
+      "ai_score": 0.403
+     },
+     {
+      "id": 4289,
+      "name": "Tyrone Mings",
+      "short_name": "T. Mings",
+      "position": "D",
+      "jersey_number": 5,
+      "ai_score": 0.393
+     },
+     {
+      "id": 1635,
+      "name": "Aaron Wan-Bissaka",
+      "short_name": "A. Wan-Bissaka",
+      "position": "D",
+      "jersey_number": 29,
+      "ai_score": 0.283
+     }
+    ]
+   },
+   "away": {
+    "team_id": 19,
+    "team_name": "Leeds United",
+    "formation": "3-4-2-1",
+    "confidence": 0.845,
+    "players": [
+     {
+      "id": 858,
+      "name": "James Trafford",
+      "short_name": "J. Trafford",
+      "position": "G",
+      "jersey_number": 1,
+      "ai_score": 0.873
+     },
+     {
+      "id": 1488,
+      "name": "Melvin Bard",
+      "short_name": "M. Bard",
+      "position": "D",
+      "jersey_number": 26,
+      "ai_score": 0.274
+     },
+     {
+      "id": 2846,
+      "name": "Tarik Muharemović",
+      "short_name": "T. Muharemović",
+      "position": "D",
+      "jersey_number": 5,
+      "ai_score": 0.891
+     }
+    ],
+    "substitutes": [
+     {
+      "id": 2366,
+      "name": "Daniel James",
+      "short_name": "D. James",
+      "position": "M",
+      "jersey_number": 7,
+      "ai_score": 0.285
+     },
+     {
+      "id": 364,
+      "name": "Jaka Bijol",
+      "short_name": "J. Bijol",
+      "position": "D",
+      "jersey_number": 15,
+      "ai_score": 0.213
+     },
+     {
+      "id": 363,
+      "name": "Joe Rodon",
+      "short_name": "J. Rodon",
+      "position": "D",
+      "jersey_number": 6,
+      "ai_score": 0.208
+     }
+    ]
+   }
+  },
+  "unavailable_players": {
+   "home": [
+    {
+     "id": 508,
+     "name": "Amadou Onana",
+     "short_name": "A. Onana",
+     "status": "injured",
+     "reason": "Cruciate Ligament Injury"
+    },
+    {
+     "id": 528,
+     "name": "João Gomes",
+     "short_name": "J. Gomes",
+     "status": "suspended",
+     "reason": "yellow_or_red_card_suspension"
+    },
+    {
+     "id": 2470,
+     "name": "Leon Goretzka",
+     "short_name": "L. Goretzka",
+     "status": "injured",
+     "reason": "Hamstring Injury"
+    }
+   ],
+   "away": [
+    {
+     "id": 369,
+     "name": "Anton Stach",
+     "short_name": "A. Stach",
+     "status": "injured",
+     "reason": "Knock Injury"
+    },
+    {
+     "id": 380,
+     "name": "Brenden Aaronson",
+     "short_name": "B. Aaronson",
+     "status": "injured",
+     "reason": "Foot Injury"
+    },
+    {
+     "id": 368,
+     "name": "Ethan Ampadu",
+     "short_name": "E. Ampadu",
+     "status": "suspended",
+     "reason": "yellow_card_accumulation_suspension"
+    }
+   ]
+  },
+  "updated_at": "2026-12-24T08:32:14Z"
+ },
+ "unavailable_players": {
+  "home": [
+   {
+    "id": 508,
+    "name": "Amadou Onana",
+    "short_name": "A. Onana",
+    "status": "injured",
+    "reason": "Cruciate Ligament Injury"
+   },
+   {
+    "id": 528,
+    "name": "João Gomes",
+    "short_name": "J. Gomes",
+    "status": "suspended",
+    "reason": "yellow_or_red_card_suspension"
+   },
+   {
+    "id": 2470,
+    "name": "Leon Goretzka",
+    "short_name": "L. Goretzka",
+    "status": "injured",
+    "reason": "Hamstring Injury"
+   }
+  ],
+  "away": [
+   {
+    "id": 369,
+    "name": "Anton Stach",
+    "short_name": "A. Stach",
+    "status": "injured",
+    "reason": "Knock Injury"
+   },
+   {
+    "id": 380,
+    "name": "Brenden Aaronson",
+    "short_name": "B. Aaronson",
+    "status": "injured",
+    "reason": "Foot Injury"
+   },
+   {
+    "id": 368,
+    "name": "Ethan Ampadu",
+    "short_name": "E. Ampadu",
+    "status": "suspended",
+    "reason": "yellow_card_accumulation_suspension"
+   }
+  ]
  }
 }
