@@ -8,6 +8,10 @@ For every team in the top 5 leagues it stores, once a day:
   - each player's league stats this season: games, minutes,
     goals, assists, rating, xG, xA, shots, cards, saves
   - the formation and starting XI of the team's last match
+  - the team's stadium (name, city, capacity), fetched once and kept
+and, for every upcoming match in the next 3 days, the expected lineups
+(the provider's predicted XI, then the confirmed one about an hour before
+kick-off), refreshed every few hours;
 and, for every league and European cup, the top scorers, assists,
 yellow cards and red cards (about 4 requests per competition a day).
 
@@ -33,7 +37,9 @@ STORE = Path("teams.json")
 PROBE = Path("teams_probe.json")   # one raw sample of each reply, to check the format
 STATS = Path("stats.json")
 DATA = Path("football_data.json")
-DAILY_CAP = 600                     # requests per UTC day for this script (plan: 7,500 in total)
+DAILY_CAP = 1200                    # requests per UTC day for this script (plan: 7,500 in total)
+LINEUP_DAYS = 3                     # expected lineups for matches up to this many days ahead
+LINEUP_EVERY_H = 4                  # refresh a predicted lineup every this many hours (hourly in the last 3 hours)
 
 
 class Budget(Exception):
@@ -129,9 +135,55 @@ def parse_lineup(data, tid, tname, canon):
                   for p in s.get("players") or [] if isinstance(p, dict)]
             if not xi:
                 return None
-            return {"f": s.get("formation") or "", "xi": xi, "side": key,
-                    "st": data.get("lineup_status") or ""}
+            subs = [[p.get("id"), pname(p), p.get("position") or "", p.get("jersey_number")]
+                    for p in s.get("substitutes") or [] if isinstance(p, dict)]
+            out = {"f": s.get("formation") or "", "xi": xi, "side": key,
+                   "st": data.get("lineup_status") or ""}
+            if subs:
+                out["sb"] = subs[:12]
+            if s.get("confidence") is not None:
+                out["cf"] = s.get("confidence")
+            return out
     return None
+
+
+def parse_venue(v):
+    """A stadium as {n: name, c: city, k: capacity}; field names checked against teams_probe.json."""
+    if not isinstance(v, dict):
+        return None
+    v = v.get("venue") if isinstance(v.get("venue"), dict) else v
+    n = v.get("name") or v.get("venue_name") or v.get("stadium")
+    if not n:
+        return None
+    city = v.get("city")
+    if isinstance(city, dict):
+        city = city.get("name")
+    cap = v.get("capacity") or v.get("seats")
+    try:
+        cap = int(cap) if cap else None
+    except (TypeError, ValueError):
+        cap = None
+    return {"n": str(n), "c": str(city or ""), "k": cap}
+
+
+def match_side(data, side):
+    """One side of an event's lineups reply, for an upcoming match."""
+    sides = (data or {}).get("lineups")
+    s = sides.get(side) if isinstance(sides, dict) else None
+    if not isinstance(s, dict):
+        return None
+    xi = [[p.get("id"), pname(p), p.get("position") or "", p.get("jersey_number")]
+          for p in s.get("players") or [] if isinstance(p, dict)]
+    if not xi:
+        return None
+    out = {"f": s.get("formation") or "", "xi": xi}
+    subs = [[p.get("id"), pname(p), p.get("position") or "", p.get("jersey_number")]
+            for p in s.get("substitutes") or [] if isinstance(p, dict)]
+    if subs:
+        out["sb"] = subs[:12]
+    if s.get("confidence") is not None:
+        out["cf"] = s.get("confidence")
+    return out
 
 
 TOPS = ("scorers", "assists", "yellowcards", "redcards")
@@ -202,7 +254,50 @@ def main():
     todo = [n for n in ids if n in league_of]
     todo.sort(key=lambda n: (T.get(n, {}).get("at") == today and T.get(n, {}).get("lm") == (last.get(n) or {}).get("id"),
                              T.get(n, {}).get("at", "")))
+    # upcoming matches in the next days: [event id, kick-off, league, home, away]
+    now = datetime.now(timezone.utc)
+    upcoming = []
+    for lg, rows in (data.get("MF") or {}).items():
+        for f in rows:
+            eid, ko = (f[6] if len(f) > 6 else None), (f[7] if len(f) > 7 else None)
+            if not eid or not ko:
+                continue
+            try:
+                t0 = datetime.fromisoformat(ko).replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            hrs = (t0 - now).total_seconds() / 3600
+            if -3 < hrs < LINEUP_DAYS * 24:
+                upcoming.append((hrs, str(eid), ko, lg, canon(f[1]), canon(f[2])))
+    upcoming.sort()
+    ML = store.setdefault("m", {})
+    keep = {u[1] for u in upcoming}
+    for k in list(ML):  # drop matches that are over
+        if k not in keep:
+            del ML[k]
     try:
+        # 0. expected lineups for upcoming matches, the soonest first
+        for hrs, eid, ko, lg, h, a in upcoming:
+            old = ML.get(eid) or {}
+            if old.get("st") == "confirmed":
+                continue
+            if old.get("at"):
+                age = (now - datetime.fromisoformat(old["at"])).total_seconds() / 3600
+                if age < (1 if hrs < 3 else LINEUP_EVERY_H):
+                    continue
+            lu = api.get(f"/events/{eid}/lineups/")
+            probe.setdefault("match_lineups", trim(lu))
+            rec = {"at": now.isoformat(timespec="minutes"), "ko": ko, "lg": lg, "h": h, "a": a,
+                   "st": (lu or {}).get("lineup_status") or "unavailable"}
+            for side in ("home", "away"):
+                s = match_side(lu, side)
+                if s:
+                    rec[side[0] + "l"] = s  # hl = home lineup, al = away lineup
+            out = (lu or {}).get("unavailable_players")
+            if out:
+                probe.setdefault("unavailable_players", trim(out))
+                rec["out"] = out[:40] if isinstance(out, list) else out
+            ML[eid] = rec
         # 1. league leaderboards, once a day (small, so they come first)
         top = store.setdefault("top", {})
         for lg, lid in {**ud.LEAGUES, **ud.CUPS}.items():
@@ -230,6 +325,16 @@ def main():
             try:
                 prof = api.get(f"/teams/{tid}/")
                 probe.setdefault("profile", trim(prof))
+                vid = (prof or {}).get("venue_id")
+                if vid:
+                    rec["vn"] = vid
+                    V = store.setdefault("v", {})
+                    if str(vid) not in V:
+                        vr = api.get(f"/venues/{vid}/")
+                        probe.setdefault("venue", trim(vr))
+                        vv = parse_venue(vr)
+                        if vv:
+                            V[str(vid)] = vv
                 coach = (prof or {}).get("coach")
                 if isinstance(coach, dict) and coach.get("name"):
                     rec["coach"] = [coach.get("id"), coach["name"], (coach.get("since") or "")[:10]]
@@ -254,7 +359,7 @@ def main():
                 errors.append(f"{name}: {e}")
                 continue
             # keep older parts when a reply came back empty this time
-            for k in ("coach", "sq", "ps", "lu"):
+            for k in ("coach", "sq", "ps", "lu", "vn"):
                 if not rec.get(k) and old.get(k):
                     rec[k] = old[k]
             T[name] = rec
@@ -270,6 +375,8 @@ def main():
           f"requests: {api.run_used} this run, {store['used']} today")
     print("With squad:", sum(1 for t in T.values() if t.get("sq")), "· with player stats:",
           sum(1 for t in T.values() if t.get("ps")), "· with lineup:", sum(1 for t in T.values() if t.get("lu")))
+    print("Upcoming matches with lineups:", sum(1 for m in store.get("m", {}).values() if m.get("hl") or m.get("al")),
+          "of", len(store.get("m", {})), "· stadiums:", len(store.get("v", {})))
     print("Leaderboards:", ", ".join(f"{lg} {sum(len(v) for v in t['s'].values())}" for lg, t in store.get("top", {}).items()) or "none")
     for e in errors[:10]:
         print("  error:", e)

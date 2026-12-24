@@ -169,7 +169,22 @@ def parse_event(e):
     live = any(s in status for s in ("progress", "live", "half"))
     played = hs is not None and as_ is not None and not not_played
     return {"id": first(e, "id", "event_id", "pk"), "d": d, "h": h, "a": a, "hs": hs, "as": as_,
-            "played": played, "live": live, "fc": forecast(e)}
+            "played": played, "live": live, "fc": forecast(e),
+            "ko": kickoff(when)}
+
+
+def kickoff(when):
+    """The kick-off time in UTC as 2026-12-26T17:00, or None when the API gives only a date."""
+    w = str(when or "")
+    if "T" not in w:
+        return None
+    try:
+        t = datetime.fromisoformat(w.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is not None:
+        t = t.astimezone(timezone.utc)
+    return t.strftime("%Y-%m-%dT%H:%M")
 
 
 # --- real odds: the consensus price across bookmakers (free plan) ---
@@ -405,7 +420,7 @@ def build_league(api, name, lid, today, cup=False):
     return (
         standings,
         [[label(e["d"]) + (" (live)" if e["live"] else ""), e["h"], e["a"], int(e["hs"]), int(e["as"]), e["id"]] for e in results],
-        [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None]), e["id"]] for e in fixtures],
+        [[label(e["d"]), e["h"], e["a"], *(e["fc"] or [None, None, None]), e["id"], e.get("ko")] for e in fixtures],
         {} if cup else splits_from_results(api, name, lid, today, standings),
         odds,
         odds_info,
