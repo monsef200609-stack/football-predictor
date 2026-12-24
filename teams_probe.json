@@ -937,5 +937,20 @@
     "reason": "yellow_card_accumulation_suspension"
    }
   ]
+ },
+ "venue": {
+  "id": 3,
+  "name": "Villa Park",
+  "city": "Birmingham",
+  "country": "England",
+  "country_code": "EN",
+  "capacity": 42640,
+  "latitude": 52.509212,
+  "longitude": -1.885288,
+  "pitch_length_m": 105,
+  "pitch_width_m": 68,
+  "built_year": 1897,
+  "home_team_id": 3,
+  "competition_assignments": []
  }
 }
