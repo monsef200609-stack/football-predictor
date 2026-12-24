@@ -62,5 +62,6 @@ jobs:
           git add teams.json 2>/dev/null || true
           git add teams_probe.json 2>/dev/null || true
           git commit -m "Hourly data update" || exit 0
-          git pull --rebase origin main
+          # if another run saved first, keep this run's newer data instead of failing
+          git pull --rebase -X theirs origin main
           git push
