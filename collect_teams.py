@@ -298,6 +298,23 @@ def main():
                 probe.setdefault("unavailable_players", trim(out))
                 rec["out"] = out[:40] if isinstance(out, list) else out
             ML[eid] = rec
+        # 0b. stadiums for the home teams of those matches, at once (normally done in the daily refresh)
+        V = store.setdefault("v", {})
+        for hrs, eid, ko, lg, h, a in upcoming:
+            tr = T.get(h)
+            if not tr or h not in ids or (tr.get("vn") and str(tr["vn"]) in V):
+                continue
+            if not tr.get("vn"):
+                prof = api.get(f"/teams/{ids[h]}/")
+                probe.setdefault("profile", trim(prof))
+                if (prof or {}).get("venue_id"):
+                    tr["vn"] = prof["venue_id"]
+            if tr.get("vn") and str(tr["vn"]) not in V:
+                vr = api.get(f"/venues/{tr['vn']}/")
+                probe.setdefault("venue", trim(vr))
+                vv = parse_venue(vr)
+                if vv:
+                    V[str(tr["vn"])] = vv
         # 1. league leaderboards, once a day (small, so they come first)
         top = store.setdefault("top", {})
         for lg, lid in {**ud.LEAGUES, **ud.CUPS}.items():
