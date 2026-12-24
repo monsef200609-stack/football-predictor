@@ -885,6 +885,45 @@ body[data-v=compare] .sec{margin-top:4px}
 .ants,.antx{text-align:center;font-weight:700}.antx{color:#cfcdd6}
 .antk{width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;font-size:12px;font-weight:900}
 .antk.y{background:rgba(61,220,132,.14);color:#3ddc84}.antk.n{background:rgba(255,107,107,.12);color:#ff6b6b}
+/* compare: stats in the Analyzer design */
+.csc{padding:6px 14px 12px}
+.csh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 10px;border-bottom:1px solid var(--ln);margin-bottom:4px}
+.csh>.t{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.csh>.t>span{display:flex;flex-direction:column;min-width:0}
+.csh>.t.r{text-align:right}.csh>.t.r>span{align-items:flex-end}
+.csh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csh small{font-size:11.5px;color:var(--mut)}
+.csvs{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);background:var(--s3);border-radius:99px;padding:4px 9px;flex:none}
+.csr{padding:9px 0;border-top:1px solid var(--ln)}
+.csh+.csr,.csh+.note{border-top:0}
+.csl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.csl span{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);text-align:center}
+.csl b{font-size:15px;font-weight:700;color:#cfcdd6;min-width:44px}.csl b:last-child{text-align:right}
+.csl b.win{color:#e8b84a;font-weight:800}
+.csb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.csx{height:7px;border-radius:99px;background:var(--s3);position:relative;overflow:hidden}
+.csx i{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:#5d5a68;animation:barIn .7s var(--out,ease) both}
+.csx.l i{left:auto;right:0}
+.csx.win i{background:linear-gradient(90deg,#8a6a26,#e8b84a)}.csx.l.win i{background:linear-gradient(270deg,#8a6a26,#e8b84a)}
+.csn{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.mkt2 th{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:10px 6px 8px}
+.mkt2 td{padding:9px 6px;vertical-align:middle}
+.mkt2 tr:hover td{background:rgba(255,255,255,.025)}
+.mkt2 tr.pk td{background:rgba(232,184,74,.09)}.mkt2 tr.pk td:first-child{box-shadow:inset 3px 0 0 #e8b84a}
+.mkn{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mkb{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--s3);color:#cfcdd6}
+.mkb.pk{background:var(--goldg,#e8b84a);color:#16130b}
+.mkt2 td.mkc{width:42%}
+.mkc{white-space:nowrap}
+.mkt2 td.mkc{display:table-cell}
+.mkc .anbt{display:inline-block;vertical-align:middle;width:calc(100% - 52px);max-width:220px;height:7px;margin-right:8px}
+.mkc b{display:inline-block;min-width:40px;text-align:right;font-weight:800;color:#cfcdd6}
+.mkc.hi .anbt i{background:linear-gradient(90deg,#1f9d5c,#3ddc84)}.mkc.hi b{color:#3ddc84}
+.mkc.mid .anbt i{background:linear-gradient(90deg,#b8862b,#e8b84a)}.mkc.mid b{color:#e8b84a}
+.mkc.lo .anbt i{background:linear-gradient(90deg,#b23b3b,#ff6b6b)}.mkc.lo b{color:#ff6b6b}
+.mkt2 tr.ok td:first-child{color:inherit}
+.csleg{margin:10px 2px 0}.csleg b.g{color:#4cd48a}.csleg b.p{color:#b8acf6}
+@media(max-width:699px){.csc{padding:4px 11px 10px}.mkt2 td.mkc{width:38%}.mkc .anbt{width:calc(100% - 46px)}.csl b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1442,16 +1481,19 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
   if(ia!==ib){const A=L.t[ia][0],B=L.t[ib][0],an=analyseL(lg,A,B),sA=vstats(lg,A,cvA),sB=vstats(lg,B,cvB),xA=ts(A,cvA),xB=ts(B,cvB);
     const fin=(MF[lg]||[]).some(f=>f[1]===A&&f[2]===B)?null:(MR[lg]||[]).find(m=>m[1]===A&&m[2]===B),pk=fin?null:an.pick;
     const P=v=>pc(v)+'%',N=v=>v.toFixed(2),C=v=>v.toFixed(1),I=v=>String(v);
-    const br=(l,a,b,f)=>(a==null||b==null)?'':`<div class='cr'><div class='cl'><b>${f(a)}</b><span>${l}</span><b>${f(b)}</b></div><div class='cbar'><i style='width:${a/((a+b)||1)*100}%'></i><i class='r' style='width:${b/((a+b)||1)*100}%'></i></div></div>`;
+    const br=(l,a,b,f,m)=>{if(a==null||b==null)return'';const mx=f===P?1:Math.max(a,b)||1,w=x=>Math.max(0,Math.min(100,x/mx*100)),eq=a===b||m==='n',wa=!eq&&(m==='lo'?a<b:a>b),wb=!eq&&(m==='lo'?b<a:b>a);
+      return`<div class='csr'><div class='csl'><b class='${wa?'win':''}'>${f(a)}</b><span>${l}</span><b class='${wb?'win':''}'>${f(b)}</b></div><div class='csb'><span class='csx l${wa?' win':''}'><i style='width:${w(a)}%'></i></span><span class='csx${wb?' win':''}'><i style='width:${w(b)}%'></i></span></div></div>`};
+    const vlab=v=>v==='home'?'at home':v==='away'?'away':'all matches';
+    const csh=`<div class='csh'><span class='t' data-o='${A}'>${bdg(A,24)}<span><b>${A}</b><small>${vlab(cvA)}</small></span></span><span class='csvs'>vs</span><span class='t r' data-o='${B}'><span><b>${B}</b><small>${vlab(cvB)}</small></span>${bdg(B,24)}</span></div>`;
     const head=`<div class='vs2'><div><span class='t' data-o='${A}'>${bdg(A,46)}</span><div><b>${A}</b></div><div class='tg'>${tagHtml(lg,A)}</div>${vsel('A',cvA,A)}</div><div><span class='t' data-o='${B}'>${bdg(B,46)}</span><div><b>${B}</b></div><div class='tg'>${tagHtml(lg,B)}</div>${vsel('B',cvB,B)}</div></div>`;
     const vw=(n,v)=>`<b>${n}</b> ${v==='home'?'at home':v==='away'?'away':'in all matches'}`;
     const ctx=`<div class='vctx'>Showing ${vw(A,cvA)} · ${vw(B,cvB)}${!hasSp&&(cvA!=='all'||cvB!=='all')?`<span>Real home/away records are not loaded for ${lg}, so home and away figures are model estimates with a standard home advantage.</span>`:''}</div>`;
     const t=pk?tierOf(pk):null;
     const pbox=fin?finBox(lg,fin):pk?`<div class='pickbox'><div class='pb1'><span class='tier ${t[1]}'>${t[0]}</span><b>${pk.label}</b>${an.locked?LKB:''}</div><div class='pb2'><span>Chance <b>${P(pk.c)}</b></span>${oddsSpan(lg,A,B,pk.key)}</div>${vbox(lg,A,B,pk,an.minOdds)}</div>`:`<div class='pickbox none'><div class='pb1'><span class='tier t-n'>No pick</span></div><div class='pb3' style='margin-top:6px'>${an.why}</div></div>`;
-    const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I)+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P)+br('Loss rate',sA.lr,sB.lr,P)+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
-    const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N)+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P)+br('Over 2.5 goals',xA.o,xB.o,P)+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C);
-    const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td>${m.label}</td><td>${P(m.c)}${m.u>0?'*':''}</td>${otd(lg,A,B,m)}</tr>`).join('');
-    body=head+ctx+pbox+bigBox(lg,A,B,an,fin)+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card'>${real}</div><h2 class='sech'>Model estimates</h2><div class='card'>${est}</div><h2 class='sech'>All markets</h2><div class='card'><div class='mktw'><table class='mkt'><tr><th>Market</th><th>Chance</th><th>Odds</th></tr>${mrows}</table></div></div>`}
+    const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I,'n')+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P,'n')+br('Loss rate',sA.lr,sB.lr,P,'lo')+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N,'lo'):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
+    const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N,'lo')+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P,'n')+br('Over 2.5 goals',xA.o,xB.o,P,'n')+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C,'lo');
+    const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td><span class='mkn'>${m.label}${pk&&pk.key===m.key?`<em class='mkb pk'>Pick</em>`:m.ok?`<em class='mkb'>Passes checks</em>`:''}</span></td><td class='mkc ${anTier(m.c)}'><span class='anbt'><i style='width:${Math.round(m.c*100)}%'></i></span><b>${P(m.c)}${m.u>0?'*':''}</b></td>${otd(lg,A,B,m)}</tr>`).join('');
+    body=head+ctx+pbox+bigBox(lg,A,B,an,fin)+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card csc'>${csh}${real}</div><h2 class='sech'>Model estimates</h2><div class='card csc'>${csh}${est}<p class='csn'>Gold: the better side for that line.</p></div><h2 class='sech'>All markets</h2><div class='card csc mkc2'><div class='mktw'><table class='mkt mkt2'><tr><th>Market</th><th>Chance</th><th>Odds</th></tr>${mrows}</table></div><div class='anleg csleg'><span><b class='g'>1.85</b>green: value odds</span><span><b class='p'>~1.62</b>estimated odds</span><span><em class='mkb pk'>Pick</em>FootEdge pick</span></div></div>`}
   $('cv').innerHTML=chips+body;
   document.querySelectorAll('#cv .chips button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;build();run();compare();renderNav()});
   document.querySelectorAll('#cv .vsel').forEach(g=>{void g.offsetWidth;g.style.setProperty('--i',g.dataset.i);
