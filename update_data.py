@@ -29,7 +29,7 @@ from pathlib import Path
 import requests
 
 BASE = "https://sports.bzzoiro.com/api/v2"
-LEAGUES = {"Premier League": 1, "La Liga": 3, "Serie A": 4, "Bundesliga": 5, "Ligue 1": 6}
+LEAGUES = {"Premier League": 1, "La Liga": 3, "Serie A": 4, "Bundesliga": 5, "Ligue 1": 6, "Saudi Pro League": 17}
 CUPS = {"Champions League": 7, "Europa League": 8}   # European cups: live table, results, fixtures, odds, head-to-head
 H2H_CACHE = Path("h2h.json")                          # head-to-head per upcoming cup match, fetched once a week
 H2H_PROBE = Path("h2h_probe.json")                    # one raw reply, to check the format
