@@ -1478,11 +1478,13 @@ function crnCands(k,hn,an,cMin){const d=crnData(k),o=oddsOf(k,hn,an);if(!d||!o)r
 /* no pick until the match has bookmaker odds (real, or estimated from the real ones) at the minimum or better */
 function bkOk(k,hn,an,key,mn){const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[key];return!!x&&x>=mn}
 function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;return bkOk(k,hn,an,m.key,mn)}
+/* his rule (25 Dec 2026): check the bookmaker odds first; no odds = no pick yet; at least 1.27 for BTTS and 1UP, 1.40 for everything else */
+const bkMinOf=k=>/^(BTTS|1UP[HA])$/.test(k)?1.27:1.4;
 function analyse(k,hn,an){const ms=ENG.mix,base=lamb(k,hn,an);ENG.mix=0;const l0=lamb(k,hn,an);ENG.mix=1;const l1=lamb(k,hn,an);ENG.mix=ms;
   const sc=[base,l0,l1,[base[0]*.9,base[1]*.9],[base[0]*1.1,base[1]*1.1],[base[0]*1.08,base[1]*.92],[base[0]*.92,base[1]*1.08]];
   const all=sc.map(s=>mkts(cl(s[0],.2,4.8),cl(s[1],.2,4.8))),m0=all[0],pf=provFc(k,hn,an),strict=D[k].t[0].length<=4,cMin=strict?.58:PK.cMin;
   const dis=!!pf&&(Math.abs(m0[0].c-pf[0]/100)>.15||Math.abs(m0[1].c-pf[2]/100)>.15),mn=gneutral();
-  const cand=m0.map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),side=/^(H|A|X|DNB|1UP)/.test(m.key);const nb=m.key==='BTTS'?.55:mn[i].c,edge=m.c-nb,edgeMin=cmin-nb;return{...m,label:m.label.replace('Home team',hn).replace('Away team',an),cmin,nb,edge,edgeMin,bok:BS[m.key]!=null&&sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side),ok:SB[m.key]?sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side):m.f>=(m.key==='BTTS'?1.3:PK.fMin)&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side)}});
+  const cand=m0.map((m,i)=>{const cmin=Math.min(...all.map(s=>s[i].c)),side=/^(H|A|X|DNB|1UP)/.test(m.key);const nb=m.key==='BTTS'?.55:mn[i].c,edge=m.c-nb,edgeMin=cmin-nb;return{...m,label:m.label.replace('Home team',hn).replace('Away team',an),cmin,nb,edge,edgeMin,bok:BS[m.key]!=null&&sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side),ok:SB[m.key]?sbOk(m,cmin,k,hn,an)&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side):m.f>=(m.key==='BTTS'?1.3:PK.fMin)&&bkOk(k,hn,an,m.key,bkMinOf(m.key))&&cmin>=cMin&&edge>=PK.edge&&edgeMin>=PK.edgeMin&&!(dis&&side)}});
   cand.push(...crnCands(k,hn,an,cMin));
   const pick=cand.filter(m=>m.ok).sort((x,y)=>y.edgeMin-x.edgeMin||y.cmin-x.cmin)[0]||null;
   const rule=ruleFor(k,hn,an,m0[0].c,m0[1].c,base[0],base[1],m0.find(x=>x.key==='BTTS').c);let pickR=null;if(rule&&!dis)for(const key of rule.keys){const m=cand.find(x=>x.key===key);if(m&&m.ok&&!SB[key]){pickR=m;break}}
@@ -1495,8 +1497,8 @@ function analyse(k,hn,an){const ms=ENG.mix,base=lamb(k,hn,an);ENG.mix=0;const l0
   const nm=rule?rule.keys.filter(x=>!SB[x]).map(x=>(cand.find(c=>c.key===x)||{}).label).filter(Boolean).slice(0,2).join(' or '):'';
   const noOdds=!(typeof oddsOf==='function'&&oddsOf(k,hn,an));
   /* the reason shown to users: no pick rules or minimum odds on screen (his request) */
-  const why=pickR?`${xg}`:`${xg} No pick for this match.`;
-  return{lh:base[0],la:base[1],cand,pick:pickR,rule:pickR?rby(pickR.key):(rule?rule.n:null),why,minOdds:pickR?Math.max(pickR.key==='BTTS'?1.3:1.4,pickR.f*(1+PK.margin)):null,pf,dis,
+  const why=noOdds&&!pickR?`No bookmaker odds for this match yet, so no pick for now. Check again closer to kick-off.`:pickR?`${xg}`:`${xg} No pick for this match.`;
+  return{lh:base[0],la:base[1],cand,pick:pickR,rule:pickR?rby(pickR.key):(rule?rule.n:null),why,minOdds:pickR?Math.max(bkMinOf(pickR.key),pickR.f*(1+PK.margin)):null,pf,dis,
     bpick:pickB,brule:pickB?(rule&&rule.by[pickB.key])||'Best Big odds bet for this match':null,bmin:pickB?Math.max(sbMin(pickB.key),pickB.f*(1+PK.margin)):null}}
 function vstats(k,n,v){const r=D[k].t.find(t=>t[0]===n),sp=(HA[k]||{})[n];if(!r)return{na:true};let q;
   if(v==='all')q=[r[1],r[2],r[3],r[4]===undefined?null:r[4],r[5]===undefined?null:r[5]];else if(sp)q=v==='home'?sp.h:sp.a;else return{na:true};
