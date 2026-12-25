@@ -2,6 +2,26 @@
  "since": "2026-12-19",
  "picks": [
   {
+   "k": "La Liga|2027-01-02|Rayo Vallecano|Atlético Madrid",
+   "id": 215694,
+   "lg": "La Liga",
+   "date": "2027-01-02",
+   "h": "Rayo Vallecano",
+   "a": "Atlético Madrid",
+   "key": "1UPA",
+   "label": "Away 1UP (leads at any time)",
+   "rule": "Away team clearly better",
+   "tier": "Good",
+   "c": 0.63,
+   "fair": 1.6,
+   "min": 1.65,
+   "odds": 1.36,
+   "made": "2026-12-25",
+   "upd": "2026-12-25",
+   "st": "pending",
+   "oddsSrc": "est"
+  },
+  {
    "k": "Premier League|2026-12-26|Ipswich Town|Brentford",
    "id": 209701,
    "lg": "Premier League",
