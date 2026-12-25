@@ -41,6 +41,26 @@
    "st": "pending"
   },
   {
+   "k": "Serie A|2027-01-02|Monza|AC Milan",
+   "id": 210223,
+   "lg": "Serie A",
+   "date": "2027-01-02",
+   "h": "Monza",
+   "a": "AC Milan",
+   "key": "1UPA",
+   "label": "Away 1UP (leads at any time)",
+   "rule": "Away team clearly better",
+   "tier": "Good",
+   "c": 0.62,
+   "fair": 1.62,
+   "min": 1.67,
+   "odds": 1.36,
+   "made": "2026-12-25",
+   "upd": "2026-12-25",
+   "st": "pending",
+   "oddsSrc": "est"
+  },
+  {
    "k": "Saudi Pro League|2027-01-01|Al-Nassr|Al-Hilal",
    "id": 654350,
    "lg": "Saudi Pro League",

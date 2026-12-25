@@ -778,6 +778,152 @@
     28
    ]
   ],
+  "Eredivisie": [
+   [
+    "PSV Eindhoven",
+    13,
+    2,
+    2,
+    55,
+    18
+   ],
+   [
+    "AFC Ajax",
+    10,
+    6,
+    1,
+    42,
+    17
+   ],
+   [
+    "SC Heerenveen",
+    10,
+    4,
+    3,
+    34,
+    19
+   ],
+   [
+    "FC Twente",
+    10,
+    3,
+    3,
+    39,
+    17
+   ],
+   [
+    "AZ Alkmaar",
+    9,
+    3,
+    5,
+    34,
+    22
+   ],
+   [
+    "Feyenoord",
+    7,
+    5,
+    5,
+    45,
+    32
+   ],
+   [
+    "Fortuna Sittard",
+    6,
+    6,
+    5,
+    23,
+    25
+   ],
+   [
+    "NEC",
+    6,
+    5,
+    6,
+    28,
+    26
+   ],
+   [
+    "FC Groningen",
+    6,
+    5,
+    6,
+    40,
+    39
+   ],
+   [
+    "Go Ahead Eagles",
+    5,
+    6,
+    6,
+    27,
+    37
+   ],
+   [
+    "Excelsior",
+    6,
+    2,
+    8,
+    23,
+    34
+   ],
+   [
+    "SC Cambuur",
+    5,
+    4,
+    8,
+    33,
+    37
+   ],
+   [
+    "FC Utrecht",
+    5,
+    4,
+    8,
+    28,
+    44
+   ],
+   [
+    "PEC Zwolle",
+    4,
+    5,
+    8,
+    17,
+    29
+   ],
+   [
+    "Sparta Rotterdam",
+    4,
+    4,
+    8,
+    26,
+    40
+   ],
+   [
+    "SC Telstar",
+    3,
+    5,
+    9,
+    23,
+    34
+   ],
+   [
+    "ADO Den Haag",
+    2,
+    4,
+    10,
+    19,
+    35
+   ],
+   [
+    "Willem II Tilburg",
+    1,
+    5,
+    11,
+    14,
+    45
+   ]
+  ],
   "Saudi Pro League": [
    [
     "Al-Hilal",
@@ -1916,6 +2062,88 @@
     210547
    ]
   ],
+  "Eredivisie": [
+   [
+    "20 Dec",
+    "PSV Eindhoven",
+    "PEC Zwolle",
+    1,
+    0,
+    210949
+   ],
+   [
+    "20 Dec",
+    "Go Ahead Eagles",
+    "AFC Ajax",
+    0,
+    0,
+    210947
+   ],
+   [
+    "20 Dec",
+    "SC Cambuur",
+    "FC Groningen",
+    1,
+    2,
+    210950
+   ],
+   [
+    "20 Dec",
+    "Feyenoord",
+    "FC Twente",
+    1,
+    4,
+    210945
+   ],
+   [
+    "20 Dec",
+    "NEC",
+    "ADO Den Haag",
+    3,
+    0,
+    210948
+   ],
+   [
+    "19 Dec",
+    "FC Utrecht",
+    "SC Heerenveen",
+    0,
+    0,
+    210944
+   ],
+   [
+    "19 Dec",
+    "Fortuna Sittard",
+    "Sparta Rotterdam",
+    1,
+    2,
+    210946
+   ],
+   [
+    "19 Dec",
+    "Excelsior",
+    "AZ Alkmaar",
+    1,
+    3,
+    210943
+   ],
+   [
+    "18 Dec",
+    "SC Telstar",
+    "Willem II Tilburg",
+    2,
+    0,
+    210951
+   ],
+   [
+    "13 Dec",
+    "AFC Ajax",
+    "SC Cambuur",
+    2,
+    1,
+    210934
+   ]
+  ],
   "Saudi Pro League": [
    [
     "21 Dec",
@@ -2672,6 +2900,98 @@
     null,
     210577,
     "2027-01-15T19:45"
+   ]
+  ],
+  "Eredivisie": [
+   [
+    "8 Jan",
+    "FC Twente",
+    "Fortuna Sittard",
+    null,
+    null,
+    null,
+    210952,
+    "2027-01-08T19:00"
+   ],
+   [
+    "9 Jan",
+    "AZ Alkmaar",
+    "SC Heerenveen",
+    null,
+    null,
+    null,
+    210956,
+    "2027-01-09T20:00"
+   ],
+   [
+    "9 Jan",
+    "Willem II Tilburg",
+    "AFC Ajax",
+    null,
+    null,
+    null,
+    210955,
+    "2027-01-09T19:00"
+   ],
+   [
+    "9 Jan",
+    "PEC Zwolle",
+    "FC Utrecht",
+    null,
+    null,
+    null,
+    210954,
+    "2027-01-09T17:45"
+   ],
+   [
+    "9 Jan",
+    "Sparta Rotterdam",
+    "Excelsior",
+    null,
+    null,
+    null,
+    210953,
+    "2027-01-09T15:30"
+   ],
+   [
+    "10 Jan",
+    "FC Groningen",
+    "Go Ahead Eagles",
+    null,
+    null,
+    null,
+    210960,
+    "2027-01-10T15:45"
+   ],
+   [
+    "10 Jan",
+    "Feyenoord",
+    "PSV Eindhoven",
+    null,
+    null,
+    null,
+    210959,
+    "2027-01-10T13:30"
+   ],
+   [
+    "10 Jan",
+    "ADO Den Haag",
+    "SC Telstar",
+    null,
+    null,
+    null,
+    210958,
+    "2027-01-10T13:30"
+   ],
+   [
+    "10 Jan",
+    "NEC",
+    "SC Cambuur",
+    null,
+    null,
+    null,
+    210957,
+    "2027-01-10T11:15"
    ]
   ],
   "Saudi Pro League": [
@@ -4528,6 +4848,296 @@
     ]
    }
   },
+  "Eredivisie": {
+   "PSV Eindhoven": {
+    "h": [
+     7,
+     2,
+     0,
+     30,
+     6
+    ],
+    "a": [
+     6,
+     0,
+     2,
+     25,
+     12
+    ]
+   },
+   "AFC Ajax": {
+    "h": [
+     5,
+     3,
+     1,
+     21,
+     10
+    ],
+    "a": [
+     5,
+     3,
+     0,
+     21,
+     7
+    ]
+   },
+   "SC Heerenveen": {
+    "h": [
+     6,
+     1,
+     2,
+     18,
+     9
+    ],
+    "a": [
+     4,
+     3,
+     1,
+     16,
+     10
+    ]
+   },
+   "FC Twente": {
+    "h": [
+     5,
+     1,
+     1,
+     14,
+     8
+    ],
+    "a": [
+     5,
+     2,
+     2,
+     25,
+     9
+    ]
+   },
+   "AZ Alkmaar": {
+    "h": [
+     4,
+     1,
+     3,
+     14,
+     11
+    ],
+    "a": [
+     5,
+     2,
+     2,
+     20,
+     11
+    ]
+   },
+   "Feyenoord": {
+    "h": [
+     2,
+     4,
+     2,
+     16,
+     13
+    ],
+    "a": [
+     5,
+     1,
+     3,
+     29,
+     19
+    ]
+   },
+   "Fortuna Sittard": {
+    "h": [
+     2,
+     3,
+     4,
+     10,
+     15
+    ],
+    "a": [
+     4,
+     3,
+     1,
+     13,
+     10
+    ]
+   },
+   "NEC": {
+    "h": [
+     1,
+     4,
+     4,
+     13,
+     17
+    ],
+    "a": [
+     5,
+     1,
+     2,
+     15,
+     9
+    ]
+   },
+   "FC Groningen": {
+    "h": [
+     3,
+     2,
+     4,
+     21,
+     23
+    ],
+    "a": [
+     3,
+     3,
+     2,
+     19,
+     16
+    ]
+   },
+   "Go Ahead Eagles": {
+    "h": [
+     4,
+     3,
+     1,
+     17,
+     11
+    ],
+    "a": [
+     1,
+     3,
+     5,
+     10,
+     26
+    ]
+   },
+   "Excelsior": {
+    "h": [
+     2,
+     0,
+     6,
+     7,
+     23
+    ],
+    "a": [
+     4,
+     2,
+     2,
+     16,
+     11
+    ]
+   },
+   "SC Cambuur": {
+    "h": [
+     2,
+     2,
+     5,
+     17,
+     24
+    ],
+    "a": [
+     3,
+     2,
+     3,
+     16,
+     13
+    ]
+   },
+   "FC Utrecht": {
+    "h": [
+     2,
+     3,
+     4,
+     14,
+     21
+    ],
+    "a": [
+     3,
+     1,
+     4,
+     14,
+     23
+    ]
+   },
+   "PEC Zwolle": {
+    "h": [
+     2,
+     1,
+     5,
+     7,
+     17
+    ],
+    "a": [
+     2,
+     4,
+     3,
+     10,
+     12
+    ]
+   },
+   "Sparta Rotterdam": {
+    "h": [
+     1,
+     2,
+     5,
+     10,
+     22
+    ],
+    "a": [
+     3,
+     2,
+     3,
+     16,
+     18
+    ]
+   },
+   "SC Telstar": {
+    "h": [
+     2,
+     3,
+     4,
+     16,
+     21
+    ],
+    "a": [
+     1,
+     2,
+     5,
+     7,
+     13
+    ]
+   },
+   "ADO Den Haag": {
+    "h": [
+     2,
+     1,
+     4,
+     14,
+     17
+    ],
+    "a": [
+     0,
+     3,
+     6,
+     5,
+     18
+    ]
+   },
+   "Willem II Tilburg": {
+    "h": [
+     1,
+     3,
+     4,
+     6,
+     17
+    ],
+    "a": [
+     0,
+     2,
+     7,
+     8,
+     28
+    ]
+   }
+  },
   "Saudi Pro League": {
    "Al-Hilal": {
     "h": [
@@ -5111,8 +5721,8 @@
     ]
    },
    "Ipswich Town|Brentford": {
-    "H": 4.59,
-    "X": 4.15,
+    "H": 4.6,
+    "X": 4.13,
     "A": 1.66,
     "1X": 2.19,
     "X2": 1.18,
@@ -5158,7 +5768,7 @@
     "H+1": 1.72,
     "A-1": 2.1,
     "n": 98,
-    "1UPH": 2.36,
+    "1UPH": 2.35,
     "1UPA": 1.32,
     "HO1.5": 3.07,
     "AO1.5": 1.61,
@@ -5172,8 +5782,8 @@
     "X2&BTTS": 2.05,
     "12&BTTS": 2.32,
     "H&O1.5": 5.87,
-    "H&O2.5": 7.15,
-    "H&U3.5": 6.43,
+    "H&O2.5": 7.14,
+    "H&U3.5": 6.42,
     "A&O1.5": 1.96,
     "A&O2.5": 2.4,
     "A&U3.5": 2.8,
@@ -5981,6 +6591,72 @@
    }
   },
   "Serie A": {
+   "Monza|AC Milan": {
+    "H": 4.6,
+    "X": 3.76,
+    "A": 1.7,
+    "O2.5": 1.76,
+    "U2.5": 2.02,
+    "H+1.5": 1.38,
+    "A-1.5": 3.06,
+    "H+1": 1.64,
+    "A-1": 2.25,
+    "n": 61,
+    "DNBH": 3.38,
+    "DNBA": 1.25,
+    "1UPH": 2.4,
+    "1UPA": 1.36,
+    "HO1.5": 3.46,
+    "AO1.5": 1.76,
+    "HU1.5": 1.28,
+    "AU1.5": 1.99,
+    "HO2.5": 11.23,
+    "AO2.5": 3.53,
+    "H&BTTS": 8.75,
+    "A&BTTS": 3.7,
+    "1X&BTTS": 3.36,
+    "X2&BTTS": 2.2,
+    "12&BTTS": 2.6,
+    "H&O1.5": 6.13,
+    "H&O2.5": 7.74,
+    "H&U3.5": 5.83,
+    "A&O1.5": 2.1,
+    "A&O2.5": 2.68,
+    "A&U3.5": 2.58,
+    "BTTS&O2.5": 2.22,
+    "BTTS&U3.5": 3.53,
+    "BTTS2": 6.51,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.02,
+     1.78
+    ]
+   },
    "Roma|Frosinone": {
     "H": 1.41,
     "X": 5.33,
@@ -9925,6 +10601,561 @@
     3
    ]
   ],
+  "Eredivisie": [
+   [
+    "20 Dec",
+    "PSV Eindhoven",
+    "PEC Zwolle",
+    1,
+    0
+   ],
+   [
+    "20 Dec",
+    "Go Ahead Eagles",
+    "AFC Ajax",
+    0,
+    0
+   ],
+   [
+    "20 Dec",
+    "SC Cambuur",
+    "FC Groningen",
+    1,
+    2
+   ],
+   [
+    "20 Dec",
+    "Feyenoord",
+    "FC Twente",
+    1,
+    4
+   ],
+   [
+    "20 Dec",
+    "NEC",
+    "ADO Den Haag",
+    3,
+    0
+   ],
+   [
+    "19 Dec",
+    "FC Utrecht",
+    "SC Heerenveen",
+    0,
+    0
+   ],
+   [
+    "19 Dec",
+    "Fortuna Sittard",
+    "Sparta Rotterdam",
+    1,
+    2
+   ],
+   [
+    "19 Dec",
+    "Excelsior",
+    "AZ Alkmaar",
+    1,
+    3
+   ],
+   [
+    "18 Dec",
+    "SC Telstar",
+    "Willem II Tilburg",
+    2,
+    0
+   ],
+   [
+    "13 Dec",
+    "AFC Ajax",
+    "SC Cambuur",
+    2,
+    1
+   ],
+   [
+    "13 Dec",
+    "AZ Alkmaar",
+    "NEC",
+    0,
+    1
+   ],
+   [
+    "13 Dec",
+    "Willem II Tilburg",
+    "ADO Den Haag",
+    0,
+    0
+   ],
+   [
+    "13 Dec",
+    "FC Groningen",
+    "Feyenoord",
+    6,
+    5
+   ],
+   [
+    "13 Dec",
+    "PSV Eindhoven",
+    "SC Telstar",
+    4,
+    1
+   ],
+   [
+    "12 Dec",
+    "PEC Zwolle",
+    "Excelsior",
+    0,
+    2
+   ],
+   [
+    "12 Dec",
+    "SC Heerenveen",
+    "Go Ahead Eagles",
+    3,
+    0
+   ],
+   [
+    "12 Dec",
+    "FC Utrecht",
+    "Fortuna Sittard",
+    1,
+    0
+   ],
+   [
+    "6 Dec",
+    "Go Ahead Eagles",
+    "FC Twente",
+    3,
+    2
+   ],
+   [
+    "6 Dec",
+    "AFC Ajax",
+    "FC Utrecht",
+    4,
+    0
+   ],
+   [
+    "6 Dec",
+    "SC Heerenveen",
+    "SC Cambuur",
+    2,
+    1
+   ],
+   [
+    "5 Dec",
+    "Fortuna Sittard",
+    "PEC Zwolle",
+    0,
+    0
+   ],
+   [
+    "5 Dec",
+    "AZ Alkmaar",
+    "PSV Eindhoven",
+    1,
+    2
+   ],
+   [
+    "5 Dec",
+    "Sparta Rotterdam",
+    "NEC",
+    0,
+    3
+   ],
+   [
+    "5 Dec",
+    "Willem II Tilburg",
+    "Feyenoord",
+    1,
+    0
+   ],
+   [
+    "4 Dec",
+    "SC Telstar",
+    "FC Groningen",
+    1,
+    1
+   ],
+   [
+    "29 Nov",
+    "NEC",
+    "FC Twente",
+    0,
+    1
+   ],
+   [
+    "29 Nov",
+    "PEC Zwolle",
+    "AZ Alkmaar",
+    1,
+    1
+   ],
+   [
+    "29 Nov",
+    "Fortuna Sittard",
+    "SC Heerenveen",
+    1,
+    2
+   ],
+   [
+    "29 Nov",
+    "Feyenoord",
+    "AFC Ajax",
+    1,
+    1
+   ],
+   [
+    "29 Nov",
+    "ADO Den Haag",
+    "FC Utrecht",
+    3,
+    4
+   ],
+   [
+    "28 Nov",
+    "SC Cambuur",
+    "Sparta Rotterdam",
+    2,
+    2
+   ],
+   [
+    "28 Nov",
+    "PSV Eindhoven",
+    "Go Ahead Eagles",
+    4,
+    0
+   ],
+   [
+    "28 Nov",
+    "Excelsior",
+    "SC Telstar",
+    1,
+    0
+   ],
+   [
+    "27 Nov",
+    "FC Groningen",
+    "Willem II Tilburg",
+    1,
+    1
+   ],
+   [
+    "22 Nov",
+    "Go Ahead Eagles",
+    "Fortuna Sittard",
+    0,
+    1
+   ],
+   [
+    "22 Nov",
+    "Sparta Rotterdam",
+    "AZ Alkmaar",
+    1,
+    5
+   ],
+   [
+    "22 Nov",
+    "AFC Ajax",
+    "ADO Den Haag",
+    3,
+    0
+   ],
+   [
+    "22 Nov",
+    "FC Twente",
+    "Willem II Tilburg",
+    2,
+    1
+   ],
+   [
+    "21 Nov",
+    "SC Telstar",
+    "PEC Zwolle",
+    1,
+    3
+   ],
+   [
+    "21 Nov",
+    "FC Groningen",
+    "SC Heerenveen",
+    1,
+    3
+   ],
+   [
+    "21 Nov",
+    "Feyenoord",
+    "Excelsior",
+    2,
+    3
+   ],
+   [
+    "21 Nov",
+    "FC Utrecht",
+    "SC Cambuur",
+    2,
+    3
+   ],
+   [
+    "21 Nov",
+    "NEC",
+    "PSV Eindhoven",
+    1,
+    4
+   ],
+   [
+    "8 Nov",
+    "FC Utrecht",
+    "NEC",
+    2,
+    3
+   ],
+   [
+    "8 Nov",
+    "AZ Alkmaar",
+    "FC Groningen",
+    4,
+    3
+   ],
+   [
+    "8 Nov",
+    "SC Cambuur",
+    "PSV Eindhoven",
+    2,
+    5
+   ],
+   [
+    "8 Nov",
+    "FC Twente",
+    "AFC Ajax",
+    2,
+    2
+   ],
+   [
+    "8 Nov",
+    "SC Heerenveen",
+    "Feyenoord",
+    5,
+    3
+   ],
+   [
+    "7 Nov",
+    "Excelsior",
+    "Go Ahead Eagles",
+    0,
+    1
+   ],
+   [
+    "7 Nov",
+    "ADO Den Haag",
+    "Sparta Rotterdam",
+    3,
+    1
+   ],
+   [
+    "7 Nov",
+    "Fortuna Sittard",
+    "SC Telstar",
+    2,
+    2
+   ],
+   [
+    "6 Nov",
+    "Willem II Tilburg",
+    "PEC Zwolle",
+    1,
+    1
+   ],
+   [
+    "1 Nov",
+    "FC Groningen",
+    "Sparta Rotterdam",
+    2,
+    3
+   ],
+   [
+    "1 Nov",
+    "SC Telstar",
+    "FC Utrecht",
+    4,
+    2
+   ],
+   [
+    "1 Nov",
+    "Excelsior",
+    "FC Twente",
+    0,
+    9
+   ],
+   [
+    "1 Nov",
+    "PEC Zwolle",
+    "ADO Den Haag",
+    1,
+    0
+   ],
+   [
+    "31 Oct",
+    "SC Cambuur",
+    "Go Ahead Eagles",
+    4,
+    0
+   ],
+   [
+    "31 Oct",
+    "AFC Ajax",
+    "AZ Alkmaar",
+    1,
+    0
+   ],
+   [
+    "31 Oct",
+    "SC Heerenveen",
+    "NEC",
+    1,
+    0
+   ],
+   [
+    "31 Oct",
+    "PSV Eindhoven",
+    "Willem II Tilburg",
+    7,
+    0
+   ],
+   [
+    "31 Oct",
+    "Feyenoord",
+    "Fortuna Sittard",
+    1,
+    1
+   ],
+   [
+    "25 Oct",
+    "AZ Alkmaar",
+    "FC Twente",
+    0,
+    2
+   ],
+   [
+    "25 Oct",
+    "Sparta Rotterdam",
+    "AFC Ajax",
+    1,
+    2
+   ],
+   [
+    "25 Oct",
+    "PSV Eindhoven",
+    "Feyenoord",
+    1,
+    1
+   ],
+   [
+    "25 Oct",
+    "NEC",
+    "FC Groningen",
+    2,
+    2
+   ],
+   [
+    "25 Oct",
+    "Fortuna Sittard",
+    "Excelsior",
+    1,
+    0
+   ],
+   [
+    "24 Oct",
+    "ADO Den Haag",
+    "SC Heerenveen",
+    2,
+    3
+   ],
+   [
+    "24 Oct",
+    "Willem II Tilburg",
+    "SC Cambuur",
+    1,
+    6
+   ],
+   [
+    "24 Oct",
+    "FC Utrecht",
+    "PEC Zwolle",
+    1,
+    1
+   ],
+   [
+    "23 Oct",
+    "Go Ahead Eagles",
+    "SC Telstar",
+    3,
+    2
+   ],
+   [
+    "18 Oct",
+    "FC Twente",
+    "FC Utrecht",
+    1,
+    2
+   ],
+   [
+    "18 Oct",
+    "NEC",
+    "Fortuna Sittard",
+    2,
+    2
+   ],
+   [
+    "18 Oct",
+    "FC Groningen",
+    "AFC Ajax",
+    2,
+    5
+   ],
+   [
+    "18 Oct",
+    "SC Cambuur",
+    "AZ Alkmaar",
+    2,
+    2
+   ],
+   [
+    "18 Oct",
+    "PEC Zwolle",
+    "Go Ahead Eagles",
+    4,
+    1
+   ],
+   [
+    "17 Oct",
+    "Sparta Rotterdam",
+    "Willem II Tilburg",
+    3,
+    2
+   ],
+   [
+    "17 Oct",
+    "SC Telstar",
+    "Feyenoord",
+    3,
+    4
+   ],
+   [
+    "17 Oct",
+    "ADO Den Haag",
+    "PSV Eindhoven",
+    2,
+    1
+   ],
+   [
+    "16 Oct",
+    "SC Heerenveen",
+    "Excelsior",
+    4,
+    0
+   ]
+  ],
   "Saudi Pro League": [
    [
     "21 Dec",
@@ -11646,7 +12877,7 @@
   },
   "Serie A": {
    "asked": 10,
-   "priced": 4,
+   "priced": 5,
    "markets": [
     "1x2",
     "asian_handicap",
@@ -11721,6 +12952,13 @@
    ],
    "error": null
   },
+  "Eredivisie": {
+   "asked": 9,
+   "priced": 0,
+   "markets": [],
+   "row_fields": null,
+   "error": null
+  },
   "Saudi Pro League": {
    "asked": 10,
    "priced": 6,
@@ -11774,5 +13012,5 @@
    "error": null
   }
  },
- "updated": "25 Dec 2026, 19:52 UTC"
+ "updated": "25 Dec 2026, 20:04 UTC"
 }
