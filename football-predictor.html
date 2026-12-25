@@ -727,6 +727,7 @@ body[data-v=admin] .w>*:not(#dv):not(.nbar){display:none!important}
 .ad-k.gold b{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
 #dv .g{color:#4cd48a}#dv .r{color:#ff7a7a}#dv .bl{color:#5cc8ff}
 .ad-c{padding:16px;border-radius:20px;margin-bottom:12px;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008)),var(--s1);border:1px solid var(--ln);box-shadow:var(--sh1);animation:rIn .55s var(--out) .08s backwards}
+.ad-hb{display:flex;gap:8px;flex-wrap:wrap}
 .ad-c h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--mut2);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ad-c h3 small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
 .ad-chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -1249,10 +1250,10 @@ function mxList(a,res){$('pp').innerHTML=`<div class='card'>${a.map(m=>`<div cla
   document.querySelectorAll('#pp .mr').forEach(r=>r.onclick=()=>openMatch(r.dataset.h,r.dataset.a))}
 function mx(){
   renderNav();navMark();document.body.dataset.t=lt;if(v==='home')return renderHome();if(v==='team')return renderTeam();if(v==='compare')return compare();if(v==='analyzer')return renderAn();if(v==='admin')return renderAdmin();if(v==='match')return renderMatch();
-  $('mx').innerHTML=`<div class='lsw'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}' aria-label='${k}'>${ico(k,34)}</button>`).join('')}</div><div class='lh'>${ico(lg,56)}<div><h2>${lg}${flag(lg)}</h2><div class='subl'>${D[lg].t.length} teams · predictions, standings, results and fixtures</div></div></div>${lprof(lg)}<div class='chips lts'>${[['stand','Standings'],['top','Top players'],['pred','Predictions'],['rec','Track record'],['res','Results'],['fix','Fixtures']].map(([k,n])=>`<button class='${lt===k?'on':''}' data-t='${k}'>${n}</button>`).join('')}</div><div id='pp'></div>`;
+  $('mx').innerHTML=`<div class='lsw'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}' aria-label='${k}'>${ico(k,34)}</button>`).join('')}</div><div class='lh'>${ico(lg,56)}<div><h2>${lg}${flag(lg)}</h2><div class='subl'>${D[lg].t.length} teams · predictions, standings, results and fixtures</div></div></div>${lprof(lg)}<div class='chips lts'>${[['stand','Standings'],['top','Top players'],['pred','Predictions'],...(trAdm()?[['rec','Track record']]:[]),['res','Results'],['fix','Fixtures']].map(([k,n])=>`<button class='${lt===k?'on':''}' data-t='${k}'>${n}</button>`).join('')}</div><div id='pp'></div>`;
   document.querySelectorAll('.lts button').forEach(b=>b.onclick=()=>{lt=b.dataset.t;mx()});
   document.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;mt='f';fl='all';dt='all';$('q').value='';build();run();mx()});
-  if(lt==='pred'){mxPred();document.querySelectorAll('#pp .tr').forEach(r=>r.onclick=()=>openMatch(r.dataset.h,r.dataset.a))}else if(lt==='stand')mxStand();else if(lt==='top')mxTop();else if(lt==='rec')mxRec();else mxList(lt==='res'?MR[lg]:MF[lg],lt==='res');
+  if(lt==='pred'){mxPred();document.querySelectorAll('#pp .tr').forEach(r=>r.onclick=()=>openMatch(r.dataset.h,r.dataset.a))}else if(lt==='stand')mxStand();else if(lt==='top')mxTop();else if(lt==='rec'&&trAdm())mxRec();else if(lt==='rec'){lt='pred';return mx()}else mxList(lt==='res'?MR[lg]:MF[lg],lt==='res');
   document.querySelectorAll('#pp .t').forEach(s=>s.onclick=e=>{e.stopPropagation();openTeam(s.dataset.n||s.textContent)});
   document.querySelectorAll('#pp .sr[data-t]').forEach(r=>r.onclick=()=>openTeam(r.dataset.t))}
 
@@ -1639,7 +1640,7 @@ const plTxt=x=>x==null?'':(x>0?'+':x<0?'\u2212':'')+Math.abs(x).toFixed(2);
 function tbFind(k,m){const lab=String(m[0]).replace(' (live)','');return TB.find(p=>p.lg===k&&p.h===m[1]&&p.a===m[2]&&trLbl(p.date)===lab)}
 /* the Big odds pick of a match: the saved one for a finished match, otherwise the live (or locked) one */
 function bigBox(k,A,B,an,fin){
-  if(fin){const p=tbFind(k,fin);if(!p)return'';const done=p.st!=='pending',live=String(fin[0]).includes('live');
+  if(fin){if(!trAdm())return'';const p=tbFind(k,fin);if(!p)return'';const done=p.st!=='pending',live=String(fin[0]).includes('live');
     return`<div class='pickbox big fin'><div class='fb2 ${p.st}'>${rk(p.st)}<div class='fbp'><small>Big odds pick before kick-off</small><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${oSrc(p)} · `:''}chance ${pc(p.c)}%</small></div><div class='trv'><em>${done?STL[p.st]:live?'In play':'Awaiting result'}</em>${done&&p.pl!=null?`<b>${plTxt(p.pl)}</b>`:''}</div></div></div>`}
   const p=an&&an.bpick;if(!p)return'';
   return`<div class='pickbox big'><div class='pb1'><span class='tier t-b'>Big odds</span><b>${p.label}</b>${an.blocked?LKB:''}</div><div class='pb2'><span>Chance <b>${pc(p.c)}%</b></span>${oddsSpan(k,A,B,p.key)}</div></div>`}
@@ -1656,19 +1657,22 @@ function fxLine0(k,h,a){if(!D[k]||!D[k].t.some(t=>t[0]===h)||!D[k].t.some(t=>t[0
   const o=oddsOf(k,h,a),x=p&&(o||{})[p.key];
   return(p?`<small class='fxp' data-pk='1'><span>Our pick <b>${p.label}</b></span>${x?vchip(k,h,a,p,an.minOdds):`<span class='vb na'>No odds yet</span>`}</small>`:'')+
     (b?`<small class='fxp fxb' data-pk='1'><span>Big odds <b>${b.label}</b></span>${vchip(k,h,a,b,an.bmin)}</small>`:'')}
-function pkLine(k,m){const p=trFind(k,m);if(!p)return'';
+function pkLine(k,m){if(!trAdm())return'';const p=trFind(k,m);if(!p)return'';
   return`<small class='pkl ${p.st}'>${rk(p.st,' s')}<span>Our pick <b>${pkName(p)}</b>${p.odds?` @ ${p.odds.toFixed(2)}`:''} · <em>${STL[p.st]}</em></span></small>`}
-function trBanner(){const s=trSum(TR);if(!s.n)return'';
+/* the track record is for the admin only (his request): hidden from everyone else */
+const trAdm=()=>typeof adOk==='function'&&adOk();
+function trBanner(){if(!trAdm())return'';const s=trSum(TR);if(!s.n)return'';
   return`<button class='trb' type='button'><span class='trbt'>FootEdge track record</span><span class='trbs'>${rk('won',' s')}<b>${s.w}</b> won</span><span class='trbs'>${rk('lost',' s')}<b>${s.l}</b> lost</span>${s.hit!=null?`<span class='trbs'><b>${pc(s.hit)}%</b> hit rate</span>`:''}${s.st?`<span class='trbs ${s.pl>=0?'up':'dn'}'><b>${plTxt(s.pl)}</b> units</span>`:''}<span class='trbg'>See all \u2192</span></button>`}
-function trMini(k){const L=TR.filter(p=>p.lg===k),s=trSum(L);if(!s.n)return'';
+function trMini(k){if(!trAdm())return'';const L=TR.filter(p=>p.lg===k),s=trSum(L);if(!s.n)return'';
   return`<button class='trm' type='button'>${rk('won',' s')}<b>${s.w}</b>${rk('lost',' s')}<b>${s.l}</b><span>${s.hit!=null?pc(s.hit)+'% hit rate':''}${s.st?` · <i class='${s.pl>=0?'up':'dn'}'>${plTxt(s.pl)} units</i>`:''}</span><em>Track record \u2192</em></button>`}
 /* a finished or live match: show the score and the pick saved before kick-off (never a pick worked out afterwards) */
-function finBox(k,m){const live=String(m[0]).includes('live'),lab=String(m[0]).replace(' (live)',''),p=trFind(k,m),since=PICKS&&PICKS.since;
+function finBox(k,m){const live=String(m[0]).includes('live'),lab=String(m[0]).replace(' (live)',''),p=trAdm()?trFind(k,m):null,since=PICKS&&PICKS.since;
   const iso=(()=>{const d=new Date((since||'2026-12-19')+'T12:00:00Z'),q=lab.split(' ');let best=null;for(const y of [d.getUTCFullYear()-1,d.getUTCFullYear(),d.getUTCFullYear()+1]){const x=new Date(Date.UTC(y,MON.indexOf(q[1]),+q[0],12));if(!best||Math.abs(x-new Date())<Math.abs(best-new Date()))best=x}return best.toISOString().slice(0,10)})();
   const head=`<div class='fb1'><span class='tier ${live?'t-g':'t-n'}'>${live?'Live':'Full time'}</span><span class='fbs'>${bdg(m[1],20)}<b>${m[3]} - ${m[4]}</b>${bdg(m[2],20)}</span><span class='fbd'>${lab}</span></div>`;
   let body;
   if(p){const done=p.st!=='pending';
     body=`<div class='fb2 ${p.st}'>${rk(p.st)}<div class='fbp'><small>FootEdge pick before kick-off</small><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${oSrc(p)} · `:''}chance ${pc(p.c)}%</small></div><div class='trv'><em>${done?STL[p.st]:live?'In play':'Awaiting result'}</em>${done&&p.pl!=null?`<b>${plTxt(p.pl)}</b>`:''}</div></div>`}
+  else if(!trAdm())body='';
   else body=`<div class='fb2 void'>${rk('void')}<div class='fbp'><b>No FootEdge pick for this match</b><small>${!since||iso<since?`Played before FootEdge started tracking picks${since?` (${trDay(since)})`:''}.`:iso===since?`Tracking started on ${trDay(since)}, so matches that kicked off earlier that day were not tracked.`:'Nothing was clear enough before kick-off, so no pick was made.'}</small></div></div>`;
   return`<div class='pickbox fin'>${head}${body}<div class='pb3'>${live?'This match is being played.':'This match has been played.'} The numbers below use the latest data, which already includes this match where it has finished, so they are <b>not</b> a pick for it.</div></div>`}
 /* a published pick is locked until the match is over: show the saved pick, not a recalculated one */
@@ -1952,10 +1956,11 @@ function adHealth(){adLoadRuns();anLoad();tmLoad();const oi=(LIVE&&LIVE.odds_inf
   <div class='ad-c'><h3>Odds by league</h3><div class='ad-tw'><table class='ad-t'><tr><th>League</th><th>Asked</th><th>Priced</th><th>Markets</th><th>Status</th></tr>${ln}</table></div></div></div></div>`}
 function renderAdmin(){updBar();if(!adOk())return adGate();
   const T=[['perf','Performance'],['picks','Upcoming picks'],['cov','Odds coverage'],['health','Robot & data']];
-  $('dv').innerHTML=`<div class='ad-h'><div><h1>Dashboard</h1><small>FootEdge admin \u00b7 data ${esc((LIVE&&LIVE.updated)||'')}</small></div><button class='ad-lock' id='adx' type='button'>Lock</button></div>
+  $('dv').innerHTML=`<div class='ad-h'><div><h1>Dashboard</h1><small>FootEdge admin \u00b7 data ${esc((LIVE&&LIVE.updated)||'')}</small></div><span class='ad-hb'><button class='ad-lock' id='adtr' type='button'>Track record</button><button class='ad-lock' id='adx' type='button'>Lock</button></span></div>
     <div class='ad-tabs'>${T.map(([k,n])=>`<button class='${adTab===k?'on':''}' data-k='${k}'>${n}</button>`).join('')}</div><div id='adb'>${adTab==='picks'?adPicks():adTab==='cov'?adCov():adTab==='health'?adHealth():adPerf()}</div>`;
   document.querySelectorAll('#dv .ad-tabs button').forEach(b=>b.onclick=()=>{adTab=b.dataset.k;renderAdmin()});
   $('adx').onclick=()=>{try{localStorage.removeItem('fe_admin')}catch(e){}renderAdmin()};
+  $('adtr').onclick=()=>{lg=NAV[0][0];lt='rec';trs='all';$('q').value='';build();run();setV('league');mx()};
   if(typeof countUp==='function')try{countUp($('dv'))}catch(e){}}
 function adRoute(){if(location.hash==='#admin'&&v!=='admin'){setV('admin');mx()}}
 window.addEventListener('hashchange',adRoute);
