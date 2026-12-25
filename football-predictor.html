@@ -215,6 +215,30 @@ body[data-v] .side{background:var(--s1);border-top:1px solid var(--ln)}
 .pb1{display:flex;gap:10px;align-items:center;font-size:17px}.pb2{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:13px;color:var(--mut)}.pb2 b{color:#fff;font-size:15px}.pb3{font-size:12px;color:var(--mut);line-height:1.5}
 .mkt{width:100%;border-collapse:collapse;font-size:13px}.mkt th{color:var(--mut);font-weight:500;font-size:11px;text-align:right;padding:6px 4px}.mkt th:first-child,.mkt td:first-child{text-align:left}.mkt td{padding:8px 4px;border-top:1px solid var(--ln);text-align:right}.mkt tr.ok td:first-child{color:#e8b84a;font-weight:600}.mkt tr.pk td{background:rgba(232,184,74,.08)}
 .vs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.vs2>div{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:12px;text-align:center}.vs2 .seg{justify-content:center}.vs2 .seg button{padding:7px 6px;font-size:12px;flex:1}.sg2 button:disabled{opacity:.35}
+.cxo{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:8px;margin:12px 0}
+.cxo>div{background:var(--glass,rgba(255,255,255,.03));border:1px solid var(--ln);border-radius:14px;padding:10px 12px;min-width:0}
+.cxo small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxo b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.cxo b i{font-style:normal;color:var(--mut);font-weight:500}
+.cxo>div.on{border-color:rgba(232,184,74,.55);background:linear-gradient(160deg,rgba(232,184,74,.16),rgba(232,184,74,.03))}.cxo>div.on b{color:var(--gold-hi)}
+@media(max-width:560px){.cxo{grid-template-columns:1fr 1fr 1fr}.cxo .xg{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.cxo b{font-size:18px}}
+.cxh{display:flex;justify-content:space-between;align-items:center;margin:20px 0 4px}.cxh .sech{margin:0}
+.cxh span{display:flex;gap:6px}.cxh button{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer}.cxh button:hover{color:var(--fg);border-color:rgba(232,184,74,.5)}
+.cxs{margin:10px 0;border:1px solid var(--ln);border-radius:16px;background:var(--glass,rgba(255,255,255,.03));overflow:hidden;transition:border-color .2s}
+.cxs[open]{border-color:rgba(232,184,74,.35)}
+.cxs>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.cxs>summary::-webkit-details-marker{display:none}
+.cxs>summary:hover .cxt b{color:var(--gold-hi)}
+.cxt{flex:1;min-width:0}.cxt b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.cxt small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;color:var(--mut);font-size:12.5px}
+.cxc{width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .25s;flex:none;margin:0 4px 4px 0}
+.cxs[open] .cxc{transform:rotate(-135deg);margin:4px 4px 0 0;border-color:var(--gold-hi)}
+.cxb{padding:0 12px 12px}.cxs[open] .cxb{animation:rIn .35s var(--out) both}
+.cxb #ancx{margin:0;border:0;background:none;box-shadow:none;padding:0 2px}
+.cxb #ancx .ancx-h{display:none}
+.cxb>.card{margin:0;border:0;background:none;box-shadow:none;padding-left:4px;padding-right:4px}.cxb>.l5w{margin:0}
+.fqw{display:inline-flex;gap:3px}.fqv{font-size:11px;opacity:.7;margin:0 2px}
+.fq{font-style:normal;font-size:10.5px;font-weight:800;width:17px;height:17px;display:inline-grid;place-items:center;border-radius:5px;color:#111}
+.fq.W{background:#4fd18b}.fq.D{background:#c9c4b8}.fq.L{background:#ff7b7b}
 .sech{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 6px}
 .lprof{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin:-4px 4px 12px}.lprof b{color:#fff}
 .tg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 4px}.tg i{font-style:normal;font-size:10.5px;background:var(--s3);color:#cfcdd6;padding:2px 8px;border-radius:99px}
@@ -1526,6 +1550,7 @@ const cvAt={};
 function vsel(key,cur,team){const i=VS.indexOf(cur),p=cvAt[key]??i;cvAt[key]=i;
   return`<div class='vsel' role='radiogroup' aria-label='${team} venue' data-i='${i}' style='--i:${p}'><span class='vth' aria-hidden='true'></span>${VS.map((v,j)=>`<button type='button' role='radio' aria-checked='${j===i}' tabindex='${j===i?0:-1}' data-s='${key}' data-v='${v}' title='${team}: ${VT[v]}'>${VI[v]}<span>${VL[v]}</span></button>`).join('')}</div>`}
 function setVenue(s,v){if((s==='A'?cvA:cvB)===v)return;if(s==='A')cvA=v;else cvB=v;compare();const b=document.querySelector(`#cv .vsel [data-s='${s}'][data-v='${v}']`);if(b)b.focus({preventScroll:true})}
+const CXO={};
 function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg];if(UE.includes(lg))anLoad();
   const chips=`<div class='chips'>${NAV.map(([k])=>`<button class='${k===lg?'on':''}' data-l='${k}'>${k}</button>`).join('')}</div>`;
   let body=`<div class='card'>Please choose two different teams.</div>`;
@@ -1544,13 +1569,28 @@ function compare(){const L=D[lg],ia=+$('H').value,ib=+$('A').value,hasSp=!!HA[lg
     const real=(sA&&!sA.na&&sB&&!sB.na)?br('Matches played',sA.g,sB.g,I,'n')+br('Win rate',sA.wr,sB.wr,P)+br('Draw rate',sA.dr,sB.dr,P,'n')+br('Loss rate',sA.lr,sB.lr,P,'lo')+br('Points per game',sA.ppg,sB.ppg,N)+br('Goals scored per game',sA.gf,sB.gf,N)+br('Goals conceded per game',sA.ga,sB.ga,N,'lo'):`<div class='note'>${!hasSp?`Real home/away records are not available for ${lg} yet. Choose <b>All</b> for both teams to see their season records.`:`No real ${cvA!=='all'||cvB!=='all'?'home/away ':''}records for this selection.`}</div>`;
     const est=br('Expected goals for',xA.lf,xB.lf,N)+br('Expected goals against',xA.la,xB.la,N,'lo')+br('Clean sheet',xA.cs,xB.cs,P)+br('Both teams score',xA.bt,xB.bt,P,'n')+br('Over 2.5 goals',xA.o,xB.o,P,'n')+br('Corners won',xA.cf,xB.cf,C)+br('Corners conceded',xA.ca,xB.ca,C,'lo');
     const mrows=an.cand.map(m=>`<tr class='${m.ok?'ok':''}${pk&&pk.key===m.key?' pk':''}'><td><span class='mkn'>${m.label}${pk&&pk.key===m.key?`<em class='mkb pk'>Pick</em>`:''}</span></td><td class='mkc ${anTier(m.c)}'><span class='anbt'><i style='width:${Math.round(m.c*100)}%'></i></span><b>${P(m.c)}${m.u>0?'*':''}</b></td>${otd(lg,A,B,m)}</tr>`).join('');
-    body=head+ctx+pbox+bigBox(lg,A,B,an,fin)+`<h2 class='sech'>Last 5 matches</h2><div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>${UE.includes(lg)?ueBlock(lg,A,B):''}<h2 class='sech'>Real statistics</h2><div class='card csc'>${csh}${real}</div><h2 class='sech'>Model estimates</h2><div class='card csc'>${csh}${est}<p class='csn'>Gold: the better side for that line.</p></div><h2 class='sech'>All markets</h2><div class='card csc mkc2'><div class='mktw'><table class='mkt mkt2'><tr><th>Market</th><th>Chance</th><th>Odds</th></tr>${mrows}</table></div><div class='anleg csleg'><span><b class='g'>1.85</b>green: value odds</span><span><b class='p'>~1.62</b>estimated odds</span><span><em class='mkb pk'>Pick</em>FootEdge pick</span></div></div>`}
+    /* organised analysis: an outlook strip, then sections the user opens and closes (state remembered in CXO) */
+    const ck=k=>an.cand.find(m=>m.key===k),cH=ck('H'),cX=ck('X'),cA=ck('A');
+    const fav=cH&&cA?(cH.c>=cA.c?0:2):-1;
+    const outlook=cH&&cX&&cA?`<div class='cxo'><div class='${fav===0?'on':''}'><small>${A} win</small><b>${P(cH.c)}</b></div><div><small>Draw</small><b>${P(cX.c)}</b></div><div class='${fav===2?'on':''}'><small>${B} win</small><b>${P(cA.c)}</b></div><div class='xg'><small>Expected goals</small><b>${C(an.lh)} <i>\u2013</i> ${C(an.la)}</b></div></div>`:'';
+    const frm=n=>recentOf(lg).filter(m=>m[1]===n||m[2]===n).slice(0,5).map(m=>{const me=m[1]===n?+m[3]:+m[4],th=m[1]===n?+m[4]:+m[3];return me>th?'W':me<th?'L':'D'}).join('');
+    const fl=x=>x?x.split('').map(c=>`<em class='fq ${c}'>${c}</em>`).join(''):'\u2013';
+    const sec=(k,title,sub,html,def)=>`<details class='cxs' data-k='${k}'${(CXO[k]??def)?' open':''}><summary><span class='cxt'><b>${title}</b><small>${sub}</small></span><i class='cxc' aria-hidden='true'></i></summary><div class='cxb'>${html}</div></details>`;
+    const rs=sA&&!sA.na&&sB&&!sB.na?`${A} ${P(sA.wr)} wins · ${B} ${P(sB.wr)} wins`:'Season records';
+    const secs=sec('chk','Analyzer check','How often your chosen market happened for each team',`<div id='cxsl'></div>`,true)+sec('form','Form',`<span class='fqw'>${fl(frm(A))}</span><span class='fqv'>vs</span><span class='fqw'>${fl(frm(B))}</span>`,`<div class='l5w'>${l5box(lg,A,cvA)}${l5box(lg,B,cvB)}</div>`,true)
+      +(UE.includes(lg)?sec('ue','Competition','Group table and head-to-head',ueBlock(lg,A,B),false):'')
+      +sec('real','Real statistics',rs,`<div class='card csc'>${csh}${real}</div>`,true)
+      +sec('est','Model estimates',`Expected goals ${C(xA.lf)} vs ${C(xB.lf)} · corners ${C(xA.cf)} vs ${C(xB.cf)}`,`<div class='card csc'>${csh}${est}<p class='csn'>Gold: the better side for that line.</p></div>`,false)
+      +sec('mk','All markets',`${an.cand.length} markets with chance and odds`,`<div class='card csc mkc2'><div class='mktw'><table class='mkt mkt2'><tr><th>Market</th><th>Chance</th><th>Odds</th></tr>${mrows}</table></div><div class='anleg csleg'><span><b class='g'>1.85</b>green: value odds</span><span><b class='p'>~1.62</b>estimated odds</span><span><em class='mkb pk'>Pick</em>FootEdge pick</span></div></div>`,false);
+    body=head+outlook+ctx+pbox+bigBox(lg,A,B,an,fin)+`<div class='cxh'><h2 class='sech'>Match analysis</h2><span><button type='button' data-x='1'>Open all</button><button type='button' data-x='0'>Close all</button></span></div>`+secs}
   $('cv').innerHTML=chips+body;
   document.querySelectorAll('#cv .chips button').forEach(b=>b.onclick=()=>{lg=b.dataset.l;build();run();compare();renderNav()});
   document.querySelectorAll('#cv .vsel').forEach(g=>{void g.offsetWidth;g.style.setProperty('--i',g.dataset.i);
     g.querySelectorAll('button').forEach(b=>b.onclick=()=>setVenue(b.dataset.s,b.dataset.v));
     g.onkeydown=e=>{const st={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],i=+g.dataset.i;
       const n=e.key==='Home'?0:e.key==='End'?2:st?(i+st+3)%3:-1;if(n<0)return;e.preventDefault();setVenue(g.querySelector('button').dataset.s,VS[n])}});
+  document.querySelectorAll('#cv details.cxs').forEach(d=>d.addEventListener('toggle',()=>{CXO[d.dataset.k]=d.open}));
+  document.querySelectorAll('#cv .cxh button').forEach(b=>b.onclick=()=>document.querySelectorAll('#cv details.cxs').forEach(d=>{d.open=b.dataset.x==='1';CXO[d.dataset.k]=d.open}));
   document.querySelectorAll('#cv [data-o]').forEach(e=>e.onclick=()=>openTeam(e.dataset.o));navMark()}
 /*DATA_START*/const LIVE=null;/*DATA_END*/
 /*PICKS_START*/const PICKS=null;/*PICKS_END*/
@@ -1940,7 +1980,7 @@ const ANQ=[['Over 2.5 goals',{mk:'goals',side:'total',half:'f',ov:2.5,un:null,ou
 const anQOn=q=>Object.entries(q).every(([k,x])=>AN[k]===x||(k==='side'&&AMK[AN.mk].out));
 let anCmpOpen=null;
 function anCmpCard(){if(v!=='compare')return;const cv=$('cv');if(!cv)return;let el=$('ancx');if(!el){el=document.createElement('div');el.id='ancx'}
-  const ref=cv.querySelector(':scope>.vctx');if(ref&&ref.nextSibling)cv.insertBefore(el,ref.nextSibling);else{const r2=cv.querySelector(':scope>h2.sech');if(r2)cv.insertBefore(el,r2);else cv.appendChild(el)}
+  const slot=cv.querySelector('#cxsl');if(slot){if(el.parentNode!==slot)slot.appendChild(el)}else{const ref=cv.querySelector(':scope>.vctx');if(ref&&ref.nextSibling)cv.insertBefore(el,ref.nextSibling);else{const r2=cv.querySelector(':scope>h2.sech');if(r2)cv.insertBefore(el,r2);else cv.appendChild(el)}}
   const nm=D[lg].t.map(t=>t[0]),h=nm[+$('H').value],aw=nm[+$('A').value];
   if(!h||!aw||h===aw||!anLgOk(lg)){el.className='';el.innerHTML='';return}
   anLoad();AN.lg=lg;const a=AN,mk=AMK[a.mk],ready=mk.out?!!a.out:(a.ov!=null||a.un!=null),basic=['goals','btts','win'].includes(a.mk)&&a.half==='f'&&a.comp!=='all';
