@@ -1483,8 +1483,8 @@ function crnCands(k,hn,an,cMin){const d=crnData(k),o=oddsOf(k,hn,an);if(!d||!o)r
 /* no pick until the match has bookmaker odds (real, or estimated from the real ones) at the minimum or better */
 function bkOk(k,hn,an,key,mn){const o=typeof oddsOf==='function'?oddsOf(k,hn,an):null,x=o&&o[key];return!!x&&x>=mn}
 function sbOk(m,cmin,k,hn,an){const mn=sbMin(m.key),fl=sbFloor(m.key);if(m.f<mn||m.c<fl||cmin<fl-.05)return false;return bkOk(k,hn,an,m.key,mn)}
-/* his rule (25 Dec 2026): check the bookmaker odds first; no odds = no pick yet; at least 1.27 for BTTS and 1UP, 1.40 for everything else */
-const bkMinOf=k=>/^(BTTS|1UP[HA])$/.test(k)?1.27:1.4;
+/* his rule (25 Dec 2026): check the bookmaker odds first; no odds = no pick yet; at least 1.27 for BTTS and 1UP, 1.30 for one team's goals over/under, 1.40 for everything else */
+const bkMinOf=k=>/^(BTTS|1UP[HA])$/.test(k)?1.27:/^[HA][OU]\d\.5$/.test(k)?1.3:1.4;
 function analyse(k,hn,an){const ms=ENG.mix,base=lamb(k,hn,an);ENG.mix=0;const l0=lamb(k,hn,an);ENG.mix=1;const l1=lamb(k,hn,an);ENG.mix=ms;
   const sc=[base,l0,l1,[base[0]*.9,base[1]*.9],[base[0]*1.1,base[1]*1.1],[base[0]*1.08,base[1]*.92],[base[0]*.92,base[1]*1.08]];
   const all=sc.map(s=>mkts(cl(s[0],.2,4.8),cl(s[1],.2,4.8))),m0=all[0],pf=provFc(k,hn,an),strict=D[k].t[0].length<=4,cMin=strict?.58:PK.cMin;
