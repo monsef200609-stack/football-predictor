@@ -728,6 +728,8 @@ body[data-v=admin] .w>*:not(#dv):not(.nbar){display:none!important}
 #dv .g{color:#4cd48a}#dv .r{color:#ff7a7a}#dv .bl{color:#5cc8ff}
 .ad-c{padding:16px;border-radius:20px;margin-bottom:12px;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008)),var(--s1);border:1px solid var(--ln);box-shadow:var(--sh1);animation:rIn .55s var(--out) .08s backwards}
 .ad-hb{display:flex;gap:8px;flex-wrap:wrap}
+.ad-rf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.ad-rf button{font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--mut2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ad-rf button.on{background:linear-gradient(180deg,#f3cf72,#d9a83c);color:#111;border-color:transparent}.ad-rf button i{font-style:normal;opacity:.7;font-size:11.5px}
+.ad-rl .trr{margin:8px 0}
 .ad-c h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--mut2);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ad-c h3 small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
 .ad-chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -1893,6 +1895,28 @@ function adBreak(title,L,by){const G={};for(const p of L){if(p.st==='pending')co
   const rows=Object.entries(G).map(([k,a])=>[k,adSum(a)]).sort((a,b)=>b[1].pl-a[1].pl||b[1].n-a[1].n);
   if(!rows.length)return`<div class='ad-c'><h3>${title}</h3><div class='ad-empty'>No settled picks yet.</div></div>`;
   return`<div class='ad-c'><h3>${title}</h3><div class='ad-tw'><table class='ad-t'><tr><th></th><th>Picks</th><th>W-L</th><th>Hit rate</th><th>Units</th></tr>${rows.map(([k,s])=>`<tr><td>${esc(k)}</td><td>${s.n}</td><td>${s.w}-${s.l}</td><td>${s.hit==null?'\u2013':`<span class='ad-hit'><i style='width:${Math.round(s.hit*100)}%'></i></span>${Math.round(s.hit*100)}%`}</td><td class='${adCls(s.pl)}'><b>${adPl(s.pl)}</b></td></tr>`).join('')}</table></div></div>`}
+/* admin: the full track record - every saved pick, won or lost, by league and market, with filters */
+let adRk='n',adRl='all',adRs='all';
+function adRec(){const SRC=adRk==='b'?TB:adRk==='all'?[...TR,...TB]:TR;
+  const lgs=[...new Set(SRC.map(p=>p.lg))].sort((a,b)=>NAV.findIndex(x=>x[0]===a)-NAV.findIndex(x=>x[0]===b));
+  if(adRl!=='all'&&!lgs.includes(adRl))adRl='all';
+  const inL=SRC.filter(p=>adRl==='all'||p.lg===adRl),s=trSum(inL),cnt=st=>inL.filter(p=>p.st===st).length;
+  const L=inL.filter(p=>adRs==='all'||p.st===adRs).slice().sort((a,b)=>b.date.localeCompare(a.date)||a.lg.localeCompare(b.lg));
+  const k=(l,v,sub,c='')=>`<div class='ad-k ${c}'><span>${l}</span><b>${v}</b><small>${sub||''}</small></div>`;
+  const ch=(on,attr,val,txt)=>`<button type='button' class='${on?'on':''}' ${attr}='${val}'>${txt}</button>`;
+  const kinds=`<div class='ad-rf'>${ch(adRk==='n','data-rk','n','FootEdge picks')}${ch(adRk==='b','data-rk','b','Big odds')}${ch(adRk==='all','data-rk','all','Both')}</div>`;
+  const lch=`<div class='ad-rf'>${ch(adRl==='all','data-rl','all','All leagues')}${lgs.map(g=>ch(adRl===g,'data-rl',g,`${ico(g,16)} ${g}`)).join('')}</div>`;
+  const rch=`<div class='ad-rf'>${[['all','All',inL.length],['won','Won',cnt('won')],['lost','Lost',cnt('lost')],['void','Void',cnt('void')],['pending','Waiting',cnt('pending')]].map(([v,t,n])=>ch(adRs===v,'data-rs',v,`${t} <i>${n}</i>`)).join('')}</div>`;
+  const kpi=`<div class='ad-kpi'>${k('Hit rate',s.hit==null?'\u2013':Math.round(s.hit*100)+'%',`${s.w} won \u00b7 ${s.l} lost${s.vd?` \u00b7 ${s.vd} void`:''}`)}${k('Profit (units)',`<span class='${adCls(s.pl)}'>${s.st?adPl(s.pl):'\u2013'}</span>`,`1 unit per pick \u00b7 ${s.st} with odds`)}${k('Settled',s.w+s.l+s.vd,`${s.pd} waiting for kick-off or result`)}${k('Return on stake',s.roi==null?'\u2013':`<span class='${adCls(s.roi)}'>${s.roi>=0?'+':'\u2212'}${Math.abs(Math.round(s.roi*100))}%</span>`,'profit \u00f7 units staked')}</div>`;
+  const row=p=>{const t=p.tier==='Big odds'?'t-b':p.tier==='Strong'?'t-s':p.tier==='Good'?'t-g':'t-f';
+    return`<div class='trr ${p.st}'><div class='tr1'><span>${trDay(p.date)} \u00b7 ${ico(p.lg,16)} ${esc(p.lg)}</span><span class='trtg'>${isVal(p)?`<span class='vb ok'>Value</span>`:''}<span class='tier ${t}'>${p.tier}</span></span></div>
+    <div class='tr2'><span>${esc(p.h)}${bdg(p.h,18)}</span><b>${p.sc?p.sc[0]+' - '+p.sc[1]:'vs'}</b><span>${bdg(p.a,18)}${esc(p.a)}</span></div>
+    <div class='tr3'>${rk(p.st)}<div class='trp'><b>${pkName(p)}</b><small>${p.odds?`Odds ${p.odds.toFixed(2)}${oSrc(p)}`:'No bookmaker odds saved'} \u00b7 chance ${pc(p.c)}%${p.note?` \u00b7 ${esc(p.note)}`:''}</small></div><div class='trv'><em>${STL[p.st]}</em>${p.pl!=null&&p.st!=='pending'?`<b>${plTxt(p.pl)}</b>`:''}</div></div></div>`};
+  const brk=`<div class='ad-g2'>${adBreak(adRl==='all'?'Each league':'This league',inL,p=>p.lg)}${adBreak('Each market',inL,p=>adMkt(p.key))}</div>`;
+  return kinds+kpi+brk+`<div class='ad-c'><h3>Every bet <small>${L.length} shown, newest first</small></h3>${lch}${rch}<div class='ad-rl'>${L.length?L.map(row).join(''):`<div class='ad-empty'>No bets here yet.</div>`}</div></div>`}
+function adRecBind(){document.querySelectorAll('#adb [data-rk]').forEach(b=>b.onclick=()=>{adRk=b.dataset.rk;renderAdmin()});
+  document.querySelectorAll('#adb [data-rl]').forEach(b=>b.onclick=()=>{adRl=b.dataset.rl;renderAdmin()});
+  document.querySelectorAll('#adb [data-rs]').forEach(b=>b.onclick=()=>{adRs=b.dataset.rs;renderAdmin()})}
 /* cumulative profit line, gold picks and Big odds */
 function adChart(){const pts=L=>{const a=L.filter(p=>(p.st==='won'||p.st==='lost'||p.st==='void')&&p.pl!=null).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);let c=0;return a.map(p=>(c+=p.pl,{d:p.date,v:c}))};
   const A=pts(TR),B=pts(TB);if(!A.length&&!B.length)return`<div class='ad-empty'>The profit chart appears after the first settled picks.</div>`;
@@ -1955,12 +1979,11 @@ function adHealth(){adLoadRuns();anLoad();tmLoad();const oi=(LIVE&&LIVE.odds_inf
     <div class='ad-row' style='display:block'><span>Possession, shots, big chances, xG filled in</span><div class='ad-bar'><i style='width:${exT?Math.round(ex/exT*100):0}%'></i></div><small style='color:var(--mut)'>${ex} of ${exT} matches (${exT?Math.round(ex/exT*100):0}%)</small></div>`:`<div class='ad-empty'>Loading\u2026</div>`}</div>
   <div class='ad-c'><h3>Odds by league</h3><div class='ad-tw'><table class='ad-t'><tr><th>League</th><th>Asked</th><th>Priced</th><th>Markets</th><th>Status</th></tr>${ln}</table></div></div></div></div>`}
 function renderAdmin(){updBar();if(!adOk())return adGate();
-  const T=[['perf','Performance'],['picks','Upcoming picks'],['cov','Odds coverage'],['health','Robot & data']];
-  $('dv').innerHTML=`<div class='ad-h'><div><h1>Dashboard</h1><small>FootEdge admin \u00b7 data ${esc((LIVE&&LIVE.updated)||'')}</small></div><span class='ad-hb'><button class='ad-lock' id='adtr' type='button'>Track record</button><button class='ad-lock' id='adx' type='button'>Lock</button></span></div>
-    <div class='ad-tabs'>${T.map(([k,n])=>`<button class='${adTab===k?'on':''}' data-k='${k}'>${n}</button>`).join('')}</div><div id='adb'>${adTab==='picks'?adPicks():adTab==='cov'?adCov():adTab==='health'?adHealth():adPerf()}</div>`;
-  document.querySelectorAll('#dv .ad-tabs button').forEach(b=>b.onclick=()=>{adTab=b.dataset.k;renderAdmin()});
+  const T=[['perf','Performance'],['rec','Track record'],['picks','Upcoming picks'],['cov','Odds coverage'],['health','Robot & data']];
+  $('dv').innerHTML=`<div class='ad-h'><div><h1>Dashboard</h1><small>FootEdge admin \u00b7 data ${esc((LIVE&&LIVE.updated)||'')}</small></div><span class='ad-hb'><button class='ad-lock' id='adx' type='button'>Lock</button></span></div>
+    <div class='ad-tabs'>${T.map(([k,n])=>`<button class='${adTab===k?'on':''}' data-k='${k}'>${n}</button>`).join('')}</div><div id='adb'>${adTab==='rec'?adRec():adTab==='picks'?adPicks():adTab==='cov'?adCov():adTab==='health'?adHealth():adPerf()}</div>`;
+  document.querySelectorAll('#dv .ad-tabs button').forEach(b=>b.onclick=()=>{adTab=b.dataset.k;renderAdmin()});if(adTab==='rec')adRecBind();
   $('adx').onclick=()=>{try{localStorage.removeItem('fe_admin')}catch(e){}renderAdmin()};
-  $('adtr').onclick=()=>{lg=NAV[0][0];lt='rec';trs='all';$('q').value='';build();run();setV('league');mx()};
   if(typeof countUp==='function')try{countUp($('dv'))}catch(e){}}
 function adRoute(){if(location.hash==='#admin'&&v!=='admin'){setV('admin');mx()}}
 window.addEventListener('hashchange',adRoute);
