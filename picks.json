@@ -22,6 +22,25 @@
    "oddsSrc": "est"
   },
   {
+   "k": "Serie A|2027-01-02|Fiorentina|Lazio",
+   "id": 210221,
+   "lg": "Serie A",
+   "date": "2027-01-02",
+   "h": "Fiorentina",
+   "a": "Lazio",
+   "key": "A",
+   "label": "Away win",
+   "rule": "Strong team against a weak team",
+   "tier": "Good",
+   "c": 0.66,
+   "fair": 1.52,
+   "min": 1.57,
+   "odds": 2.01,
+   "made": "2026-12-25",
+   "upd": "2026-12-25",
+   "st": "pending"
+  },
+  {
    "k": "Premier League|2026-12-26|Ipswich Town|Brentford",
    "id": 209701,
    "lg": "Premier League",
@@ -460,6 +479,26 @@
  ],
  "updated": "2026-12-25",
  "big": [
+  {
+   "k": "Serie A|2027-01-02|Fiorentina|Lazio",
+   "id": 210221,
+   "lg": "Serie A",
+   "date": "2027-01-02",
+   "h": "Fiorentina",
+   "a": "Lazio",
+   "key": "A&O1.5",
+   "label": "Lazio to win & over 1.5 goals",
+   "rule": "Best Big odds bet for this match",
+   "tier": "Big odds",
+   "c": 0.57,
+   "fair": 1.76,
+   "min": 1.82,
+   "odds": 2.43,
+   "made": "2026-12-25",
+   "upd": "2026-12-25",
+   "st": "pending",
+   "oddsSrc": "est"
+  },
   {
    "k": "Premier League|2026-12-27|Crystal Palace|Arsenal",
    "id": 209697,
