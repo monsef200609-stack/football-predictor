@@ -778,6 +778,152 @@
     28
    ]
   ],
+  "Saudi Pro League": [
+   [
+    "Al-Hilal",
+    14,
+    1,
+    1,
+    45,
+    12
+   ],
+   [
+    "Al-Nassr",
+    13,
+    1,
+    2,
+    37,
+    17
+   ],
+   [
+    "Al-Qadsiah",
+    12,
+    1,
+    3,
+    42,
+    15
+   ],
+   [
+    "Al-Ahli",
+    11,
+    1,
+    4,
+    40,
+    24
+   ],
+   [
+    "Al-Ittihad",
+    9,
+    6,
+    1,
+    31,
+    18
+   ],
+   [
+    "Al-Shabab",
+    6,
+    6,
+    4,
+    31,
+    23
+   ],
+   [
+    "Neom SC",
+    7,
+    2,
+    7,
+    21,
+    18
+   ],
+   [
+    "Al-Kholood",
+    6,
+    5,
+    5,
+    27,
+    32
+   ],
+   [
+    "Al-Ettifaq",
+    6,
+    4,
+    6,
+    22,
+    25
+   ],
+   [
+    "Diriyah",
+    5,
+    5,
+    6,
+    18,
+    20
+   ],
+   [
+    "Al-Khaleej",
+    3,
+    7,
+    6,
+    19,
+    31
+   ],
+   [
+    "Al-Fayha",
+    3,
+    6,
+    7,
+    22,
+    28
+   ],
+   [
+    "Al Faisaly",
+    3,
+    5,
+    8,
+    19,
+    31
+   ],
+   [
+    "Al-Hazem",
+    3,
+    4,
+    9,
+    22,
+    31
+   ],
+   [
+    "Al-Riyadh",
+    3,
+    4,
+    9,
+    13,
+    38
+   ],
+   [
+    "Al-Taawoun",
+    2,
+    6,
+    8,
+    11,
+    24
+   ],
+   [
+    "Al-Fateh",
+    2,
+    3,
+    11,
+    14,
+    32
+   ],
+   [
+    "Abha",
+    0,
+    5,
+    11,
+    9,
+    24
+   ]
+  ],
   "Champions League": [
    [
     "Real Madrid",
@@ -1770,6 +1916,88 @@
     210547
    ]
   ],
+  "Saudi Pro League": [
+   [
+    "21 Dec",
+    "Al-Ittihad",
+    "Al-Shabab",
+    4,
+    4,
+    606254
+   ],
+   [
+    "21 Dec",
+    "Al-Riyadh",
+    "Al-Hilal",
+    0,
+    4,
+    606234
+   ],
+   [
+    "18 Dec",
+    "Al-Taawoun",
+    "Al Faisaly",
+    2,
+    0,
+    654233
+   ],
+   [
+    "18 Dec",
+    "Al-Khaleej",
+    "Diriyah",
+    1,
+    5,
+    654232
+   ],
+   [
+    "17 Dec",
+    "Al-Hilal",
+    "Abha",
+    1,
+    0,
+    654231
+   ],
+   [
+    "17 Dec",
+    "Al-Riyadh",
+    "Al-Ittihad",
+    0,
+    2,
+    654230
+   ],
+   [
+    "16 Dec",
+    "Al-Fayha",
+    "Al-Nassr",
+    2,
+    4,
+    654229
+   ],
+   [
+    "16 Dec",
+    "Al-Shabab",
+    "Neom SC",
+    4,
+    2,
+    654228
+   ],
+   [
+    "16 Dec",
+    "Al-Fateh",
+    "Al-Kholood",
+    1,
+    2,
+    654348
+   ],
+   [
+    "15 Dec",
+    "Al-Ahli",
+    "Al-Ettifaq",
+    3,
+    1,
+    654227
+   ]
+  ],
   "Champions League": [
    [
     "9 Dec",
@@ -2444,6 +2672,108 @@
     null,
     210577,
     "2027-01-15T19:45"
+   ]
+  ],
+  "Saudi Pro League": [
+   [
+    "31 Dec",
+    "Al-Ittihad",
+    "Al-Taawoun",
+    null,
+    null,
+    null,
+    654235,
+    "2026-12-31T17:00"
+   ],
+   [
+    "31 Dec",
+    "Al-Kholood",
+    "Al-Hazem",
+    null,
+    null,
+    null,
+    654234,
+    "2026-12-31T15:10"
+   ],
+   [
+    "31 Dec",
+    "Al-Ettifaq",
+    "Al-Fayha",
+    null,
+    null,
+    null,
+    654349,
+    "2026-12-31T13:10"
+   ],
+   [
+    "1 Jan",
+    "Al-Nassr",
+    "Al-Hilal",
+    null,
+    null,
+    null,
+    654350,
+    "2027-01-01T16:30"
+   ],
+   [
+    "1 Jan",
+    "Neom SC",
+    "Al-Ahli",
+    null,
+    null,
+    null,
+    654237,
+    "2027-01-01T14:00"
+   ],
+   [
+    "1 Jan",
+    "Abha",
+    "Al-Fateh",
+    null,
+    null,
+    null,
+    654236,
+    "2027-01-01T12:50"
+   ],
+   [
+    "2 Jan",
+    "Al-Qadsiah",
+    "Al-Khaleej",
+    null,
+    null,
+    null,
+    654240,
+    "2027-01-02T16:30"
+   ],
+   [
+    "2 Jan",
+    "Diriyah",
+    "Al-Shabab",
+    null,
+    null,
+    null,
+    654239,
+    "2027-01-02T14:55"
+   ],
+   [
+    "2 Jan",
+    "Al Faisaly",
+    "Al-Riyadh",
+    null,
+    null,
+    null,
+    654238,
+    "2027-01-02T13:30"
+   ],
+   [
+    "7 Jan",
+    "Al-Fateh",
+    "Al-Nassr",
+    null,
+    null,
+    null,
+    654243,
+    "2027-01-07T16:30"
    ]
   ],
   "Champions League": [
@@ -4197,6 +4527,296 @@
      12
     ]
    }
+  },
+  "Saudi Pro League": {
+   "Al-Hilal": {
+    "h": [
+     7,
+     0,
+     1,
+     17,
+     6
+    ],
+    "a": [
+     7,
+     1,
+     0,
+     28,
+     6
+    ]
+   },
+   "Al-Nassr": {
+    "h": [
+     8,
+     0,
+     0,
+     19,
+     6
+    ],
+    "a": [
+     5,
+     1,
+     2,
+     18,
+     11
+    ]
+   },
+   "Al-Qadsiah": {
+    "h": [
+     5,
+     1,
+     2,
+     17,
+     12
+    ],
+    "a": [
+     7,
+     0,
+     1,
+     25,
+     3
+    ]
+   },
+   "Al-Ahli": {
+    "h": [
+     8,
+     0,
+     0,
+     27,
+     6
+    ],
+    "a": [
+     3,
+     1,
+     4,
+     13,
+     18
+    ]
+   },
+   "Al-Ittihad": {
+    "h": [
+     5,
+     3,
+     0,
+     16,
+     10
+    ],
+    "a": [
+     4,
+     3,
+     1,
+     15,
+     8
+    ]
+   },
+   "Al-Shabab": {
+    "h": [
+     4,
+     3,
+     2,
+     20,
+     13
+    ],
+    "a": [
+     2,
+     3,
+     2,
+     11,
+     10
+    ]
+   },
+   "Neom SC": {
+    "h": [
+     4,
+     1,
+     3,
+     12,
+     9
+    ],
+    "a": [
+     3,
+     1,
+     4,
+     9,
+     9
+    ]
+   },
+   "Al-Kholood": {
+    "h": [
+     4,
+     1,
+     2,
+     12,
+     15
+    ],
+    "a": [
+     2,
+     4,
+     3,
+     15,
+     17
+    ]
+   },
+   "Al-Ettifaq": {
+    "h": [
+     2,
+     2,
+     4,
+     11,
+     17
+    ],
+    "a": [
+     4,
+     2,
+     2,
+     11,
+     8
+    ]
+   },
+   "Diriyah": {
+    "h": [
+     1,
+     4,
+     3,
+     5,
+     8
+    ],
+    "a": [
+     4,
+     1,
+     3,
+     13,
+     12
+    ]
+   },
+   "Al-Khaleej": {
+    "h": [
+     2,
+     4,
+     2,
+     11,
+     15
+    ],
+    "a": [
+     1,
+     3,
+     4,
+     8,
+     16
+    ]
+   },
+   "Al-Fayha": {
+    "h": [
+     3,
+     2,
+     3,
+     17,
+     17
+    ],
+    "a": [
+     0,
+     4,
+     4,
+     5,
+     11
+    ]
+   },
+   "Al Faisaly": {
+    "h": [
+     2,
+     3,
+     3,
+     11,
+     14
+    ],
+    "a": [
+     1,
+     2,
+     5,
+     8,
+     17
+    ]
+   },
+   "Al-Hazem": {
+    "h": [
+     1,
+     3,
+     4,
+     8,
+     15
+    ],
+    "a": [
+     2,
+     1,
+     5,
+     14,
+     16
+    ]
+   },
+   "Al-Riyadh": {
+    "h": [
+     3,
+     0,
+     5,
+     7,
+     23
+    ],
+    "a": [
+     0,
+     4,
+     4,
+     6,
+     15
+    ]
+   },
+   "Al-Taawoun": {
+    "h": [
+     2,
+     4,
+     2,
+     5,
+     9
+    ],
+    "a": [
+     0,
+     2,
+     6,
+     6,
+     15
+    ]
+   },
+   "Al-Fateh": {
+    "h": [
+     1,
+     1,
+     6,
+     6,
+     15
+    ],
+    "a": [
+     1,
+     2,
+     5,
+     8,
+     17
+    ]
+   },
+   "Abha": {
+    "h": [
+     0,
+     4,
+     4,
+     4,
+     8
+    ],
+    "a": [
+     0,
+     1,
+     7,
+     5,
+     16
+    ]
+   }
   }
  },
  "OD": {
@@ -5693,6 +6313,474 @@
     "xg": [
      1.44,
      1.46
+    ]
+   }
+  },
+  "Saudi Pro League": {
+   "Al-Ittihad|Al-Taawoun": {
+    "H": 1.56,
+    "X": 3.97,
+    "A": 4.46,
+    "O1.5": 1.15,
+    "U1.5": 4.33,
+    "O2.5": 1.54,
+    "U2.5": 2.24,
+    "O3.5": 2.32,
+    "U3.5": 1.5,
+    "BTTS": 1.58,
+    "NBTS": 2.03,
+    "O0.5": 1.02,
+    "U0.5": 12.04,
+    "H-1.5": 2.44,
+    "A+1.5": 1.44,
+    "H+1.5": 1.04,
+    "A-1.5": 7.2,
+    "H-1": 1.96,
+    "A+1": 1.75,
+    "H+1": 1.05,
+    "A-1": 6.75,
+    "n": 28,
+    "DNBH": 1.17,
+    "DNBA": 3.34,
+    "1UPH": 1.25,
+    "1UPA": 2.27,
+    "HO1.5": 1.53,
+    "AO1.5": 2.99,
+    "HU1.5": 2.15,
+    "AU1.5": 1.28,
+    "HO2.5": 2.85,
+    "AO2.5": 9.08,
+    "H&BTTS": 3.11,
+    "A&BTTS": 7.85,
+    "1X&BTTS": 1.95,
+    "X2&BTTS": 3.15,
+    "12&BTTS": 2.23,
+    "H&O1.5": 1.85,
+    "H&O2.5": 2.28,
+    "H&U3.5": 2.62,
+    "A&O1.5": 5.74,
+    "A&O2.5": 7.0,
+    "A&U3.5": 6.18,
+    "BTTS&O2.5": 1.9,
+    "BTTS&U3.5": 3.51,
+    "BTTS2": 5.12,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.96,
+     1.1
+    ]
+   },
+   "Al-Kholood|Al-Hazem": {
+    "H": 1.87,
+    "X": 3.62,
+    "A": 3.35,
+    "O1.5": 1.18,
+    "U1.5": 3.5,
+    "O2.5": 1.66,
+    "U2.5": 1.99,
+    "O3.5": 2.45,
+    "U3.5": 1.37,
+    "BTTS": 1.58,
+    "NBTS": 2.03,
+    "O0.5": 1.02,
+    "U0.5": 7.85,
+    "H-1.5": 3.03,
+    "A+1.5": 1.25,
+    "H+1.5": 1.06,
+    "A-1.5": 6.45,
+    "H-1": 2.54,
+    "A+1": 1.44,
+    "H+1": 1.09,
+    "A-1": 5.3,
+    "n": 35,
+    "DNBH": 1.35,
+    "DNBA": 2.42,
+    "1UPH": 1.41,
+    "1UPA": 1.99,
+    "HO1.5": 1.82,
+    "AO1.5": 2.7,
+    "HU1.5": 1.79,
+    "AU1.5": 1.35,
+    "HO2.5": 3.86,
+    "AO2.5": 7.62,
+    "H&BTTS": 3.79,
+    "A&BTTS": 6.37,
+    "1X&BTTS": 2.13,
+    "X2&BTTS": 2.76,
+    "12&BTTS": 2.37,
+    "H&O1.5": 2.32,
+    "H&O2.5": 2.92,
+    "H&U3.5": 2.86,
+    "A&O1.5": 4.41,
+    "A&O2.5": 5.5,
+    "A&U3.5": 4.66,
+    "BTTS&O2.5": 2.0,
+    "BTTS&U3.5": 3.26,
+    "BTTS2": 5.45,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.66,
+     1.19
+    ]
+   },
+   "Al-Ettifaq|Al-Fayha": {
+    "H": 1.85,
+    "X": 3.59,
+    "A": 3.43,
+    "O1.5": 1.19,
+    "U1.5": 3.32,
+    "O2.5": 1.65,
+    "U2.5": 1.99,
+    "O3.5": 2.54,
+    "U3.5": 1.34,
+    "BTTS": 1.6,
+    "NBTS": 1.99,
+    "O0.5": 1.02,
+    "U0.5": 9.22,
+    "H-1.5": 3.1,
+    "A+1.5": 1.28,
+    "H+1.5": 1.07,
+    "A-1.5": 5.9,
+    "H-1": 2.52,
+    "A+1": 1.44,
+    "H+1": 1.08,
+    "A-1": 5.6,
+    "n": 38,
+    "DNBH": 1.33,
+    "DNBA": 2.47,
+    "1UPH": 1.4,
+    "1UPA": 2.0,
+    "HO1.5": 1.8,
+    "AO1.5": 2.73,
+    "HU1.5": 1.8,
+    "AU1.5": 1.34,
+    "HO2.5": 3.79,
+    "AO2.5": 7.75,
+    "H&BTTS": 3.74,
+    "A&BTTS": 6.47,
+    "1X&BTTS": 2.12,
+    "X2&BTTS": 2.79,
+    "12&BTTS": 2.37,
+    "H&O1.5": 2.28,
+    "H&O2.5": 2.87,
+    "H&U3.5": 2.83,
+    "A&O1.5": 4.49,
+    "A&O2.5": 5.6,
+    "A&U3.5": 4.74,
+    "BTTS&O2.5": 2.0,
+    "BTTS&U3.5": 3.26,
+    "BTTS2": 5.45,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.68,
+     1.18
+    ]
+   },
+   "Al-Nassr|Al-Hilal": {
+    "H": 3.52,
+    "X": 3.54,
+    "A": 1.8,
+    "O1.5": 1.15,
+    "U1.5": 4.75,
+    "O2.5": 1.52,
+    "U2.5": 2.35,
+    "O3.5": 2.3,
+    "U3.5": 1.55,
+    "BTTS": 1.45,
+    "NBTS": 2.5,
+    "O0.5": 1.02,
+    "U0.5": 13.0,
+    "H-1.5": 6.22,
+    "A+1.5": 1.07,
+    "H+1.5": 1.29,
+    "A-1.5": 2.98,
+    "H+1": 1.45,
+    "A-1": 2.52,
+    "n": 9,
+    "DNBH": 2.53,
+    "DNBA": 1.29,
+    "1UPH": 1.93,
+    "1UPA": 1.34,
+    "HO1.5": 2.43,
+    "AO1.5": 1.63,
+    "HU1.5": 1.41,
+    "AU1.5": 1.96,
+    "HO2.5": 6.44,
+    "AO2.5": 3.21,
+    "H&BTTS": 5.86,
+    "A&BTTS": 3.3,
+    "1X&BTTS": 2.65,
+    "X2&BTTS": 1.96,
+    "12&BTTS": 2.11,
+    "H&O1.5": 4.23,
+    "H&O2.5": 5.11,
+    "H&U3.5": 5.06,
+    "A&O1.5": 2.11,
+    "A&O2.5": 2.57,
+    "A&U3.5": 3.0,
+    "BTTS&O2.5": 1.78,
+    "BTTS&U3.5": 3.34,
+    "BTTS2": 4.46,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.28,
+     1.83
+    ]
+   },
+   "Neom SC|Al-Ahli": {
+    "H": 3.53,
+    "X": 3.84,
+    "A": 1.75,
+    "O1.5": 1.14,
+    "U1.5": 5.0,
+    "O2.5": 1.43,
+    "U2.5": 2.58,
+    "O3.5": 2.15,
+    "U3.5": 1.64,
+    "BTTS": 1.44,
+    "NBTS": 2.36,
+    "O0.5": 1.02,
+    "U0.5": 16.0,
+    "H-1.5": 6.45,
+    "A+1.5": 1.07,
+    "H+1.5": 1.33,
+    "A-1.5": 2.81,
+    "H-1": 5.3,
+    "A+1": 1.09,
+    "H+1": 1.53,
+    "A-1": 2.29,
+    "n": 38,
+    "DNBH": 2.61,
+    "DNBA": 1.29,
+    "1UPH": 1.93,
+    "1UPA": 1.32,
+    "HO1.5": 2.32,
+    "AO1.5": 1.54,
+    "HU1.5": 1.46,
+    "AU1.5": 2.14,
+    "HO2.5": 5.89,
+    "AO2.5": 2.88,
+    "H&BTTS": 5.68,
+    "A&BTTS": 3.06,
+    "1X&BTTS": 2.63,
+    "X2&BTTS": 1.88,
+    "12&BTTS": 1.99,
+    "H&O1.5": 4.22,
+    "H&O2.5": 5.0,
+    "H&U3.5": 5.51,
+    "A&O1.5": 2.01,
+    "A&O2.5": 2.39,
+    "A&U3.5": 3.15,
+    "BTTS&O2.5": 1.67,
+    "BTTS&U3.5": 3.49,
+    "BTTS2": 3.98,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.34,
+     1.96
+    ]
+   },
+   "Abha|Al-Fateh": {
+    "H": 2.33,
+    "X": 3.33,
+    "A": 2.6,
+    "O1.5": 1.23,
+    "U1.5": 3.2,
+    "O2.5": 1.79,
+    "U2.5": 1.86,
+    "O3.5": 2.77,
+    "U3.5": 1.3,
+    "BTTS": 1.62,
+    "NBTS": 1.98,
+    "O0.5": 1.03,
+    "U0.5": 7.92,
+    "H-1.5": 4.0,
+    "A+1.5": 1.15,
+    "H+1.5": 1.1,
+    "A-1.5": 4.7,
+    "H-1": 3.62,
+    "A+1": 1.22,
+    "H+1": 1.16,
+    "A-1": 4.26,
+    "n": 32,
+    "DNBH": 1.63,
+    "DNBA": 1.82,
+    "1UPH": 1.62,
+    "1UPA": 1.73,
+    "HO1.5": 2.22,
+    "AO1.5": 2.39,
+    "HU1.5": 1.51,
+    "AU1.5": 1.44,
+    "HO2.5": 5.47,
+    "AO2.5": 6.23,
+    "H&BTTS": 4.8,
+    "A&BTTS": 5.29,
+    "1X&BTTS": 2.38,
+    "X2&BTTS": 2.49,
+    "12&BTTS": 2.52,
+    "H&O1.5": 3.03,
+    "H&O2.5": 3.88,
+    "H&U3.5": 3.27,
+    "A&O1.5": 3.41,
+    "A&O2.5": 4.36,
+    "A&U3.5": 3.58,
+    "BTTS&O2.5": 2.11,
+    "BTTS&U3.5": 3.12,
+    "BTTS2": 5.92,
+    "est": [
+     "DNBH",
+     "DNBA",
+     "1UPH",
+     "1UPA",
+     "HO1.5",
+     "AO1.5",
+     "HU1.5",
+     "AU1.5",
+     "HO2.5",
+     "AO2.5",
+     "H&BTTS",
+     "A&BTTS",
+     "1X&BTTS",
+     "X2&BTTS",
+     "12&BTTS",
+     "H&O1.5",
+     "H&O2.5",
+     "H&U3.5",
+     "A&O1.5",
+     "A&O2.5",
+     "A&U3.5",
+     "BTTS&O2.5",
+     "BTTS&U3.5",
+     "BTTS2"
+    ],
+    "xg": [
+     1.39,
+     1.3
     ]
    }
   }
@@ -8837,6 +9925,498 @@
     3
    ]
   ],
+  "Saudi Pro League": [
+   [
+    "21 Dec",
+    "Al-Ittihad",
+    "Al-Shabab",
+    4,
+    4
+   ],
+   [
+    "21 Dec",
+    "Al-Riyadh",
+    "Al-Hilal",
+    0,
+    4
+   ],
+   [
+    "18 Dec",
+    "Al-Taawoun",
+    "Al Faisaly",
+    2,
+    0
+   ],
+   [
+    "18 Dec",
+    "Al-Khaleej",
+    "Diriyah",
+    1,
+    5
+   ],
+   [
+    "17 Dec",
+    "Al-Hilal",
+    "Abha",
+    1,
+    0
+   ],
+   [
+    "17 Dec",
+    "Al-Riyadh",
+    "Al-Ittihad",
+    0,
+    2
+   ],
+   [
+    "16 Dec",
+    "Al-Fayha",
+    "Al-Nassr",
+    2,
+    4
+   ],
+   [
+    "16 Dec",
+    "Al-Shabab",
+    "Neom SC",
+    4,
+    2
+   ],
+   [
+    "16 Dec",
+    "Al-Fateh",
+    "Al-Kholood",
+    1,
+    2
+   ],
+   [
+    "15 Dec",
+    "Al-Ahli",
+    "Al-Ettifaq",
+    3,
+    1
+   ],
+   [
+    "15 Dec",
+    "Al-Hazem",
+    "Al-Qadsiah",
+    1,
+    6
+   ],
+   [
+    "12 Dec",
+    "Al-Nassr",
+    "Al-Shabab",
+    2,
+    1
+   ],
+   [
+    "12 Dec",
+    "Al-Ettifaq",
+    "Al-Hazem",
+    2,
+    1
+   ],
+   [
+    "12 Dec",
+    "Neom SC",
+    "Al-Taawoun",
+    0,
+    0
+   ],
+   [
+    "11 Dec",
+    "Al-Ittihad",
+    "Al-Ahli",
+    1,
+    1
+   ],
+   [
+    "11 Dec",
+    "Al-Kholood",
+    "Al-Hilal",
+    2,
+    2
+   ],
+   [
+    "11 Dec",
+    "Al-Qadsiah",
+    "Al-Fateh",
+    2,
+    1
+   ],
+   [
+    "10 Dec",
+    "Diriyah",
+    "Al-Fayha",
+    1,
+    1
+   ],
+   [
+    "10 Dec",
+    "Al Faisaly",
+    "Al-Khaleej",
+    3,
+    1
+   ],
+   [
+    "10 Dec",
+    "Abha",
+    "Al-Riyadh",
+    0,
+    0
+   ],
+   [
+    "7 Dec",
+    "Abha",
+    "Al-Kholood",
+    1,
+    1
+   ],
+   [
+    "5 Dec",
+    "Al-Riyadh",
+    "Al-Hazem",
+    2,
+    6
+   ],
+   [
+    "5 Dec",
+    "Al-Fayha",
+    "Al-Fateh",
+    3,
+    1
+   ],
+   [
+    "4 Dec",
+    "Al-Nassr",
+    "Al-Qadsiah",
+    1,
+    0
+   ],
+   [
+    "4 Dec",
+    "Al-Ahli",
+    "Al Faisaly",
+    2,
+    1
+   ],
+   [
+    "4 Dec",
+    "Al-Khaleej",
+    "Al-Ittihad",
+    2,
+    2
+   ],
+   [
+    "4 Dec",
+    "Neom SC",
+    "Al-Kholood",
+    1,
+    3
+   ],
+   [
+    "3 Dec",
+    "Al-Hilal",
+    "Diriyah",
+    3,
+    0
+   ],
+   [
+    "3 Dec",
+    "Al-Taawoun",
+    "Abha",
+    2,
+    1
+   ],
+   [
+    "3 Dec",
+    "Al-Shabab",
+    "Al-Ettifaq",
+    1,
+    0
+   ],
+   [
+    "28 Nov",
+    "Al-Ahli",
+    "Al-Taawoun",
+    3,
+    1
+   ],
+   [
+    "28 Nov",
+    "Al-Ettifaq",
+    "Al-Hilal",
+    1,
+    3
+   ],
+   [
+    "28 Nov",
+    "Al-Hazem",
+    "Al-Nassr",
+    0,
+    1
+   ],
+   [
+    "27 Nov",
+    "Al-Ittihad",
+    "Neom SC",
+    1,
+    0
+   ],
+   [
+    "27 Nov",
+    "Al-Qadsiah",
+    "Al-Fayha",
+    2,
+    0
+   ],
+   [
+    "27 Nov",
+    "Al-Kholood",
+    "Al-Khaleej",
+    2,
+    1
+   ],
+   [
+    "26 Nov",
+    "Al Faisaly",
+    "Diriyah",
+    2,
+    2
+   ],
+   [
+    "26 Nov",
+    "Abha",
+    "Al-Shabab",
+    0,
+    1
+   ],
+   [
+    "26 Nov",
+    "Al-Fateh",
+    "Al-Riyadh",
+    1,
+    0
+   ],
+   [
+    "20 Nov",
+    "Al-Ahli",
+    "Al-Nassr",
+    3,
+    1
+   ],
+   [
+    "31 Oct",
+    "Al-Hilal",
+    "Al-Fateh",
+    2,
+    0
+   ],
+   [
+    "31 Oct",
+    "Al-Fayha",
+    "Al Faisaly",
+    4,
+    1
+   ],
+   [
+    "31 Oct",
+    "Al-Taawoun",
+    "Al-Ettifaq",
+    1,
+    1
+   ],
+   [
+    "30 Oct",
+    "Al-Shabab",
+    "Al-Ahli",
+    6,
+    1
+   ],
+   [
+    "30 Oct",
+    "Diriyah",
+    "Neom SC",
+    1,
+    2
+   ],
+   [
+    "30 Oct",
+    "Abha",
+    "Al-Ittihad",
+    1,
+    1
+   ],
+   [
+    "29 Oct",
+    "Al-Riyadh",
+    "Al-Qadsiah",
+    0,
+    6
+   ],
+   [
+    "29 Oct",
+    "Al-Nassr",
+    "Al-Kholood",
+    5,
+    3
+   ],
+   [
+    "29 Oct",
+    "Al-Khaleej",
+    "Al-Hazem",
+    4,
+    2
+   ],
+   [
+    "27 Oct",
+    "Abha",
+    "Al Faisaly",
+    0,
+    1
+   ],
+   [
+    "24 Oct",
+    "Al-Riyadh",
+    "Al-Taawoun",
+    2,
+    1
+   ],
+   [
+    "24 Oct",
+    "Al-Kholood",
+    "Al-Ettifaq",
+    0,
+    3
+   ],
+   [
+    "24 Oct",
+    "Neom SC",
+    "Abha",
+    2,
+    0
+   ],
+   [
+    "23 Oct",
+    "Al-Qadsiah",
+    "Al-Hilal",
+    2,
+    3
+   ],
+   [
+    "23 Oct",
+    "Al-Ahli",
+    "Al-Khaleej",
+    4,
+    1
+   ],
+   [
+    "23 Oct",
+    "Al-Ittihad",
+    "Diriyah",
+    2,
+    0
+   ],
+   [
+    "23 Oct",
+    "Al Faisaly",
+    "Al-Nassr",
+    1,
+    3
+   ],
+   [
+    "22 Oct",
+    "Al-Fateh",
+    "Al-Shabab",
+    1,
+    3
+   ],
+   [
+    "22 Oct",
+    "Al-Hazem",
+    "Al-Fayha",
+    2,
+    2
+   ],
+   [
+    "20 Oct",
+    "Al-Ettifaq",
+    "Al-Ittihad",
+    1,
+    4
+   ],
+   [
+    "20 Oct",
+    "Al-Nassr",
+    "Neom SC",
+    1,
+    0
+   ],
+   [
+    "20 Oct",
+    "Al-Taawoun",
+    "Al-Qadsiah",
+    0,
+    1
+   ],
+   [
+    "20 Oct",
+    "Diriyah",
+    "Al-Riyadh",
+    1,
+    0
+   ],
+   [
+    "19 Oct",
+    "Al-Shabab",
+    "Al Faisaly",
+    2,
+    2
+   ],
+   [
+    "19 Oct",
+    "Al-Hilal",
+    "Al-Hazem",
+    1,
+    0
+   ],
+   [
+    "19 Oct",
+    "Al-Fayha",
+    "Al-Ahli",
+    2,
+    3
+   ],
+   [
+    "18 Oct",
+    "Al-Fateh",
+    "Al-Khaleej",
+    2,
+    3
+   ],
+   [
+    "17 Oct",
+    "Diriyah",
+    "Al-Taawoun",
+    1,
+    1
+   ],
+   [
+    "17 Oct",
+    "Neom SC",
+    "Al-Ettifaq",
+    0,
+    1
+   ],
+   [
+    "16 Oct",
+    "Al-Qadsiah",
+    "Abha",
+    2,
+    1
+   ]
+  ],
   "Champions League": [
    [
     "9 Dec",
@@ -10141,6 +11721,44 @@
    ],
    "error": null
   },
+  "Saudi Pro League": {
+   "asked": 10,
+   "priced": 6,
+   "markets": [
+    "1x2",
+    "asian_handicap",
+    "btts",
+    "over_under_05",
+    "over_under_15",
+    "over_under_25",
+    "over_under_35"
+   ],
+   "row_fields": [
+    "bookmaker_count",
+    "bookmaker_id",
+    "bookmaker_name",
+    "bookmaker_slug",
+    "closing_at",
+    "closing_decimal_odds",
+    "decimal_odds",
+    "event_id",
+    "external",
+    "id",
+    "implied_probability",
+    "is_live",
+    "line",
+    "market",
+    "movement",
+    "opening_at",
+    "opening_decimal_odds",
+    "outcome",
+    "outcome_name",
+    "previous_decimal_odds",
+    "push",
+    "updated_at"
+   ],
+   "error": null
+  },
   "Champions League": {
    "asked": 10,
    "priced": 0,
@@ -10156,5 +11774,5 @@
    "error": null
   }
  },
- "updated": "25 Dec 2026, 18:58 UTC"
+ "updated": "25 Dec 2026, 19:02 UTC"
 }
